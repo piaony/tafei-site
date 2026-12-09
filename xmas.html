@@ -164,6 +164,9 @@
   .mp-btn.on{background:linear-gradient(160deg,rgba(247,217,139,.5),rgba(255,150,90,.35));border-color:rgba(255,220,150,.6);animation:pulse 2.2s ease-in-out infinite}
   @keyframes pulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 0 rgba(247,217,139,.0)}50%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 10px rgba(247,217,139,.06)}}
   .mlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .up-row{display:flex;align-items:center;gap:9px;margin:-4px 0 12px}
+  .up-btn{flex:none;border:1px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#dfe9fb;border-radius:10px;padding:9px 12px;font-size:12px;font-family:inherit;cursor:pointer}
+  .up-info{min-width:0;font-size:11.5px;color:#8fa3c6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mopt{display:flex;align-items:center;gap:8px;border-radius:12px;padding:10px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);color:#dfe9fb;font-size:12.5px;font-family:inherit;text-align:left;cursor:pointer}
   .mopt.on{border-color:rgba(247,217,139,.75);background:rgba(247,217,139,.12);color:#ffe6b3}
   .mopt i{font-style:normal;font-size:15px}
@@ -311,11 +314,16 @@
     <div class="sheet-head"><h3 id="mTitle">选择背景音乐</h3><button class="sheet-close" id="mmClose" type="button">✕</button></div>
     <div class="mlist" id="mList"></div>
     <label class="field"><span>自定义 MP3 直链（可选，留空用上面的）</span><input id="mUrl" placeholder="https://example.com/song.mp3" autocomplete="off" /></label>
+    <div class="up-row">
+      <button class="up-btn" id="mFileBtn" type="button">📁 选本地音频</button>
+      <span class="up-info" id="mFileInfo">未选择（mp3 / m4a，最大 5MB）</span>
+    </div>
+    <input type="file" id="mFile" accept="audio/*,.mp3,.m4a" hidden />
     <div class="code-actions">
       <button class="ghost" id="mTry" type="button">试听</button>
       <button class="ghost" id="mSave" type="button" style="border-color:rgba(62,207,142,.6);color:#bff3dd">保存</button>
     </div>
-    <p class="hint">建议用结尾是 .mp3 的公开直链；直链失效时自动静音，不影响页面</p>
+    <p class="hint">本地音频会存进你的数据库，建议单首 ≤ 2MB；直链失效会自动静音，不影响页面</p>
   </div>
 </div>
 
@@ -348,7 +356,7 @@
     {k:'nicholas',n:'圣诞老人的雪橇',f:'audio/nicholas.mp3'}
   ];
   var LS_MUSIC='xmas_music_pref', LS_VOL='xmas_volume';
-  var chosenMusic='jingle', musicKey='jingle', musicUrl='', musicName='', audioEl=null, audioOn=false, previewEl=null;
+  var chosenMusic='jingle', musicKey='jingle', musicUrl='', musicName='', audioEl=null, audioOn=false, previewEl=null, localAudio=null, localName='';
   var $=function(s){return document.querySelector(s)};
   var unlocked=false, chosenType='classic', chosenGift='box', currentTree=TREE;
   var LS_CODE='xmas_my_tree', LS_KEY='xmas_owner_key';
@@ -360,9 +368,12 @@
 
   /* ---------- 背景音乐 ---------- */
   function musicItem(k){for(var i=0;i<MUSIC.length;i++)if(MUSIC[i].k===k)return MUSIC[i];return null}
-  function isUrl(v){return /^https?:\/\//i.test(String(v||''))}
+  function isHttp(v){return /^https?:\/\//i.test(String(v||''))}
+  function isData(v){return /^data:audio\//i.test(String(v||''))}
+  function isUrl(v){return isHttp(v)||isData(v)}
+  function fmtSize(b){var n=Number(b)||0;if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(0)+' KB';return (n/1048576).toFixed(1)+' MB'}
   function musicUrlOf(v){if(isUrl(v))return v;var m=musicItem(v);return (m||MUSIC[0]).f}
-  function musicNameOf(v){if(!v)return MUSIC[0].n;if(isUrl(v))return '自定义音乐';var m=musicItem(v);return m?m.n:MUSIC[0].n}
+  function musicNameOf(v){if(!v)return MUSIC[0].n;if(isData(v))return '本地上传的音乐';if(isHttp(v))return '自定义音乐';var m=musicItem(v);return m?m.n:MUSIC[0].n}
   function ensureAudio(){
     if(audioEl)return audioEl;
     audioEl=new Audio();audioEl.loop=true;audioEl.preload='auto';
@@ -413,7 +424,11 @@
   function openMusicModal(mode){
     musicMode=mode;
     var cur=(mode==='edit')?musicKey:chosenMusic;
-    if(isUrl(cur)){pickedMusic='';$('#mUrl').value=cur}else{pickedMusic=cur||'jingle';$('#mUrl').value=''}
+    localAudio=null;localName='';
+    if(isData(cur)){localAudio=cur;localName='已上传的音乐';$('#mUrl').value='';pickedMusic=''}
+    else if(isHttp(cur)){pickedMusic='';$('#mUrl').value=cur}
+    else{pickedMusic=cur||'jingle';$('#mUrl').value=''}
+    $('#mFileInfo').textContent=localAudio?('已上传 · '+musicNameOf(localAudio)):'未选择（mp3 / m4a，最大 5MB）';
     $('#mTitle').textContent=(mode==='edit')?'更换背景音乐':'选择背景音乐';
     renderMusicList();$('#musicModal').classList.add('show');
   }
@@ -832,13 +847,39 @@
   $('#mList').addEventListener('click',function(e){
     var t=e.target.closest('.mopt');if(!t)return;
     pickedMusic=t.dataset.k;$('#mUrl').value='';
+    localAudio=null;localName='';$('#mFileInfo').textContent='未选择（mp3 / m4a，最大 5MB）';$('#mFile').value='';
     renderMusicList();
   });
-  $('#mUrl').addEventListener('input',function(){if(this.value.trim()){pickedMusic='';renderMusicList()}});
+  $('#mUrl').addEventListener('input',function(){
+    if(this.value.trim()){
+      pickedMusic='';localAudio=null;localName='';
+      $('#mFileInfo').textContent='未选择（mp3 / m4a，最大 5MB）';$('#mFile').value='';
+      renderMusicList();
+    }
+  });
+
+  /* 本地音频 */
+  $('#mFileBtn').addEventListener('click',function(){$('#mFile').click()});
+  $('#mFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0];this.value='';
+    if(!f)return;
+    var looksAudio=/^audio\//i.test(f.type||'')||/\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name||'');
+    if(!looksAudio){toast('这个不是音频文件，选 mp3 / m4a 吧');return}
+    if(f.size>5*1024*1024){toast('音频最大 5MB，这个有 '+fmtSize(f.size)+'，换短一点的');return}
+    localName=f.name||'本地音频';$('#mFileInfo').textContent='读取中…';
+    var fr=new FileReader();
+    fr.onload=function(){
+      localAudio=String(fr.result);pickedMusic='';$('#mUrl').value='';
+      $('#mFileInfo').textContent='已选 · '+localName+'（'+fmtSize(f.size)+'）';
+      renderMusicList();
+    };
+    fr.onerror=function(){toast('这个文件读不出来，换一个试试');$('#mFileInfo').textContent='未选择（mp3 / m4a，最大 5MB）'};
+    fr.readAsDataURL(f);
+  });
   $('#mTry').addEventListener('click',function(){
     if(previewEl){stopPreview();return}
     var raw=$('#mUrl').value.trim();
-    var u=isUrl(raw)?raw:musicUrlOf(pickedMusic||'jingle');
+    var u=localAudio||(isHttp(raw)?raw:musicUrlOf(pickedMusic||'jingle'));
     try{previewEl=new Audio(u);previewEl.volume=0.45}catch(e){toast('这个链接播不了');return}
     if(audioEl&&!audioEl.paused)audioEl.pause();
     $('#mTry').textContent='停止试听';
@@ -848,16 +889,18 @@
   $('#mmClose').addEventListener('click',function(){$('#musicModal').classList.remove('show');stopPreview()});
   $('#mSave').addEventListener('click',function(){
     var raw=$('#mUrl').value.trim();
-    if(raw&&!isUrl(raw)){toast('链接要以 https:// 开头哦');return}
-    var val=raw||pickedMusic||'jingle';
+    if(!localAudio&&raw&&!isHttp(raw)){toast('链接要以 https:// 开头哦');return}
+    var val=localAudio||raw||pickedMusic||'jingle';
     if(musicMode==='create'){
-      chosenMusic=val;lsSet(LS_MUSIC,val);
+      chosenMusic=val;
+      if(isData(val)){try{localStorage.removeItem(LS_MUSIC)}catch(e){}}
+      else{lsSet(LS_MUSIC,val)}
       $('#createMusicLabel').textContent=musicNameOf(val);
       stopPreview();$('#musicModal').classList.remove('show');toast('背景音乐已选好：'+musicNameOf(val));
       return;
     }
     if(DEMO){setMusic(val);stopPreview();$('#musicModal').classList.remove('show');$('#mpEdit').hidden=false;toast('背景音乐已更换');return}
-    var btn=$('#mSave');btn.disabled=true;btn.textContent='保存中…';
+    var btn=$('#mSave');btn.disabled=true;btn.textContent=isData(val)?'上传中…':'保存中…';
     fetch(API+'/rpc/xmas_tree_set_music',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:currentTree,p_key:ownerKey(),p_music:val})})
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(ok){
