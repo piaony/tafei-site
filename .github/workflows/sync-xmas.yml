@@ -1,0 +1,31 @@
+name: sync-xmas-music
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-xmas.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull page and audio from CDN
+        run: |
+          set -e
+          mkdir -p audio
+          curl -fsSL https://aka.doubaocdn.com/s/vVRcpeR9PU -o audio/jingle.mp3
+          curl -fsSL https://aka.doubaocdn.com/s/T2CIfDRE3V -o audio/silent.mp3
+          curl -fsSL https://aka.doubaocdn.com/s/V2pbXuUEH3 -o audio/tree.mp3
+          curl -fsSL https://aka.doubaocdn.com/s/ahbVNtoQAl -o audio/wish.mp3
+          curl -fsSL https://aka.doubaocdn.com/s/PVxpVXpe6h -o audio/deck.mp3
+          curl -fsSL https://aka.doubaocdn.com/s/anc2ZVISyv -o audio/nicholas.mp3
+          curl -fsSL https://aka.doubaocdn.com/s/GUs447visI -o xmas.html
+          ls -lh audio xmas.html
+      - name: Commit and push
+        run: |
+          git config user.name 'xmas-bot'
+          git config user.email 'xmas-bot@users.noreply.github.com'
+          git add xmas.html audio
+          git commit -m 'xmas: music player + 6 christmas tracks' || echo 'nothing to commit'
+          git push
