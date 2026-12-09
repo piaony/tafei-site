@@ -44,6 +44,10 @@
   .zt-find input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#fff;background:rgba(3,7,16,.6);border:1px solid rgba(255,255,255,.16);outline:none;font-family:inherit}
   .zt-find input::placeholder{letter-spacing:.04em;text-transform:none;font-weight:400;color:#7c8fb1}
   .zt-find button{border:0;border-radius:12px;padding:0 16px;font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(100deg,#e4556b,#ff8a5c);font-family:inherit;cursor:pointer;flex:none;box-shadow:0 8px 18px rgba(228,85,107,.28)}
+  .zt-mine{margin-bottom:9px}
+  .mine-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:11.5px;color:#9fe8c4}
+  .mine-row b{font-size:16px;letter-spacing:.2em;color:#c9ffe6}
+  .owner-tag{font-size:10.5px;color:#ffe6b3;margin-left:6px;letter-spacing:.06em}
   .zt-art{position:relative;height:148px;display:grid;place-items:center}
   .zt-art svg{width:112%;height:112%;overflow:visible;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
 
@@ -179,6 +183,10 @@
         <div class="zt-kicker"><span class="new">NEW</span><span>专属编号 · 6 位</span></div>
         <h2 class="zt-title">私人圣诞树</h2>
         <p class="zt-desc">种一棵只属于你们的树。每收到一句留言，树上就多挂一个礼物——圣诞夜 0 点一起拆。</p>
+        <div class="zt-mine" id="myTreeBox" hidden>
+          <div class="mine-row"><span>我的圣诞树</span><b id="mineCode">------</b></div>
+          <button class="zt-main" id="mineEnter" type="button">进入我的圣诞树</button>
+        </div>
         <button class="zt-main" id="createBtn" type="button">🌲 创建我的圣诞树</button>
         <div class="zt-find">
           <input id="codeInput" maxlength="6" placeholder="输入对方的 6 位编号" autocomplete="off" />
@@ -221,7 +229,7 @@
 <section class="wrap" id="treeView" hidden>
   <div class="tree-top">
     <button class="back" id="backBtn" type="button">← 返回</button>
-    <div class="code-chip">编号 <b id="tCode">------</b></div>
+    <div class="code-chip">编号 <b id="tCode">------</b><span class="owner-tag" id="ownerTag"></span></div>
   </div>
   <div class="stage" id="stage"><svg id="treeSvg" viewBox="0 0 400 470" aria-hidden="true"></svg></div>
   <p class="stage-foot" id="stageFoot">正在召唤圣诞树…</p>
@@ -291,6 +299,12 @@
   var GIFTS=[{k:'box',n:'礼盒'},{k:'bell',n:'铃铛'},{k:'sock',n:'圣诞袜'},{k:'star',n:'星星'},{k:'ball',n:'彩球'},{k:'candy',n:'拐杖糖'}];
   var $=function(s){return document.querySelector(s)};
   var unlocked=false, chosenType='classic', chosenGift='box', currentTree=TREE;
+  var LS_CODE='xmas_my_tree', LS_KEY='xmas_owner_key';
+  var ownerMode=false;
+  function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function ownerKey(){var k=lsGet(LS_KEY);if(!k){k='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12);lsSet(LS_KEY,k)}return k}
+  var myCode=lsGet(LS_CODE);
 
   function toast(m,ms){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},ms||2500)}
   function pad(n){return n<10?'0'+n:''+n}
@@ -580,18 +594,19 @@
     return {x:x,y:y,s:0.78+(y-138)/216*0.52};
   }
 
-  function paintGifts(list){
+  function paintGifts(list,readable){
     var layer=$('#stage'),old=layer.querySelectorAll('.gift');for(var i=0;i<old.length;i++)old[i].remove();
     for(var i=0;i<list.length;i++){
       var g=list[i],p=giftPos(i),el=document.createElement('button');
-      el.type='button';el.className='gift'+(unlocked?'':' blur');
+      el.type='button';el.className='gift'+(readable?'':' blur');
       el.style.left=(p.x/400*100)+'%';el.style.top=(p.y/470*100)+'%';
       el.style.width=(38*p.s).toFixed(1)+'px';el.style.height=(50*p.s).toFixed(1)+'px';
       el.style.marginLeft=(-19*p.s).toFixed(1)+'px';el.style.marginTop=(-7*p.s).toFixed(1)+'px';
       el.style.animationDelay=Math.min(i*28,360)+'ms';
-      el.innerHTML='<span class="gwrap">'+giftSvg(unlocked?g.style:'box')+'</span>'+(unlocked?'':'<span class="lk">🔒</span>');
+      el.innerHTML='<span class="gwrap">'+giftSvg(readable?(g.style||'box'):'box')+'</span>'+(readable?'':'<span class="lk">🔒</span>');
       el.dataset.i=i;
-      if(unlocked){el.addEventListener('click',function(){showNote(list[+this.dataset.i])})}
+      if(readable){el.addEventListener('click',function(){showNote(list[+this.dataset.i])})}
+      else if(!ownerMode){el.addEventListener('click',function(){toast('这是别人的私人树，只有树主人能看到里面的留言',2900)})}
       else{el.addEventListener('click',function(){toast('12 月 25 日 00:00 才能拆开这个礼物哦')})}
       layer.appendChild(el);
     }
@@ -611,37 +626,52 @@
     $('#stageFoot').textContent='正在召唤圣诞树…';
     if(DEMO){chosenType=params.get('t')||'classic';$('#treeSvg').outerHTML=treeSvg(chosenType).replace('<svg ','<svg id="treeSvg" ');$('#treeSvg').style.cssText='';
       var demo=[{nickname:'小林',body:'这棵树是我给你的，圣诞快乐。',style:'box',created_at:'2026-12-20T20:10:00+08:00'},{nickname:'匿名同学',body:'希望明年还能一起过圣诞。',style:'star',created_at:'2026-12-22T18:20:00+08:00'},{nickname:'同桌',body:'记得多穿点，别又感冒了。',style:'sock',created_at:'2026-12-23T21:05:00+08:00'},{nickname:'隔壁班',body:'你的树比我们班那棵好看多了。',style:'ball',created_at:'2026-12-24T10:02:00+08:00'},{nickname:'老同学',body:'明年也一起过吧。',style:'candy',created_at:'2026-12-24T19:40:00+08:00'}];
-      if(params.has('lock')){unlocked=false;$('#stageFoot').innerHTML='树上已经挂了 <b>5</b> 个礼物 · 12 月 25 日 00:00 一起拆开';paintGifts([{},{},{},{},{}]);return}
+      if(params.has('guest')){ownerMode=false;unlocked=true;$('#stageFoot').innerHTML='树上挂了 <b>5</b> 个礼物 · 内容只有树主人能看到';$('#tHint').textContent='你可以挂礼物，但看不到这棵树上的留言';paintGifts([{},{},{},{},{}],false);return}
+      ownerMode=true;$('#ownerTag').textContent='· 我的树';
+      if(params.has('lock')){unlocked=false;$('#stageFoot').innerHTML='树上已经挂了 <b>5</b> 个礼物 · 12 月 25 日 00:00 一起拆开';paintGifts([{},{},{},{},{}],false);return}
       unlocked=true;$('#stageFoot').innerHTML='树上挂了 <b>5</b> 个礼物 · 点开看看';
-      paintGifts(demo);return}
+      paintGifts(demo,true);return}
     fetch(API+'/rpc/xmas_tree_get',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code})})
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(res){
-      if(!res||!res.code){$('#stage').innerHTML='';$('#stageFoot').innerHTML='没有找到编号 <b>'+esc(code)+'</b> 的树<br>检查一下编号有没有输错';return}
+      if(!res||!res.code){$('#stage').innerHTML='';$('#stageFoot').innerHTML='没有找到编号 <b>'+esc(code)+'</b> 的树<br>检查一下编号有没有输错';return Promise.reject('notfound')}
       chosenType=res.tree_type||'classic';$('#treeSvg').outerHTML=treeSvg(chosenType).replace('<svg ','<svg id="treeSvg" ');
-      loadTree(code);
+      return fetch(API+'/rpc/xmas_tree_mine',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code,p_key:ownerKey()})})
+        .then(function(r2){if(!r2.ok)throw 0;return r2.json()})
+        .then(function(mine){
+          ownerMode=(mine===true);
+          $('#ownerTag').textContent=ownerMode?'· 我的树':'';
+          loadTree(code);
+        });
     })
-    .catch(function(){$('#stageFoot').textContent='网络开小差了，刷新试试'});
+    .catch(function(e){if(e==='notfound')return;$('#stageFoot').textContent='网络开小差了，刷新试试'});
   }
 
-  function loadTree(code,done){
+  function countOnly(code,isOwner){
+    fetch(API+'/rpc/xmas_tree_count',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(n){
+      n=Number(n)||0;
+      if(isOwner){$('#stageFoot').innerHTML=n?('树上已经挂了 <b>'+n+'</b> 个礼物 · 12 月 25 日 00:00 一起拆开'):'这棵树还没收到礼物，第一个留给你'}
+      else{$('#stageFoot').innerHTML=n?('树上挂了 <b>'+n+'</b> 个礼物 · 内容只有树主人能看到'):'这棵树还没收到礼物，第一个留给你';$('#tHint').textContent='你可以挂礼物，但看不到这棵树上的留言'}
+      var fake=[],k=Math.min(n,54);for(var i=0;i<k;i++)fake.push({});paintGifts(fake,false);
+    }).catch(function(){$('#stageFoot').textContent='网络开小差了，刷新试试'});
+  }
+
+  function loadTree(code){
     if(Date.now()>=UNLOCK_MS)unlocked=true;
-    if(unlocked){
-      fetch(API+'/xmas_tree_messages?select=id,nickname,body,gift_style,created_at&tree_code=eq.'+encodeURIComponent(code)+'&order=created_at.asc&limit=300',{headers:H})
+    if(ownerMode&&unlocked){
+      fetch(API+'/rpc/xmas_tree_notes',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code,p_key:ownerKey()})})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(list){
-        var cap=54,shown=list.slice(0,cap).map(function(m){var g=GIFTS.filter(function(x){return x.k===m.gift_style})[0]||GIFTS[0];return {nickname:m.nickname,body:m.body,created_at:m.created_at,style:g.k}});
-        $('#stageFoot').innerHTML=list.length?('树上挂了 <b>'+list.length+'</b> 个礼物 · 点开看看'):'这棵树还没收到礼物，第一个留给你';
-        paintGifts(shown);
+      .then(function(res){
+        if(!res){countOnly(code,true);return}
+        if(!res.length){$('#stageFoot').innerHTML='这棵树还没收到礼物，第一个留给你';paintGifts([],true);return}
+        var cap=54,shown=res.slice(0,cap).map(function(m){var g=GIFTS.filter(function(x){return x.k===m.gift_style})[0]||GIFTS[0];return {nickname:m.nickname,body:m.body,created_at:m.created_at,style:g.k}});
+        $('#stageFoot').innerHTML='树上挂了 <b>'+res.length+'</b> 个礼物 · 点开看看';
+        paintGifts(shown,true);
       }).catch(function(){$('#stageFoot').textContent='礼物暂时读不到，刷新试试'});
     }else{
-      fetch(API+'/rpc/xmas_tree_count',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code})})
-      .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(n){
-        n=Number(n)||0;
-        $('#stageFoot').innerHTML='树上已经挂了 <b>'+n+'</b> 个礼物 · 12 月 25 日 00:00 一起拆开';
-        var fake=[],k=Math.min(n,54);for(var i=0;i<k;i++)fake.push({});paintGifts(fake);
-      }).catch(function(){$('#stageFoot').textContent='12 月 25 日 00:00 一起拆开'});
+      countOnly(code,ownerMode);
     }
   }
 
@@ -680,7 +710,7 @@
   function makeTree(tries){
     var code=randCode();
     if(DEMO){showCode(code);return}
-    fetch(API+'/xmas_trees',{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({code:code,tree_type:chosenType})})
+    fetch(API+'/xmas_trees',{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({code:code,tree_type:chosenType,owner_key:ownerKey()})})
     .then(function(r){if(r.status===409||r.status===400){if(tries>0)makeTree(tries-1);else toast('创建失败，稍后再试');return}if(!r.ok)throw 0;showCode(code)})
     .catch(function(){toast('创建失败，检查一下网络～',3000)})
   }
@@ -689,6 +719,11 @@
   function showCode(code){
     $('#newCode').textContent=code;$('#createStep1').hidden=true;$('#createStep2').hidden=false;
     window.__newCode=code;
+    ownerKey();lsSet(LS_CODE,code);myCode=code;syncHome();
+  }
+  function syncHome(){
+    if(myCode){$('#myTreeBox').hidden=false;$('#mineCode').textContent=myCode;$('#createBtn').hidden=true}
+    else{$('#myTreeBox').hidden=true;$('#createBtn').hidden=false}
   }
   function treeLink(code){return location.origin+location.pathname+'?tree='+code}
   function copyText(txt,okMsg,badMsg){
@@ -698,7 +733,8 @@
   $('#copyCode').addEventListener('click',function(){var c=window.__newCode||'';copyText(c,'编号已复制：'+c,'复制失败，手动记一下：'+c)});
   $('#copyLink').addEventListener('click',function(){var l=treeLink(window.__newCode||'');copyText(l,'链接已复制，发给对方就行','复制失败：'+l)});
   $('#gotoTree').addEventListener('click',function(){var c=window.__newCode;if(c)location.href=treeLink(c)});
-  $('#backBtn').addEventListener('click',function(){location.href=location.pathname});
+  $('#backBtn').addEventListener('click',function(){location.href=location.pathname+'?home=1'});
+  $('#mineEnter').addEventListener('click',function(){if(myCode)location.href=treeLink(myCode)});
 
   /* 搜索 */
   $('#codeGo').addEventListener('click',function(){
@@ -712,7 +748,9 @@
   var mini=$('#miniTree');if(mini){mini.outerHTML=treeSvg('glow',true).replace('<svg ','<svg id="miniTree" ');$('#miniTree').style.cssText=''}
 
   /* 初始化 */
+  syncHome();
   if(TREE){enterTree(TREE)}
+  else if(myCode&&!DEMO&&!params.has('home')){location.replace(treeLink(myCode))}
   else{
     if(DEMO){$('#wallPill').textContent='预览模式';}
     if(Date.now()>=UNLOCK_MS){unlocked=true;revealWall()}
