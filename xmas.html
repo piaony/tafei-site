@@ -65,7 +65,7 @@
   .field>span{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#a9bbdb;margin-bottom:8px}
   .field em{font-style:normal;color:#7f92b4;font-size:12px}
   .field i{font-style:normal;color:var(--gold)}
-  input,textarea{width:100%;padding:13px 14px;border-radius:14px;color:#fff;font-size:16px;background:rgba(3,7,16,.55);border:1px solid rgba(255,255,255,.14);outline:none;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+  input,textarea{width:100%;padding:13px 14px;border-radius:14px;color:#fff;font-size:16px;background:rgba(3,7,16,.86);border:1px solid rgba(255,255,255,.14);outline:none;font-family:inherit;transition:border-color .2s,box-shadow .2s}
   input::placeholder,textarea::placeholder{color:#6d7f9f}
   input:focus,textarea:focus{border-color:rgba(247,217,139,.55);box-shadow:0 0 0 3px rgba(247,217,139,.12)}
   textarea{resize:vertical;min-height:96px;line-height:1.8}
@@ -822,10 +822,11 @@
       var g=list[i],p=giftPos(i),el=document.createElement('button');
       el.type='button';
       var badge='';
-      if(g.locked==='owner')badge='🔒';
+      if(!readable)badge='🔒';
+      else if(g.locked==='owner')badge='🔒';
       else if(g.locked==='keyword')badge='🔑';
       else if(g.surprise)badge='🎁';
-      el.className='gift'+(readable?'':' blur')+(g.locked?' sealed':'')+(g.surprise?' surprise':'');
+      el.className='gift'+(readable?'':' blur')+((readable&&g.locked)?' sealed':'')+((readable&&g.surprise)?' surprise':'');
       el.style.left=(p.x/400*100)+'%';el.style.top=(p.y/470*100)+'%';
       el.style.width=(38*p.s).toFixed(1)+'px';el.style.height=(50*p.s).toFixed(1)+'px';
       el.style.marginLeft=(-19*p.s).toFixed(1)+'px';el.style.marginTop=(-7*p.s).toFixed(1)+'px';
@@ -1067,7 +1068,7 @@
       $('#tHint').textContent='你可以挂礼物，但看不到这棵树上的留言';
     }
     var fake=[],k=Math.min(n,54);
-    for(var i=0;i<k;i++)fake.push({surprise:i<surp});
+    for(var i=0;i<k;i++)fake.push({});
     paintGifts(fake,false);
     paintGrowth(n,true);
   }
