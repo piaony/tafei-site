@@ -11,16 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Pull page and audio from CDN
+        shell: bash
         run: |
-          set -e
+          set -euo pipefail
           mkdir -p audio
-          curl -fsSL https://aka.doubaocdn.com/s/vVRcpeR9PU -o audio/jingle.mp3
-          curl -fsSL https://aka.doubaocdn.com/s/T2CIfDRE3V -o audio/silent.mp3
-          curl -fsSL https://aka.doubaocdn.com/s/V2pbXuUEH3 -o audio/tree.mp3
-          curl -fsSL https://aka.doubaocdn.com/s/ahbVNtoQAl -o audio/wish.mp3
-          curl -fsSL https://aka.doubaocdn.com/s/PVxpVXpe6h -o audio/deck.mp3
-          curl -fsSL https://aka.doubaocdn.com/s/anc2ZVISyv -o audio/nicholas.mp3
-          curl -fsSL https://aka.doubaocdn.com/s/GUs447visI -o xmas.html
+          dl() { curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' "$1" -o "$2"; }
+          dl https://aka.doubaocdn.com/s/vVRcpeR9PU audio/jingle.mp3
+          dl https://aka.doubaocdn.com/s/T2CIfDRE3V audio/silent.mp3
+          dl https://aka.doubaocdn.com/s/V2pbXuUEH3 audio/tree.mp3
+          dl https://aka.doubaocdn.com/s/ahbVNtoQAl audio/wish.mp3
+          dl https://aka.doubaocdn.com/s/PVxpVXpe6h audio/deck.mp3
+          dl https://aka.doubaocdn.com/s/anc2ZVISyv audio/nicholas.mp3
+          dl https://aka.doubaocdn.com/s/GUs447visI xmas.html
           ls -lh audio xmas.html
       - name: Commit and push
         run: |
