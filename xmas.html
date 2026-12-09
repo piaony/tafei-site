@@ -149,6 +149,24 @@
   .foot{margin-top:40px;text-align:center;color:#7b8dae;font-size:12px;line-height:2}
   .foot a{color:#a8bde3;text-decoration:none;border-bottom:1px dotted rgba(168,189,227,.5)}
   .foot .tiny{opacity:.6;font-size:11px}
+  .music-chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:#bcd0ee;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 12px}
+  .music-chip b{color:#ffe6b3;font-weight:600}
+  .mp{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:26;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .mp[hidden]{display:none}
+  .mp-panel{width:210px;padding:12px;border-radius:16px;background:rgba(12,20,38,.95);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+  .mp-panel[hidden]{display:none}
+  .mp-name{font-size:12px;color:#ffe6b3;margin-bottom:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mp-row{display:flex;align-items:center;gap:8px}
+  .mp-row input[type=range]{flex:1;min-width:0;padding:0;height:18px;background:transparent;border:0;accent-color:#ffd27a}
+  .mp-toggle{border:0;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);font-family:inherit;cursor:pointer}
+  .mp-edit{width:100%;margin-top:9px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#dfe9fb;border-radius:10px;padding:8px;font-size:12px;font-family:inherit;cursor:pointer}
+  .mp-btn{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+  .mp-btn.on{background:linear-gradient(160deg,rgba(247,217,139,.5),rgba(255,150,90,.35));border-color:rgba(255,220,150,.6);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 0 rgba(247,217,139,.0)}50%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 10px rgba(247,217,139,.06)}}
+  .mlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .mopt{display:flex;align-items:center;gap:8px;border-radius:12px;padding:10px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);color:#dfe9fb;font-size:12.5px;font-family:inherit;text-align:left;cursor:pointer}
+  .mopt.on{border-color:rgba(247,217,139,.75);background:rgba(247,217,139,.12);color:#ffe6b3}
+  .mopt i{font-style:normal;font-size:15px}
   .bulb{animation:bulb 3.4s ease-in-out infinite}
   @keyframes bulb{0%,100%{opacity:.5}50%{opacity:1}}
 </style>
@@ -231,6 +249,7 @@
     <button class="back" id="backBtn" type="button">← 返回</button>
     <div class="code-chip">编号 <b id="tCode">------</b><span class="owner-tag" id="ownerTag"></span></div>
   </div>
+  <div><span class="music-chip">🎵 <b id="musicName">铃儿响叮当</b></span></div>
   <div class="stage" id="stage"><svg id="treeSvg" viewBox="0 0 400 470" aria-hidden="true"></svg></div>
   <p class="stage-foot" id="stageFoot">正在召唤圣诞树…</p>
   <div class="tcompose">
@@ -253,6 +272,7 @@
     <div class="sheet-head"><h3>选一个树种</h3><button class="sheet-close" id="mClose" type="button">✕</button></div>
     <div id="createStep1">
       <div class="trees" id="treeOpts"></div>
+      <button class="ghost" id="createMusic" type="button" style="width:100%;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px">🎵 背景音乐：<b id="createMusicLabel" style="color:#ffe6b3">铃儿响叮当</b></button>
       <button class="btn" id="createGo" type="button">生成我的专属编号</button>
     </div>
     <div id="createStep2" hidden>
@@ -277,6 +297,28 @@
   </div>
 </div>
 
+<div class="mp" id="mp" hidden>
+  <div class="mp-panel" id="mpPanel" hidden>
+    <div class="mp-name" id="mpName">铃儿响叮当</div>
+    <div class="mp-row"><button class="mp-toggle" id="mpToggle" type="button">暂停</button><input id="mpVol" type="range" min="0" max="100" value="30" /></div>
+    <button class="mp-edit" id="mpEdit" type="button" hidden>更换背景音乐</button>
+  </div>
+  <button class="mp-btn" id="mpBtn" type="button" aria-label="背景音乐">🎵</button>
+</div>
+
+<div class="modal" id="musicModal">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="mTitle">选择背景音乐</h3><button class="sheet-close" id="mmClose" type="button">✕</button></div>
+    <div class="mlist" id="mList"></div>
+    <label class="field"><span>自定义 MP3 直链（可选，留空用上面的）</span><input id="mUrl" placeholder="https://example.com/song.mp3" autocomplete="off" /></label>
+    <div class="code-actions">
+      <button class="ghost" id="mTry" type="button">试听</button>
+      <button class="ghost" id="mSave" type="button" style="border-color:rgba(62,207,142,.6);color:#bff3dd">保存</button>
+    </div>
+    <p class="hint">建议用结尾是 .mp3 的公开直链；直链失效时自动静音，不影响页面</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -297,6 +339,16 @@
   };
   var THEME_KEYS=['classic','snow','berry','glow'];
   var GIFTS=[{k:'box',n:'礼盒'},{k:'bell',n:'铃铛'},{k:'sock',n:'圣诞袜'},{k:'star',n:'星星'},{k:'ball',n:'彩球'},{k:'candy',n:'拐杖糖'}];
+  var MUSIC=[
+    {k:'jingle',n:'铃儿响叮当',f:'audio/jingle.mp3'},
+    {k:'silent',n:'平安夜',f:'audio/silent.mp3'},
+    {k:'tree',n:'圣诞树',f:'audio/tree.mp3'},
+    {k:'wish',n:'我们祝你圣诞快乐',f:'audio/wish.mp3'},
+    {k:'deck',n:'装饰大厅',f:'audio/deck.mp3'},
+    {k:'nicholas',n:'圣诞老人的雪橇',f:'audio/nicholas.mp3'}
+  ];
+  var LS_MUSIC='xmas_music_pref', LS_VOL='xmas_volume';
+  var chosenMusic='jingle', musicKey='jingle', musicUrl='', musicName='', audioEl=null, audioOn=false, previewEl=null;
   var $=function(s){return document.querySelector(s)};
   var unlocked=false, chosenType='classic', chosenGift='box', currentTree=TREE;
   var LS_CODE='xmas_my_tree', LS_KEY='xmas_owner_key';
@@ -305,6 +357,66 @@
   function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function ownerKey(){var k=lsGet(LS_KEY);if(!k){k='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12);lsSet(LS_KEY,k)}return k}
   var myCode=lsGet(LS_CODE);
+
+  /* ---------- 背景音乐 ---------- */
+  function musicItem(k){for(var i=0;i<MUSIC.length;i++)if(MUSIC[i].k===k)return MUSIC[i];return null}
+  function isUrl(v){return /^https?:\/\//i.test(String(v||''))}
+  function musicUrlOf(v){if(isUrl(v))return v;var m=musicItem(v);return (m||MUSIC[0]).f}
+  function musicNameOf(v){if(!v)return MUSIC[0].n;if(isUrl(v))return '自定义音乐';var m=musicItem(v);return m?m.n:MUSIC[0].n}
+  function ensureAudio(){
+    if(audioEl)return audioEl;
+    audioEl=new Audio();audioEl.loop=true;audioEl.preload='auto';
+    var v=parseInt(lsGet(LS_VOL)||'30',10);if(isNaN(v)||v<0||v>100)v=30;
+    audioEl.volume=v/100;
+    audioEl.addEventListener('play',function(){audioOn=true;mpState(true)});
+    audioEl.addEventListener('pause',function(){audioOn=false;mpState(false)});
+    audioEl.addEventListener('error',function(){audioOn=false;mpState(false)});
+    return audioEl;
+  }
+  function mpState(on){
+    var b=$('#mpBtn');if(!b)return;
+    b.classList.toggle('on',on);
+    b.textContent=on?'🎵':'🔇';
+    var t=$('#mpToggle');if(t)t.textContent=on?'暂停':'播放';
+  }
+  function armGesture(){
+    if(window.__armed)return;window.__armed=true;
+    function h(e){
+      if(e.target&&e.target.closest&&e.target.closest('#mp'))return;
+      document.removeEventListener('pointerdown',h,true);window.__armed=false;playMusic();
+    }
+    document.addEventListener('pointerdown',h,true);
+  }
+  function playMusic(){
+    if(!musicUrl)return;
+    var a=ensureAudio();
+    var r=a.play();
+    if(r&&r.catch)r.catch(function(){armGesture();mpState(false)});
+  }
+  function toggleMusic(){var a=ensureAudio();if(a.paused)playMusic();else a.pause()}
+  function setMusic(value,autoplay){
+    musicKey=value||'jingle';musicUrl=musicUrlOf(musicKey);musicName=musicNameOf(musicKey);
+    var chip=$('#musicName');if(chip)chip.textContent=musicName;
+    var pn=$('#mpName');if(pn)pn.textContent=musicName;
+    $('#mp').hidden=false;
+    var a=ensureAudio();
+    a.src=musicUrl;a.load();audioOn=false;mpState(false);
+    if(autoplay!==false)playMusic();
+  }
+  function stopPreview(){if(previewEl){try{previewEl.pause()}catch(e){}previewEl=null}var t=$('#mTry');if(t)t.textContent='试听'}
+  function renderMusicList(){
+    var box=$('#mList'),html='';
+    MUSIC.forEach(function(m){html+='<button type="button" class="mopt'+(m.k===pickedMusic?' on':'')+'" data-k="'+m.k+'"><i>🎵</i>'+m.n+'</button>'});
+    box.innerHTML=html;
+  }
+  var musicMode='create',pickedMusic='jingle';
+  function openMusicModal(mode){
+    musicMode=mode;
+    var cur=(mode==='edit')?musicKey:chosenMusic;
+    if(isUrl(cur)){pickedMusic='';$('#mUrl').value=cur}else{pickedMusic=cur||'jingle';$('#mUrl').value=''}
+    $('#mTitle').textContent=(mode==='edit')?'更换背景音乐':'选择背景音乐';
+    renderMusicList();$('#musicModal').classList.add('show');
+  }
 
   function toast(m,ms){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},ms||2500)}
   function pad(n){return n<10?'0'+n:''+n}
@@ -624,9 +736,10 @@
     currentTree=code;$('#homeView').hidden=true;$('#treeView').hidden=false;window.scrollTo(0,0);
     $('#tCode').textContent=code;
     $('#stageFoot').textContent='正在召唤圣诞树…';
-    if(DEMO){chosenType=params.get('t')||'classic';$('#treeSvg').outerHTML=treeSvg(chosenType).replace('<svg ','<svg id="treeSvg" ');$('#treeSvg').style.cssText='';
+    if(DEMO){chosenType=params.get('t')||'classic';setMusic(params.get('m')||chosenMusic);$('#treeSvg').outerHTML=treeSvg(chosenType).replace('<svg ','<svg id="treeSvg" ');$('#treeSvg').style.cssText='';
+      $('#mpEdit').hidden=false;
       var demo=[{nickname:'小林',body:'这棵树是我给你的，圣诞快乐。',style:'box',created_at:'2026-12-20T20:10:00+08:00'},{nickname:'匿名同学',body:'希望明年还能一起过圣诞。',style:'star',created_at:'2026-12-22T18:20:00+08:00'},{nickname:'同桌',body:'记得多穿点，别又感冒了。',style:'sock',created_at:'2026-12-23T21:05:00+08:00'},{nickname:'隔壁班',body:'你的树比我们班那棵好看多了。',style:'ball',created_at:'2026-12-24T10:02:00+08:00'},{nickname:'老同学',body:'明年也一起过吧。',style:'candy',created_at:'2026-12-24T19:40:00+08:00'}];
-      if(params.has('guest')){ownerMode=false;unlocked=true;$('#stageFoot').innerHTML='树上挂了 <b>5</b> 个礼物 · 内容只有树主人能看到';$('#tHint').textContent='你可以挂礼物，但看不到这棵树上的留言';paintGifts([{},{},{},{},{}],false);return}
+      if(params.has('guest')){ownerMode=false;$('#mpEdit').hidden=true;unlocked=true;$('#stageFoot').innerHTML='树上挂了 <b>5</b> 个礼物 · 内容只有树主人能看到';$('#tHint').textContent='你可以挂礼物，但看不到这棵树上的留言';paintGifts([{},{},{},{},{}],false);return}
       ownerMode=true;$('#ownerTag').textContent='· 我的树';
       if(params.has('lock')){unlocked=false;$('#stageFoot').innerHTML='树上已经挂了 <b>5</b> 个礼物 · 12 月 25 日 00:00 一起拆开';paintGifts([{},{},{},{},{}],false);return}
       unlocked=true;$('#stageFoot').innerHTML='树上挂了 <b>5</b> 个礼物 · 点开看看';
@@ -636,11 +749,13 @@
     .then(function(res){
       if(!res||!res.code){$('#stage').innerHTML='';$('#stageFoot').innerHTML='没有找到编号 <b>'+esc(code)+'</b> 的树<br>检查一下编号有没有输错';return Promise.reject('notfound')}
       chosenType=res.tree_type||'classic';$('#treeSvg').outerHTML=treeSvg(chosenType).replace('<svg ','<svg id="treeSvg" ');
+      setMusic(res.music||'jingle');
       return fetch(API+'/rpc/xmas_tree_mine',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code,p_key:ownerKey()})})
         .then(function(r2){if(!r2.ok)throw 0;return r2.json()})
         .then(function(mine){
           ownerMode=(mine===true);
           $('#ownerTag').textContent=ownerMode?'· 我的树':'';
+          $('#mpEdit').hidden=!ownerMode;
           loadTree(code);
         });
     })
@@ -701,6 +816,57 @@
     box.addEventListener('click',function(e){var t=e.target.closest('.topt');if(!t)return;var all=box.querySelectorAll('.topt');for(var i=0;i<all.length;i++)all[i].classList.remove('on');t.classList.add('on');chosenType=t.dataset.k})})();
 
   $('#createBtn').addEventListener('click',function(){$('#createStep1').hidden=false;$('#createStep2').hidden=true;$('#createModal').classList.add('show')});
+  $('#createMusic').addEventListener('click',function(){openMusicModal('create')});
+
+  /* 播放器 */
+  $('#mpBtn').addEventListener('click',function(){
+    var p=$('#mpPanel');var willOpen=p.hidden;p.hidden=!willOpen;
+    if(willOpen)playMusic();
+  });
+  $('#mpToggle').addEventListener('click',toggleMusic);
+  $('#mpVol').addEventListener('input',function(){var v=Number(this.value);var a=ensureAudio();a.volume=v/100;lsSet(LS_VOL,String(v))});
+  $('#mpEdit').addEventListener('click',function(){openMusicModal('edit')});
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#mp')){var p=$('#mpPanel');if(p)p.hidden=true}});
+
+  /* 选歌弹层 */
+  $('#mList').addEventListener('click',function(e){
+    var t=e.target.closest('.mopt');if(!t)return;
+    pickedMusic=t.dataset.k;$('#mUrl').value='';
+    renderMusicList();
+  });
+  $('#mUrl').addEventListener('input',function(){if(this.value.trim()){pickedMusic='';renderMusicList()}});
+  $('#mTry').addEventListener('click',function(){
+    if(previewEl){stopPreview();return}
+    var raw=$('#mUrl').value.trim();
+    var u=isUrl(raw)?raw:musicUrlOf(pickedMusic||'jingle');
+    try{previewEl=new Audio(u);previewEl.volume=0.45}catch(e){toast('这个链接播不了');return}
+    if(audioEl&&!audioEl.paused)audioEl.pause();
+    $('#mTry').textContent='停止试听';
+    var pr=previewEl.play();
+    if(pr&&pr.catch)pr.catch(function(){toast('这段音频播不了，换个链接试试');stopPreview()});
+  });
+  $('#mmClose').addEventListener('click',function(){$('#musicModal').classList.remove('show');stopPreview()});
+  $('#mSave').addEventListener('click',function(){
+    var raw=$('#mUrl').value.trim();
+    if(raw&&!isUrl(raw)){toast('链接要以 https:// 开头哦');return}
+    var val=raw||pickedMusic||'jingle';
+    if(musicMode==='create'){
+      chosenMusic=val;lsSet(LS_MUSIC,val);
+      $('#createMusicLabel').textContent=musicNameOf(val);
+      stopPreview();$('#musicModal').classList.remove('show');toast('背景音乐已选好：'+musicNameOf(val));
+      return;
+    }
+    if(DEMO){setMusic(val);stopPreview();$('#musicModal').classList.remove('show');$('#mpEdit').hidden=false;toast('背景音乐已更换');return}
+    var btn=$('#mSave');btn.disabled=true;btn.textContent='保存中…';
+    fetch(API+'/rpc/xmas_tree_set_music',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:currentTree,p_key:ownerKey(),p_music:val})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(ok){
+      if(ok!==true){toast('保存失败：这棵树不在你名下',3000);return}
+      setMusic(val);stopPreview();$('#musicModal').classList.remove('show');toast('背景音乐已更换');
+    })
+    .catch(function(){toast('保存失败，检查一下网络～',3000)})
+    .then(function(){btn.disabled=false;btn.textContent='保存'});
+  });
   $('#mClose').addEventListener('click',function(){$('#createModal').classList.remove('show')});
   $('#nClose').addEventListener('click',function(){$('#noteModal').classList.remove('show')});
   document.addEventListener('click',function(e){
@@ -710,7 +876,7 @@
   function makeTree(tries){
     var code=randCode();
     if(DEMO){showCode(code);return}
-    fetch(API+'/xmas_trees',{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({code:code,tree_type:chosenType,owner_key:ownerKey()})})
+    fetch(API+'/xmas_trees',{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({code:code,tree_type:chosenType,owner_key:ownerKey(),music:chosenMusic})})
     .then(function(r){if(r.status===409||r.status===400){if(tries>0)makeTree(tries-1);else toast('创建失败，稍后再试');return}if(!r.ok)throw 0;showCode(code)})
     .catch(function(){toast('创建失败，检查一下网络～',3000)})
   }
@@ -733,7 +899,7 @@
   $('#copyCode').addEventListener('click',function(){var c=window.__newCode||'';copyText(c,'编号已复制：'+c,'复制失败，手动记一下：'+c)});
   $('#copyLink').addEventListener('click',function(){var l=treeLink(window.__newCode||'');copyText(l,'链接已复制，发给对方就行','复制失败：'+l)});
   $('#gotoTree').addEventListener('click',function(){var c=window.__newCode;if(c)location.href=treeLink(c)});
-  $('#backBtn').addEventListener('click',function(){location.href=location.pathname+'?home=1'});
+  $('#backBtn').addEventListener('click',function(){try{if(audioEl)audioEl.pause()}catch(e){}location.href=location.pathname+'?home=1'});
   $('#mineEnter').addEventListener('click',function(){if(myCode)location.href=treeLink(myCode)});
 
   /* 搜索 */
@@ -748,6 +914,10 @@
   var mini=$('#miniTree');if(mini){mini.outerHTML=treeSvg('glow',true).replace('<svg ','<svg id="miniTree" ');$('#miniTree').style.cssText=''}
 
   /* 初始化 */
+  chosenMusic=lsGet(LS_MUSIC)||'jingle';
+  if(musicNameOf(chosenMusic)!==MUSIC[0].n)$('#createMusicLabel').textContent=musicNameOf(chosenMusic);
+  var volInit=parseInt(lsGet(LS_VOL)||'30',10);if(isNaN(volInit))volInit=30;
+  $('#mpVol').value=volInit;
   syncHome();
   if(TREE){enterTree(TREE)}
   else if(myCode&&!DEMO&&!params.has('home')){location.replace(treeLink(myCode))}
