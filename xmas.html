@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>圣诞留言墙 · 2026</title>
+<meta name="theme-color" content="#04070f" />
+<meta name="description" content="把你的圣诞祝福封进信封，12 月 25 日 00:00 一起拆开。" />
+<meta property="og:title" content="圣诞留言墙 · 2026" />
+<meta property="og:description" content="写下想说的话，封进信封，圣诞钟声敲响时一起拆开。" />
+<style>
+  :root{
+    --ink:#eaf1ff;
+    --dim:#9fb0cf;
+    --gold:#f7d98b;
+    --red:#e4556b;
+    --green:#4ad39a;
+    --paper:#fdf6e7;
+    --paper-ink:#2a2118;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(120% 80% at 50% -30%, #16356a 0%, #0b1734 42%, #050912 78%, #03060d 100%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .stars{
+    position:absolute;inset:-20%;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.85), transparent),
+      radial-gradient(1.2px 1.2px at 28% 42%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.8px 1.8px at 47% 12%, rgba(255,255,255,.9), transparent),
+      radial-gradient(1.1px 1.1px at 66% 36%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1.5px 1.5px at 82% 22%, rgba(255,255,255,.75), transparent),
+      radial-gradient(1.2px 1.2px at 92% 52%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.4px 1.4px at 6% 62%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.7px 1.7px at 38% 72%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.1px 1.1px at 74% 66%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.3px 1.3px at 58% 88%, rgba(255,255,255,.45), transparent);
+    animation:twinkle 6s ease-in-out infinite alternate;
+    opacity:.85;
+  }
+  @keyframes twinkle{from{opacity:.55}to{opacity:.95}}
+  .aurora{
+    position:absolute;left:-30%;right:-30%;top:-10%;height:70%;
+    background:
+      radial-gradient(60% 50% at 30% 40%, rgba(86,150,255,.16), transparent 70%),
+      radial-gradient(50% 45% at 72% 30%, rgba(120,90,220,.14), transparent 72%),
+      radial-gradient(40% 40% at 50% 75%, rgba(74,211,154,.10), transparent 72%);
+    filter:blur(28px);
+    animation:auroraFloat 14s ease-in-out infinite alternate;
+  }
+  @keyframes auroraFloat{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.05)}}
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+  .wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:36px 20px 56px}
+  .hero{text-align:center;padding:20px 0 8px}
+  .hero-badge{
+    display:inline-block;font-size:11px;letter-spacing:.32em;color:var(--gold);
+    border:1px solid rgba(247,217,139,.35);border-radius:999px;padding:6px 14px;
+    background:rgba(247,217,139,.07);text-transform:uppercase;
+  }
+  .hero h1{
+    margin:18px 0 10px;font-size:clamp(34px,9.4vw,54px);font-weight:800;letter-spacing:.04em;
+    background:linear-gradient(180deg,#fff6dd 0%,#f7d98b 55%,#e8b950 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 22px rgba(247,217,139,.28));
+  }
+  .hero-sub{margin:0;color:var(--dim);font-size:14.5px;line-height:1.9}
+
+  .countdown{margin:26px 0 8px}
+  .cd-tip{text-align:center;font-size:12px;letter-spacing:.22em;color:#8fa3c6;margin-bottom:10px}
+  .cd-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .cd-item{
+    position:relative;border-radius:16px;padding:14px 6px 10px;text-align:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 10px 30px rgba(0,0,0,.35);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .cd-item b{
+    display:block;font-variant-numeric:tabular-nums;font-size:clamp(22px,6.4vw,30px);
+    font-weight:800;color:#fff;letter-spacing:.02em;
+  }
+  .cd-item span{display:block;font-size:11px;color:#93a6c8;margin-top:4px;letter-spacing:.16em}
+  .cd-done{
+    grid-column:1/-1;text-align:center;padding:16px;border-radius:16px;
+    background:rgba(74,211,154,.12);border:1px solid rgba(74,211,154,.35);color:#bff3dd;font-weight:700
+  }
+
+  .compose{
+    margin:26px 0 34px;padding:20px 18px 18px;border-radius:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 18px 50px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  .compose-head h2{margin:0 0 6px;font-size:17px;font-weight:750;color:#fff}
+  .compose-head p{margin:0 0 16px;font-size:12.5px;color:#9db0d2;line-height:1.7}
+  .field{display:block;margin-bottom:14px}
+  .field > span{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#a9bbdb;margin-bottom:8px}
+  .field em{font-style:normal;color:#7f92b4;font-size:12px}
+  .field i{font-style:normal;color:var(--gold)}
+  input,textarea{
+    width:100%;padding:13px 14px;border-radius:14px;color:#fff;font-size:16px;
+    background:rgba(3,7,16,.55);border:1px solid rgba(255,255,255,.14);
+    outline:none;transition:border-color .2s, box-shadow .2s;font-family:inherit;
+  }
+  input::placeholder,textarea::placeholder{color:#6d7f9f}
+  input:focus,textarea:focus{border-color:rgba(247,217,139,.55);box-shadow:0 0 0 3px rgba(247,217,139,.12)}
+  textarea{resize:vertical;min-height:104px;line-height:1.75}
+  .btn{
+    width:100%;border:0;border-radius:999px;padding:15px;font-size:16px;font-weight:800;letter-spacing:.18em;
+    color:#fff;cursor:pointer;font-family:inherit;
+    background:linear-gradient(100deg,#e4556b,#ff7d5c 55%,#f7b45a);
+    box-shadow:0 14px 30px rgba(228,85,107,.32), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:transform .16s, box-shadow .2s, filter .2s;
+  }
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn:disabled{filter:grayscale(.5) brightness(.8);cursor:default;box-shadow:none}
+  .hint{margin:12px 2px 0;font-size:11.5px;color:#7f92b4;text-align:center}
+
+  .wall-head{margin:0 0 16px}
+  .wall-head h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:18px;color:#fff}
+  .pill{
+    font-size:11px;font-weight:600;letter-spacing:.08em;color:#ffd2a8;
+    background:rgba(247,217,139,.12);border:1px solid rgba(247,217,139,.3);
+    padding:4px 10px;border-radius:999px;
+  }
+  .wall-head p{margin:0;font-size:12.5px;color:#8fa3c6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .note{
+    position:relative;border-radius:16px;padding:20px 16px 16px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 30%),
+      linear-gradient(160deg,#fdf7e8,#f6ecd2 60%,#efdfbf);
+    color:var(--paper-ink);
+    box-shadow:0 16px 34px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.6) inset;
+    transform:rotate(var(--rot,0deg));
+    animation:noteIn .5s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .note:before{
+    content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+    width:62px;height:16px;border-radius:3px;
+    background:linear-gradient(180deg,rgba(247,217,139,.95),rgba(232,185,80,.85));
+    box-shadow:0 3px 8px rgba(0,0,0,.28);
+  }
+  .note-text{
+    margin:2px 0 14px;font-size:14.5px;line-height:1.95;white-space:pre-wrap;word-break:break-word;
+    font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;min-height:44px;
+  }
+  .note-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+  .note-name{font-size:12.5px;font-weight:700;color:#7a5a2a;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .note-time{font-size:10.5px;color:#a99271;white-space:nowrap}
+  @keyframes noteIn{from{opacity:0;transform:translateY(14px) rotate(var(--rot,0deg)) scale(.97)}to{opacity:1}}
+
+  .locked{position:relative;border-radius:16px;padding:20px 16px 16px;min-height:132px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px dashed rgba(255,255,255,.18);overflow:hidden}
+  .locked .lines{position:absolute;inset:20px 16px}
+  .locked .lines i{display:block;height:9px;border-radius:5px;margin-bottom:11px;
+    background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.16),rgba(255,255,255,.05));
+    background-size:220% 100%;animation:shimmer 2.6s linear infinite}
+  @keyframes shimmer{from{background-position:0 0}to{background-position:-220% 0}}
+  .lock-tag{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:11.5px;color:#8ea2c4;letter-spacing:.1em}
+  .empty{padding:34px 10px;text-align:center;color:#8ea2c4;font-size:13.5px;line-height:1.9}
+  .empty b{display:block;font-size:26px;margin-bottom:10px}
+
+  .foot{margin-top:44px;text-align:center;color:#7b8dae;font-size:12px;line-height:2}
+  .foot a{color:#a8bde3;text-decoration:none;border-bottom:1px dotted rgba(168,189,227,.5)}
+  .foot .tiny{opacity:.6;font-size:11px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:rgba(10,18,36,.92);border:1px solid rgba(255,255,255,.16);color:#fff;
+    padding:12px 18px;border-radius:14px;font-size:13px;line-height:1.5;max-width:86vw;text-align:center;
+    box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:20;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.stars,.aurora{animation:none}.note{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="aurora"></div></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-badge">2026 · Christmas</div>
+    <h1>圣诞留言墙</h1>
+    <p class="hero-sub">写下想说的话，封进信封。<br />圣诞钟声敲响时，一起拆开。</p>
+  </header>
+
+  <section class="countdown" aria-label="倒计时">
+    <div class="cd-tip" id="cdTip">距离拆封还有</div>
+    <div class="cd-row" id="cdRow">
+      <div class="cd-item"><b id="cdD">--</b><span>天</span></div>
+      <div class="cd-item"><b id="cdH">--</b><span>时</span></div>
+      <div class="cd-item"><b id="cdM">--</b><span>分</span></div>
+      <div class="cd-item"><b id="cdS">--</b><span>秒</span></div>
+    </div>
+  </section>
+
+  <section class="compose" id="compose">
+    <div class="compose-head">
+      <h2>写一张圣诞留言</h2>
+      <p>提交即封存，连你自己也看不到内容，直到 12 月 25 日 00:00 全站同时揭晓。</p>
+    </div>
+    <label class="field">
+      <span>你的昵称</span>
+      <input id="nick" maxlength="16" placeholder="匿名同学" autocomplete="off" />
+    </label>
+    <label class="field">
+      <span>想说的话 <em><i id="counter">0</i> / 120</em></span>
+      <textarea id="body" maxlength="120" rows="4" placeholder="圣诞快乐！希望你今年所有偷偷许下的心愿，明年都能实现。"></textarea>
+    </label>
+    <button id="submitBtn" class="btn" type="button">封 存 留 言</button>
+    <p class="hint">最多 120 字 · 内容公开展示 · 请友善留言</p>
+  </section>
+
+  <section class="wall">
+    <div class="wall-head">
+      <h2>留言墙 <span class="pill" id="wallPill">封存中</span></h2>
+      <p id="wallSub">所有留言将在 12 月 25 日 00:00 同时揭晓</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Made with ❤ by <a href="https://github.com/piaony" target="_blank" rel="noopener">piaony</a></p>
+    <p class="tiny">北京时间 2026-12-25 00:00 自动解锁 · 留言存于 Supabase</p>
+  </footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var API = 'https://kwkewmhmxyjmzdjyutwa.supabase.co/rest/v1';
+  var KEY = 'sb_publishable_tyeDf4FmwSW6j7C7s0Gdfg_Me5HqXkV';
+  var UNLOCK_MS = new Date('2026-12-25T00:00:00+08:00').getTime();
+  var H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
+  var MAX_LEN = 120;
+
+  var $ = function (s) { return document.querySelector(s); };
+  var grid = $('#grid');
+  var DEMO = /(\?|&)demo(=1)?/.test(location.search);
+
+  (function snow() {
+    var c = $('#snow'), ctx;
+    if (!c) return;
+    try { ctx = c.getContext('2d'); } catch (e) { return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0, flakes = [];
+    function resize() {
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(w / 26);
+      n = Math.max(28, Math.min(90, n));
+      flakes = [];
+      for (var i = 0; i < n; i++) {
+        flakes.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: 0.7 + Math.random() * 2.1,
+          vy: 0.25 + Math.random() * 0.75,
+          vx: -0.25 + Math.random() * 0.5,
+          a: 0.25 + Math.random() * 0.55,
+          ph: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    function frame(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy; f.x += f.vx + Math.sin((t / 1400) + f.ph) * 0.5;
+        if (f.y > h + 6) { f.y = -8; f.x = Math.random() * w; }
+        if (f.x < -8) f.x = w + 8; else if (f.x > w + 8) f.x = -8;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(frame);
+  })();
+
+  function toast(msg, ms) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2600);
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  var cdD = $('#cdD'), cdH = $('#cdH'), cdM = $('#cdM'), cdS = $('#cdS');
+  var cdTip = $('#cdTip'), cdRow = $('#cdRow');
+  var unlocked = false;
+
+  function tick() {
+    var left = UNLOCK_MS - Date.now();
+    if (left <= 0) {
+      if (!unlocked) {
+        unlocked = true;
+        cdTip.textContent = '圣诞快乐';
+        cdRow.innerHTML = '<div class="cd-done">🔔 圣诞钟声已敲响，留言墙已揭晓</div>';
+        revealWall(true);
+      }
+      return;
+    }
+    unlocked = false;
+    var s = Math.floor(left / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var hh = Math.floor(s / 3600); s -= hh * 3600;
+    var mm = Math.floor(s / 60); s -= mm * 60;
+    cdD.textContent = pad(d); cdH.textContent = pad(hh);
+    cdM.textContent = pad(mm); cdS.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var nickEl = $('#nick'), bodyEl = $('#body'), counterEl = $('#counter'), btn = $('#submitBtn');
+  bodyEl.addEventListener('input', function () {
+    counterEl.textContent = bodyEl.value.length;
+    if (bodyEl.value.length > MAX_LEN) bodyEl.value = bodyEl.value.slice(0, MAX_LEN);
+  });
+
+  var lastSubmit = Number(localStorage.getItem('xmas_last') || 0);
+
+  function submit() {
+    var nick = (nickEl.value || '').trim() || '匿名同学';
+    var body = (bodyEl.value || '').trim();
+    if (!body) { toast('还没写内容呢～'); bodyEl.focus(); return; }
+    if (body.length > MAX_LEN) { toast('最多 ' + MAX_LEN + ' 字'); return; }
+    if (Date.now() - lastSubmit < 20000) { toast('刚封存过一张，喘口气再来～'); return; }
+
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = '正在封存…';
+
+    fetch(API + '/xmas_messages', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, H),
+      body: JSON.stringify({ nickname: nick.slice(0, 16), body: body })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      lastSubmit = Date.now();
+      localStorage.setItem('xmas_last', String(lastSubmit));
+      bodyEl.value = '';
+      counterEl.textContent = '0';
+      toast('🎄 已封存！12 月 25 日 00:00 见');
+    }).catch(function (e) {
+      console.error(e);
+      toast('提交失败：留言箱还没配置好，或网络不通。稍后再试～', 3200);
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = original;
+      loadCount();
+    });
+  }
+  btn.addEventListener('click', submit);
+  bodyEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit();
+  });
+
+  function loadCount() {
+    fetch(API + '/rpc/xmas_count', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, H),
+      body: '{}'
+    }).then(function (r) {
+      if (!r.ok) throw new Error('rpc');
+      return r.json();
+    }).then(function (n) {
+      var pill = $('#wallPill');
+      if (unlocked) { pill.textContent = n + ' 张留言'; }
+      else { pill.textContent = '已封存 ' + n + ' 张'; }
+    }).catch(function () {});
+  }
+
+  var rendered = false;
+
+  function lockPlaceholders() {
+    var html = '';
+    var n = unlocked ? 0 : (window.innerWidth < 560 ? 3 : 5);
+    for (var i = 0; i < n; i++) {
+      var lens = [70, 44, 86, 56, 92, 62];
+      var lines = '';
+      for (var k = 0; k < 3; k++) {
+        lines += '<i style="width:' + Math.min(92, lens[(i + k) % 6] + k * 6) + '%"></i>';
+      }
+      html += '<div class="locked"><div class="lines">' + lines + '</div>' +
+              '<div class="lock-tag">🔒 圣诞当天揭晓</div></div>';
+    }
+    grid.innerHTML = html || '<div class="empty"><b>🔒</b>留言已全部封存</div>';
+  }
+
+  function demoNotes() {
+    var demo = [
+      { nickname: '班长', body: '希望大家期末都别再抱佛脚了，也抱一次好运吧 🎄', created_at: '2026-12-20T21:10:00+08:00' },
+      { nickname: '匿名同学', body: '今年最大的愿望：把数学作业本写完，然后平安过年。', created_at: '2026-12-21T09:32:00+08:00' },
+      { nickname: '小挞飞', body: '愿所有刷机的人都不翻车，所有手机都能重生。', created_at: '2026-12-22T18:05:00+08:00' },
+      { nickname: '隔壁班', body: '圣诞快乐！记得多穿点，平邑的冬天真的很冷。', created_at: '2026-12-23T22:41:00+08:00' }
+    ];
+    renderNotes(demo);
+  }
+
+  function renderNotes(list) {
+    if (!list || !list.length) {
+      grid.innerHTML = '<div class="empty"><b>🎅</b>还没有留言，第一张留给你</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      var rot = ((i % 4) - 1.5) * 0.9;
+      html += '<div class="note" style="--rot:' + rot.toFixed(2) + 'deg;animation-delay:' + Math.min(i * 40, 400) + 'ms">' +
+                '<div class="note-text">' + esc(it.body) + '</div>' +
+                '<div class="note-foot">' +
+                  '<span class="note-name">— ' + esc(it.nickname || '匿名同学') + '</span>' +
+                  '<span class="note-time">' + fmtTime(it.created_at) + '</span>' +
+                '</div>' +
+              '</div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function revealWall(force) {
+    if (rendered && !force) return;
+    if (DEMO) { rendered = true; demoNotes(); return; }
+
+    grid.innerHTML = '<div class="empty"><b>⏳</b>正在拆信封…</div>';
+    fetch(API + '/xmas_messages?select=id,nickname,body,created_at&order=created_at.desc&limit=500', { headers: H })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (list) {
+        rendered = true;
+        $('#wallSub').textContent = '共 ' + list.length + ' 张留言 · 圣诞快乐';
+        renderNotes(list);
+        loadCount();
+      })
+      .catch(function (e) {
+        console.error(e);
+        grid.innerHTML = '<div class="empty"><b>📭</b>暂时读不到留言，稍后刷新试试</div>';
+      });
+  }
+
+  if (DEMO) {
+    demoNotes();
+    $('#wallPill').textContent = '预览模式';
+    $('#wallSub').textContent = '解锁后的样子（示例留言，不会真实保存）';
+    cdTip.textContent = '预览模式';
+    cdRow.innerHTML = '<div class="cd-done">🎄 这是 12 月 25 日解锁后的效果预览</div>';
+  } else if (Date.now() >= UNLOCK_MS) {
+    unlocked = true; revealWall(true);
+  } else {
+    lockPlaceholders(); loadCount();
+  }
+})();
+</script>
+</body>
+</html>
