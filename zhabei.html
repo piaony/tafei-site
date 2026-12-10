@@ -113,16 +113,13 @@
     display:flex;align-items:center;gap:7px;
   }
   .sp-title::after{content:"";flex:1;height:1px;background:rgba(19,26,9,.15)}
-  .sp-body{
-    margin:7px 0 0;font-size:11.5px;line-height:1.65;
-    color:#3d4a1c;font-weight:600;
+  .sp-row{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:5px 0;font-size:11px;color:#7b8a3c;font-weight:700;letter-spacing:.06em;
+    border-top:1px dashed rgba(19,26,9,.16);
   }
-  .sp-sign{
-    margin-top:8px;padding-top:7px;border-top:1px dashed rgba(19,26,9,.18);
-    display:flex;align-items:center;justify-content:space-between;
-    font-size:10.5px;color:#7b8a3c;font-weight:700;letter-spacing:.04em;
-  }
-  .sp-sign b{font-size:12.5px;color:#131a09;letter-spacing:.02em}
+  .sp-row:first-of-type{margin-top:6px}
+  .sp-row b{font-size:14px;color:#131a09;letter-spacing:.02em;font-weight:900}
 
   .done{
     position:fixed;inset:0;background:#cdf95a;z-index:60;
@@ -164,11 +161,10 @@
     .sub{margin-top:7px;font-size:12px}
     .btns button{padding:12px 8px;font-size:19px}
     .sponsor{margin-top:11px;padding:9px 12px 8px}
-    .sp-body{font-size:11px;line-height:1.55}
   }
   @media (max-height:600px){
-    .facebox{width:min(34vw,132px)}
-    .sp-body{display:none}
+    .facebox{width:min(36vw,140px)}
+    .sp-row{padding:4px 0}
   }
 </style>
 </head>
@@ -191,9 +187,9 @@
     </div>
 
     <div class="sponsor">
-      <div class="sp-title">赞助商承诺</div>
-      <p class="sp-body">本页不含广告、不收集信息、不引导下载，也不记录你是谁。<br>纯属整蛊，笑完直接关掉就行。</p>
-      <div class="sp-sign"><span>页面作者</span><b>piaony</b></div>
+      <div class="sp-title">鸣谢</div>
+      <div class="sp-row"><span>赞助商</span><b>承诺</b></div>
+      <div class="sp-row"><span>作者</span><b>piaony</b></div>
     </div>
   </div>
 
