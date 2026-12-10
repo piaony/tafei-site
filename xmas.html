@@ -132,6 +132,13 @@
   .gift.blur .lk{position:absolute;right:-1px;bottom:2px;font-size:10px;filter:none;opacity:.95}
   .gift.blur{cursor:default}
   @keyframes pop{from{opacity:0;transform:scale(.35) translateY(-8px)}to{opacity:1;transform:none}}
+  .gone{display:flex;flex-direction:column;align-items:center;gap:7px;padding:24px 16px 20px;border-radius:20px;background:rgba(10,18,36,.62);border:1px solid rgba(255,255,255,.1);margin:14px 0 6px}
+  .gone-i{font-size:32px;opacity:.7;filter:grayscale(.4)}
+  .gone b{font-size:15px;color:#fff}
+  .gone span{font-size:12.5px;color:#93a6c8;line-height:1.65;max-width:240px}
+  .gone-btns{display:flex;gap:9px;width:100%;margin-top:8px}
+  .gone-btns .btn,.gone-btns .ghost{flex:1;width:auto;padding:11px;font-size:13.5px;letter-spacing:.04em}
+  .reset-link{margin-top:7px;font-size:11px;color:#7f8fae;background:none;border:0;font-family:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:2px}
   .stage-foot{text-align:center;font-size:12.5px;color:#93a6c8;margin:8px 0 4px}
   .stage-foot b{color:#ffe6b3}
   .tcompose{margin:18px 0 24px;padding:18px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13)}
@@ -269,6 +276,7 @@
         <div class="zt-mine" id="myTreeBox" hidden>
           <div class="mine-row"><span>我的圣诞树</span><b id="mineCode">------</b></div>
           <button class="zt-main" id="mineEnter" type="button">进入我的圣诞树</button>
+          <button class="reset-link" id="resetBinding" type="button">重置本机记录</button>
         </div>
         <button class="zt-main" id="createBtn" type="button">🌲 创建我的圣诞树</button>
         <div class="zt-find">
@@ -1043,7 +1051,7 @@
     fetch(API+'/rpc/xmas_tree_get',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code})})
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(res){
-      if(!res||!res.code){$('#stage').innerHTML='';$('#stageFoot').innerHTML='没有找到编号 <b>'+esc(code)+'</b> 的树<br>检查一下编号有没有输错';return Promise.reject('notfound')}
+      if(!res||!res.code){goneTree(code);return Promise.reject('notfound')}
       chosenType=res.tree_type||'classic';applyTheme(chosenType);$('#treeSvg').outerHTML=treeSvg(chosenType).replace('<svg ','<svg id="treeSvg" ');
       setMusic(res.music||'jingle');
       return fetch(API+'/rpc/xmas_tree_mine',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:code,p_key:ownerKey()})})
@@ -1241,7 +1249,7 @@
     var code=randCode();
     if(DEMO){showCode(code);return}
     fetch(API+'/xmas_trees',{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({code:code,tree_type:chosenType,owner_key:ownerKey(),music:chosenMusic})})
-    .then(function(r){if(r.status===409||r.status===400){if(tries>0)makeTree(tries-1);else toast('创建失败，稍后再试');return}if(!r.ok)throw 0;showCode(code)})
+    .then(function(r){if(r.status===409||r.status===400){if(tries>0){makeTree(tries-1);return}findMyTree(true).then(function(found){if(!found)toast('创建失败：这台设备已有记录，先在首页点「重置本机记录」',4200)});return}if(!r.ok)throw 0;showCode(code)})
     .catch(function(){toast('创建失败，检查一下网络～',3000)})
   }
   $('#createGo').addEventListener('click',function(){var b=$('#createGo');b.disabled=true;b.textContent='正在种树…';makeTree(4);setTimeout(function(){b.disabled=false;b.textContent='生成我的专属编号'},1500)});
@@ -1254,6 +1262,43 @@
   function syncHome(){
     if(myCode){$('#myTreeBox').hidden=false;$('#mineCode').textContent=myCode;$('#createBtn').hidden=true}
     else{$('#myTreeBox').hidden=true;$('#createBtn').hidden=false}
+  }
+  function resetLocal(){
+    try{localStorage.removeItem(LS_CODE);localStorage.removeItem(LS_KEY);localStorage.removeItem(LS_MUSIC);}catch(e){}
+    myCode='';syncHome();
+  }
+  function findMyTree(quiet){
+    var k=lsGet(LS_KEY);if(!k)return Promise.resolve(false);
+    return fetch(API+'/rpc/xmas_tree_find',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_key:k})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(c){
+      if(typeof c!=='string'||!c)return false;
+      lsSet(LS_CODE,c);myCode=c;syncHome();
+      if(!quiet)toast('已找回你之前种的树：'+c,3400);
+      return true;
+    }).catch(function(){return false});
+  }
+  function checkBinding(){
+    var c=myCode;if(!c)return;
+    fetch(API+'/rpc/xmas_tree_get',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_code:c})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(res){
+      if(res&&res.code)return;
+      if(myCode!==c)return;
+      resetLocal();
+      toast('原来的圣诞树已经不在了，本机记录已重置，可以重新种一棵',4000);
+    }).catch(function(){});
+  }
+  function goneTree(code){
+    var mine=!!(myCode&&myCode===code);
+    $('#stage').innerHTML='';
+    $('#stage').style.display='none';
+    if($('#growBox'))$('#growBox').style.display='none';
+    var sr=document.querySelector('.share-row');if(sr)sr.style.display='none';
+    var tc=document.querySelector('.tcompose');if(tc)tc.style.display='none';
+    $('#stageFoot').innerHTML='<div class="gone"><div class="gone-i">🎄</div><b>这棵树已经不在了</b><span>编号 <b>'+esc(code)+'</b> 没有被找到'+(mine?'——它可能被清空重建过，本机绑定的记录也失效了':'，检查一下编号有没有输错')+'。</span><div class="gone-btns"><button class="btn" id="goneHome" type="button">'+(mine?'重新种一棵':'回首页')+'</button>'+(mine?'<button class="ghost" id="goneReset" type="button">清空本机记录</button>':'')+'</div></div>';
+    $('#goneHome').onclick=function(){if(mine)resetLocal();location.href=location.pathname+'?home=1'};
+    if(mine)$('#goneReset').onclick=function(){resetLocal();toast('本机记录已清空，可以重新种一棵');location.href=location.pathname+'?home=1'};
   }
   function treeLink(code){return location.origin+location.pathname+'?tree='+code}
   /* ---------- 分享海报 ---------- */
@@ -1394,6 +1439,10 @@
     copyText(url,'🔗 这棵树的链接已复制，发给对方就能直接进来','复制失败，手动复制：'+url);
   });
   $('#mineEnter').addEventListener('click',function(){if(myCode)location.href=treeLink(myCode)});
+  $('#resetBinding').addEventListener('click',function(){
+    if(!confirm('清空本机记录？清空后可以重新种一棵新树，旧编号不会恢复。'))return;
+    resetLocal();toast('本机记录已清空，点「创建我的圣诞树」重新开始');
+  });
 
   /* 搜索 */
   $('#codeGo').addEventListener('click',function(){
@@ -1416,6 +1465,8 @@
   /* 默认进入首页：不再自动跳转到本机的树 */
   else{
     if(DEMO){$('#wallPill').textContent='预览模式';}
+    if(!DEMO&&!myCode)findMyTree(false);
+    if(!DEMO&&myCode)checkBinding();
     if(Date.now()>=UNLOCK_MS){unlocked=true;revealWall()}
     else{lockCards();loadCount()}
   }
