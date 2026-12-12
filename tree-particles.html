@@ -117,13 +117,59 @@
     background:#03060c;z-index:40;font-size:13px;color:#8fb0cf;letter-spacing:.12em;
     transition:opacity .5s;
   }
+  /* ---------- 隐藏后台（卡密） ---------- */
+  .brand{cursor:pointer;-webkit-user-select:none;user-select:none}
+  .adm{position:fixed;inset:0;z-index:60;display:none;background:rgba(8,3,18,.72);backdrop-filter:blur(14px)}
+  .adm.on{display:flex;align-items:center;justify-content:center;padding:16px}
+  .admCard{width:100%;max-width:520px;max-height:88vh;display:flex;flex-direction:column;
+    background:linear-gradient(170deg,rgba(46,18,64,.96),rgba(24,10,38,.97));
+    border:1px solid rgba(196,107,255,.4);border-radius:20px;
+    box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05) inset;
+    font:14px/1.6 -apple-system,"PingFang SC",sans-serif;color:#efe6ff;overflow:hidden}
+  .admHead{display:flex;align-items:center;gap:10px;padding:14px 18px;
+    border-bottom:1px solid rgba(196,107,255,.22);font-size:15px;letter-spacing:.5px}
+  .admHead b{color:#ffb3dd;font-weight:600}
+  .admHead span{flex:1}
+  .admX{width:30px;height:30px;border-radius:50%;border:1px solid rgba(196,107,255,.35);
+    background:transparent;color:#d9c6ff;font-size:18px;line-height:1;cursor:pointer}
+  .admBody{padding:14px 18px;overflow-y:auto;flex:0 1 auto;max-height:calc(88vh - 128px);display:flex;flex-direction:column;gap:12px}
+  .admBody::-webkit-scrollbar{width:5px}
+  .admBody::-webkit-scrollbar-thumb{background:rgba(196,107,255,.5);border-radius:3px}
+  .gItem{border:1px solid rgba(196,107,255,.2);border-radius:14px;padding:12px;
+    background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:8px}
+  .gTop{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9a8ff}
+  .gTop b{color:#fff;font-size:13px}
+  .gTop .del{margin-left:auto;border:1px solid rgba(255,110,140,.45);background:rgba(255,80,120,.12);
+    color:#ff9db4;border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer}
+  .row{display:flex;gap:8px;align-items:center}
+  .row label{width:52px;flex:none;color:#b39ad0;font-size:12px}
+  .adm input[type=text],.adm input[type=password],.adm input[type=url],.adm select{
+    flex:1;min-width:0;background:rgba(12,5,22,.8);border:1px solid rgba(196,107,255,.3);
+    border-radius:9px;color:#fff;padding:8px 10px;font-size:13px;outline:none;font-family:inherit}
+  .adm input:focus,.adm select:focus{border-color:#c46bff;box-shadow:0 0 0 3px rgba(196,107,255,.15)}
+  .adm input[type=color]{width:38px;height:32px;padding:0;border:1px solid rgba(196,107,255,.3);
+    border-radius:9px;background:transparent;cursor:pointer}
+  .adm input[type=range]{flex:1;accent-color:#c46bff;height:20px}
+  .admFoot{padding:12px 18px;border-top:1px solid rgba(196,107,255,.22);display:flex;gap:10px}
+  .btn{border:none;border-radius:11px;padding:10px 16px;font-size:13px;cursor:pointer;
+    font-family:inherit;transition:transform .15s,filter .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.pri{flex:1;background:linear-gradient(100deg,#ff5fa8,#c46bff);color:#fff;font-weight:600;
+    box-shadow:0 8px 24px rgba(196,107,255,.35)}
+  .btn.gho{background:rgba(255,255,255,.07);color:#d9c6ff;border:1px solid rgba(196,107,255,.3)}
+  .toast{position:fixed;left:50%;top:26px;transform:translate(-50%,-16px);z-index:80;
+    padding:10px 20px;border-radius:999px;font-size:13px;color:#fff;
+    background:linear-gradient(100deg,rgba(255,95,168,.95),rgba(196,107,255,.95));
+    box-shadow:0 10px 30px rgba(196,107,255,.4);opacity:0;pointer-events:none;transition:.3s}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
   .loader.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
 <canvas id="scene"></canvas>
 
-<div class="brand"><i></i>挞飞 · 粒子圣诞树 2026</div>
+<div class="brand" id="brand"><i></i>挞飞 · 粒子圣诞树 2026</div>
 <div class="hint" id="hint">拖动旋转 · 双指缩放 · 点水晶礼物</div>
 
 <div class="modal" id="modal" hidden>
@@ -139,6 +185,19 @@
   <span class="cn">圣诞快乐 · 2026</span>
 </div>
 
+
+<div class="adm" id="adm">
+  <div class="admCard">
+    <div class="admHead"><b id="admTitle">礼物后台</b><span></span><button class="admX" id="admX">×</button></div>
+    <div class="admBody" id="admBody"></div>
+    <div class="admFoot" id="admFoot">
+      <button class="btn gho" id="admAdd">＋ 挂新礼物</button>
+      <button class="btn pri" id="admSave">保存并应用</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
 <div class="loader" id="loader">正在汇聚粒子…</div>
 
 <script type="module">
@@ -148,12 +207,12 @@
    photo → src 图片地址；voice → src 音频地址，或用 say 走系统朗读
    ============================================================ */
 const GIFTS = [
-  { type:'photo', color:0xd93b3b, photo:'A', cap:'第一份礼物 · 一张照片' },
-  { type:'voice', color:0xe8a33d, say:'圣诞快乐，今年也要过得好好的', cap:'第二份礼物 · 一段语音' },
-  { type:'photo', color:0x3b7ad9, photo:'B', cap:'第三份礼物 · 一张照片' },
-  { type:'voice', color:0x39a56b, say:'这个礼物是专门留给你的', cap:'第四份礼物 · 一段语音' },
-  { type:'photo', color:0x9b5fd6, photo:'C', cap:'第五份礼物 · 一张照片' },
-  { type:'voice', color:0xd94f8e, say:'拆到这里，说明你全都拆开了', cap:'第六份礼物 · 一段语音' }
+  { type:'photo', style:'cube',    color:'#ff5b7f', photo:'A', cap:'第一份礼物 · 一张照片', y:1.15, a:0.35 },
+  { type:'voice', style:'jewel',   color:'#ffd166', say:'圣诞快乐，今年也要过得好好的', cap:'第二份礼物 · 一段语音', y:2.05, a:1.62 },
+  { type:'photo', style:'pyramid', color:'#4aa8ff', photo:'B', cap:'第三份礼物 · 一张照片', y:1.52, a:2.75 },
+  { type:'voice', style:'drum',    color:'#5ce0a8', say:'这个礼物是专门留给你的', cap:'第四份礼物 · 一段语音', y:2.50, a:3.95 },
+  { type:'photo', style:'prism',   color:'#b06cff', photo:'C', cap:'第五份礼物 · 一张照片', y:1.88, a:5.15 },
+  { type:'voice', style:'ribbon',  color:'#ff7fd8', say:'拆到这里，说明你全都拆开了', cap:'第六份礼物 · 一段语音', y:2.95, a:0.95 }
 ];
 
 function placeholderPhoto(a, b, emoji, label){
@@ -612,60 +671,130 @@ floorGlow.scale.set(6.4, 6.4, 1);
 floorGlow.position.y = 0.02;
 scene.add(floorGlow);
 
-/* ---------- 水晶礼物 ---------- */
+/* ---------- 水晶礼物（多种样式，可动态重建） ---------- */
 const gifts = [];
 const giftMeshes = [];
-const GIFT_SPOTS = [
-  { a: 0.35, y: 1.10 },
-  { a: 1.62, y: 2.00 },
-  { a: 2.75, y: 1.48 },
-  { a: 3.95, y: 2.48 },
-  { a: 5.15, y: 1.86 }
-];
+let giftGroup = new THREE.Group();
+tree.add(giftGroup);
+
+const GIFT_STYLES = ['cube', 'ribbon', 'jewel', 'pyramid', 'drum', 'prism'];
+
+function giftGeometry(style, S){
+  switch(style){
+    case 'jewel':   return new THREE.OctahedronGeometry(S * 0.78, 0);
+    case 'pyramid': return new THREE.ConeGeometry(S * 0.78, S * 1.25, 4);
+    case 'drum':    return new THREE.CylinderGeometry(S * 0.52, S * 0.52, S * 0.82, 18);
+    case 'prism':   return new THREE.CylinderGeometry(S * 0.66, S * 0.66, S * 0.95, 3);
+    default:        return new THREE.BoxGeometry(S, S, S);
+  }
+}
 
 function makeGift(cfg, idx){
-  const spot = GIFT_SPOTS[idx % GIFT_SPOTS.length];
-  const S = 0.22;
-  const r = envR(spot.y) * 0.92 + S * 0.45;
+  const S = 0.235;
+  const y = (typeof cfg.y === 'number') ? cfg.y : 1.2 + idx * 0.25;
+  const a = (typeof cfg.a === 'number') ? cfg.a : idx * 1.05;
+  const r = envR(y) * 0.92 + S * 0.5;
 
   const g = new THREE.Group();
-  g.position.set(Math.cos(spot.a) * r, spot.y, Math.sin(spot.a) * r);
-  g.rotation.y = -spot.a;
-  tree.add(g);
+  g.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+  g.rotation.y = -a;
+  giftGroup.add(g);
 
-  const col = new THREE.Color(cfg.color);
-  const box = new THREE.Mesh(
-    new THREE.BoxGeometry(S, S, S),
-    new THREE.MeshStandardMaterial({
-      color: col, emissive: col.clone().multiplyScalar(0.7), emissiveIntensity: 0.9,
-      metalness: 0.55, roughness: 0.25, transparent: true, opacity: 0.88
-    })
-  );
+  const col = new THREE.Color(cfg.color || '#ff7fd8');
+  const geo = giftGeometry(cfg.style, S);
+  const body = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    color: col, emissive: col.clone().multiplyScalar(0.85), emissiveIntensity: 1.15,
+    metalness: 0.55, roughness: 0.18, transparent: true, opacity: 0.96
+  }));
+
+  const group = new THREE.Group();
+  group.add(body);
+
+  if(cfg.style === 'ribbon' || cfg.style === 'cube'){
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffe2a8, emissive: 0xffb347, emissiveIntensity: 0.9, metalness: 0.7, roughness: 0.2 });
+    const r1 = new THREE.Mesh(new THREE.BoxGeometry(S * 1.03, 0.028, 0.028), gold);
+    const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, S * 1.03), gold);
+    for(let k = 0; k < 3; k++){
+      const rr = r1.clone(); rr.position.y = -S * 0.32 + k * S * 0.32; group.add(rr);
+      const rr2 = r2.clone(); rr2.position.y = -S * 0.32 + k * S * 0.32; group.add(rr2);
+    }
+  }
+
   const edge = new THREE.LineSegments(
-    new THREE.EdgesGeometry(box.geometry),
-    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
+    new THREE.EdgesGeometry(geo, 24),
+    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
   );
+  group.add(edge);
+
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({
     map: GLOW_TEX, color: col, transparent: true,
-    blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.35
+    blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.31
   }));
-  glow.scale.set(0.8, 0.8, 1);
+  glow.scale.set(0.84, 0.84, 1);
 
-  const inner = new THREE.Group();
-  inner.add(box, edge);
-  g.add(glow, inner);
+  g.add(glow, group);
 
   const rec = {
-    cfg, idx, group: g, inner, glow,
-    color: col, opened: false, shrink: 1, phase: Math.random() * 6.28
+    cfg, idx, group: g, inner: group, glow,
+    color: col, opened: false, shrink: 1, grow: 0, phase: Math.random() * 6.28
   };
   gifts.push(rec);
 
-  [box].forEach(m => { m.userData.giftIndex = idx; giftMeshes.push(m); });
+  body.userData.giftIndex = idx;
+  giftMeshes.push(body);
   return rec;
 }
 
-GIFTS.forEach((cfg, i) => makeGift(cfg, i));
+function clearGifts(){
+  for(let i = giftGroup.children.length - 1; i >= 0; i--){
+    const c = giftGroup.children[i];
+    c.traverse(o => {
+      if(o.geometry) o.geometry.dispose();
+      if(o.material) o.material.dispose();
+    });
+    giftGroup.remove(c);
+  }
+  gifts.length = 0;
+  giftMeshes.length = 0;
+}
+
+function rebuildGifts(list){
+  clearGifts();
+  list.forEach((cfg, i) => makeGift(cfg, i));
+}
+
+const CFG_KEY = 'tp_gifts_v1';
+
+function decodeHash(){
+  try{
+    const m = location.hash.match(/[#&]g=([^&]+)/);
+    if(!m) return null;
+    const txt = decodeURIComponent(escape(atob(decodeURIComponent(m[1]))));
+    const arr = JSON.parse(txt);
+    if(Array.isArray(arr) && arr.length) return arr;
+  }catch(e){}
+  return null;
+}
+function encodeHash(list){
+  try{
+    return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(list)))));
+  }catch(e){ return ''; }
+}
+
+function loadGiftConfig(){
+  const fromHash = decodeHash();
+  if(fromHash) return fromHash;
+  try{
+    const raw = localStorage.getItem(CFG_KEY);
+    if(raw){
+      const arr = JSON.parse(raw);
+      if(Array.isArray(arr) && arr.length) return arr;
+    }
+  }catch(e){}
+  return GIFTS.slice();
+}
+let giftConfig = loadGiftConfig();
+rebuildGifts(giftConfig);
 
 /* ---------- 飘雪 ---------- */
 function dotTexture(){
@@ -721,7 +850,7 @@ scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({
 /* ---------- 粒子爆炸 ---------- */
 const bursts = [];
 function burst(pos, color){
-  const N = 170;
+  const N = 260;
   const geo = new THREE.BufferGeometry();
   const p = new Float32Array(N*3);
   const v = [];
@@ -729,7 +858,7 @@ function burst(pos, color){
     p[i*3] = pos.x; p[i*3+1] = pos.y; p[i*3+2] = pos.z;
     const th = Math.random() * Math.PI * 2;
     const ph = Math.acos(2*Math.random() - 1);
-    const sp = 0.9 + Math.random() * 2.4;
+    const sp = 1.1 + Math.random() * 2.6;
     v.push(new THREE.Vector3(
       Math.sin(ph)*Math.cos(th)*sp,
       Math.cos(ph)*sp + 0.7,
@@ -738,12 +867,12 @@ function burst(pos, color){
   }
   geo.setAttribute('position', new THREE.BufferAttribute(p, 3));
   const mat = new THREE.PointsMaterial({
-    size: 0.075, map: SNOW_TEX, color: color, transparent:true, opacity:1,
+    size: 0.095, map: SNOW_TEX, color: color, transparent:true, opacity:1,
     depthWrite:false, blending:THREE.AdditiveBlending
   });
   const pts = new THREE.Points(geo, mat);
   scene.add(pts);
-  bursts.push({ pts, v, life: 1.25, max: 1.25 });
+  bursts.push({ pts, v, life: 1.6, max: 1.6, origin: pos.clone(), reform: true });
 }
 
 /* ---------- 交互 ---------- */
@@ -791,10 +920,11 @@ function openGift(idx){
   g.inner.getWorldPosition(world);
   burst(world, g.color);
   g.shrink = 1;
+  g.grow = 0;
 
-  setTimeout(() => showModal(g.cfg), 280);
+  setTimeout(() => showModal(g.cfg), 640);
 
-  if(openedSet.size === GIFTS.length){
+  if(openedSet.size === gifts.length){
     hint.textContent = '全部拆完啦 · 圣诞快乐';
   }
 }
@@ -811,6 +941,23 @@ function closeModal(){
   stopMedia();
   modal.hidden = true;
   mbody.innerHTML = '';
+
+  // 礼物重组：0.1 秒后在原位重新长回来
+  setTimeout(() => {
+    gifts.forEach(g => {
+      if(g.opened){
+        g.opened = false;
+        g.shrink = 0;
+        g.grow = 0.001;
+        g.group.visible = true;
+        g.inner.scale.setScalar(0.001);
+        openedSet.delete(g.idx);
+      }
+    });
+    if(openedSet.size < gifts.length){
+      hint.textContent = '拖动旋转 · 双指缩放 · 点水晶礼物';
+    }
+  }, 120);
 }
 
 document.getElementById('mclose').addEventListener('click', closeModal);
@@ -927,11 +1074,19 @@ function animate(){
       g.inner.rotation.y = t * 0.6 + g.phase;
     }
     if(g.opened && g.shrink > 0){
-      g.shrink -= dt * 2.4;
-      const s = Math.max(0, g.shrink);
-      g.inner.scale.setScalar(s);
-      g.inner.rotation.y += dt * 6;
-      if(g.shrink <= 0) g.group.visible = false;
+      g.shrink -= dt * 3.2;
+      const sc = Math.max(0, g.shrink);
+      g.inner.scale.setScalar(sc);
+      g.inner.rotation.y += dt * 7;
+      if(g.shrink <= 0){ g.group.visible = false; g.shrink = 0; }
+    }
+    if(g.grow > 0){
+      g.grow += dt * 1.9;
+      const k = Math.min(1, g.grow);
+      const e = 1 - Math.pow(1 - k, 3);
+      const pulse = 1 + Math.sin(k * Math.PI) * 0.18;
+      g.inner.scale.setScalar(e * pulse);
+      if(g.grow >= 1){ g.grow = 0; g.inner.scale.setScalar(1); }
     }
   }
 
@@ -940,12 +1095,30 @@ function animate(){
     const b = bursts[i];
     b.life -= dt;
     const arr = b.pts.geometry.attributes.position.array;
-    for(let j = 0; j < b.v.length; j++){
-      const vel = b.v[j];
-      vel.y -= 2.6 * dt;
-      arr[j*3]   += vel.x * dt;
-      arr[j*3+1] += vel.y * dt;
-      arr[j*3+2] += vel.z * dt;
+    const age = b.max - b.life;
+    if(b.reform){
+      for(let j = 0; j < b.v.length; j++){
+        const vel = b.v[j];
+        if(age < 0.5){
+          arr[j*3]   += vel.x * dt;
+          arr[j*3+1] += vel.y * dt;
+          arr[j*3+2] += vel.z * dt;
+        }else{
+          const o = b.origin;
+          const k = Math.min(1, dt * (2.2 + age * 3.5));
+          arr[j*3]   += (o.x - arr[j*3])   * k;
+          arr[j*3+1] += (o.y - arr[j*3+1]) * k;
+          arr[j*3+2] += (o.z - arr[j*3+2]) * k;
+        }
+      }
+    }else{
+      for(let j = 0; j < b.v.length; j++){
+        const vel = b.v[j];
+        vel.y -= 2.6 * dt;
+        arr[j*3]   += vel.x * dt;
+        arr[j*3+1] += vel.y * dt;
+        arr[j*3+2] += vel.z * dt;
+      }
     }
     b.pts.geometry.attributes.position.needsUpdate = true;
     b.pts.material.opacity = Math.max(0, b.life / b.max);
@@ -1192,6 +1365,166 @@ composite();
 loader.classList.add('hide');
 setTimeout(() => loader.remove(), 700);
 animate();
+
+
+/* ============================================================
+   隐藏后台：连点左上角「挞飞」5 次 → 输入卡密 → 编辑礼物
+   ============================================================ */
+const PASS = 'piaony666';
+const admEl = document.getElementById('adm');
+const admBody = document.getElementById('admBody');
+const admFoot = document.getElementById('admFoot');
+const admTitle = document.getElementById('admTitle');
+const toastEl = document.getElementById('toast');
+
+const STYLE_CN = {
+  cube: '方礼盒', ribbon: '绑带礼盒', jewel: '八面宝石',
+  pyramid: '尖顶礼包', drum: '圆柱礼罐', prism: '三角礼柱'
+};
+
+let draft = null;
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toastEl.classList.remove('on'), 1800);
+}
+
+function openAdm(){ admEl.classList.add('on'); }
+function closeAdm(){ admEl.classList.remove('on'); }
+
+function showLogin(){
+  admTitle.textContent = '礼物后台';
+  admFoot.style.display = 'none';
+  admBody.innerHTML = `
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:12px;padding:8px 0 4px">
+      <div style="color:#c9a8ff;font-size:13px">请输入卡密</div>
+      <input type="password" id="pw" placeholder="••••••••" autocomplete="off">
+      <button class="btn pri" id="pwGo" style="width:100%">进入编辑</button>
+    </div>`;
+  const pw = document.getElementById('pw');
+  pw.focus();
+  const go = () => {
+    if(pw.value.trim() === PASS){
+      draft = JSON.parse(JSON.stringify(giftConfig));
+      renderEditor();
+      toast('卡密正确 · 可以编辑了');
+    }else{
+      pw.value = '';
+      pw.placeholder = '卡密不对';
+      toast('卡密不对');
+    }
+  };
+  document.getElementById('pwGo').onclick = go;
+  pw.onkeydown = e => { if(e.key === 'Enter') go(); };
+}
+
+function renderEditor(){
+  admTitle.textContent = '礼物后台 · ' + draft.length + ' 件';
+  admFoot.style.display = 'flex';
+  admBody.innerHTML = '';
+
+  draft.forEach((g, i) => {
+    const item = document.createElement('div');
+    item.className = 'gItem';
+
+    const styleOpts = Object.keys(STYLE_CN)
+      .map(k => `<option value="${k}" ${g.style === k ? 'selected' : ''}>${STYLE_CN[k]}</option>`).join('');
+
+    item.innerHTML = `
+      <div class="gTop"><b>礼物 ${i + 1}</b><span>${g.type === 'photo' ? '照片' : '语音'}</span>
+        <button class="del" data-del="${i}">删除</button></div>
+      <div class="row"><label>造型</label>
+        <select data-f="style" data-i="${i}">${styleOpts}</select>
+        <input type="color" data-f="color" data-i="${i}" value="${g.color || '#ff7fd8'}">
+      </div>
+      <div class="row"><label>类型</label>
+        <select data-f="type" data-i="${i}">
+          <option value="photo" ${g.type === 'photo' ? 'selected' : ''}>照片</option>
+          <option value="voice" ${g.type === 'voice' ? 'selected' : ''}>语音</option>
+        </select>
+      </div>
+      <div class="row"><label>${g.type === 'photo' ? '图片' : '音频'}</label>
+        <input type="url" data-f="${g.type === 'photo' ? 'photoUrl' : 'src'}" data-i="${i}"
+          placeholder="${g.type === 'photo' ? '图片外链 https://…' : '音频直链 https://…（可留空）'}"
+          value="${g.type === 'photo' ? (g.photoUrl || '') : (g.src || '')}">
+      </div>
+      ${g.type === 'voice' ? `<div class="row"><label>朗读词</label>
+        <input type="text" data-f="say" data-i="${i}" value="${g.say || ''}" placeholder="没有音频链接时用系统朗读"></div>` : ''}
+      <div class="row"><label>说明</label>
+        <input type="text" data-f="cap" data-i="${i}" value="${g.cap || ''}" placeholder="底部小字说明"></div>
+      <div class="row"><label>高度</label>
+        <input type="range" min="0.9" max="3.2" step="0.05" data-f="y" data-i="${i}" value="${g.y || 1.2}"></div>
+      <div class="row"><label>方位</label>
+        <input type="range" min="0" max="6.28" step="0.02" data-f="a" data-i="${i}" value="${g.a || 0}"></div>
+    `;
+    admBody.appendChild(item);
+  });
+
+  admBody.querySelectorAll('input,select').forEach(el => {
+    el.oninput = el.onchange = () => {
+      const i = +el.dataset.i, f = el.dataset.f;
+      const v = (f === 'y' || f === 'a') ? parseFloat(el.value) : el.value;
+      draft[i][f] = v;
+      if(f === 'type'){
+        if(v === 'photo'){ draft[i].say = draft[i].say || ''; }
+        renderEditor();
+      }
+    };
+  });
+  admBody.querySelectorAll('[data-del]').forEach(b => {
+    b.onclick = () => {
+      draft.splice(+b.dataset.del, 1);
+      renderEditor();
+    };
+  });
+}
+
+document.getElementById('admAdd').onclick = () => {
+  if(!draft) return;
+  draft.push({
+    type: 'photo', style: 'cube', color: '#ff7fd8', photoUrl: '',
+    cap: '第 ' + (draft.length + 1) + ' 份礼物',
+    y: 1.2 + Math.random() * 1.6, a: Math.random() * 6.28
+  });
+  renderEditor();
+  admBody.scrollTop = admBody.scrollHeight;
+};
+
+document.getElementById('admSave').onclick = () => {
+  if(!draft) return;
+  giftConfig = JSON.parse(JSON.stringify(draft));
+  try{ localStorage.setItem(CFG_KEY, JSON.stringify(giftConfig)); }catch(e){}
+
+  const code = encodeHash(giftConfig);
+  if(code && code.length < 2000){
+    history.replaceState(null, '', '#g=' + code);
+  }
+
+  rebuildGifts(giftConfig);
+  openedSet.clear();
+  hint.textContent = '已更新 · 点礼物拆开看看';
+  setTimeout(() => { hint.textContent = '拖动旋转 · 双指缩放 · 点水晶礼物'; }, 2600);
+  toast(code && code.length < 2000 ? '已保存 · 当前网址就是定制版链接' : '已保存并应用');
+  closeAdm();
+};
+
+document.getElementById('admX').onclick = closeAdm;
+admEl.addEventListener('click', e => { if(e.target === admEl) closeAdm(); });
+
+// 连点 5 次进入
+let tapCount = 0, tapTimer = null;
+document.getElementById('brand').addEventListener('click', () => {
+  tapCount++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { tapCount = 0; }, 900);
+  if(tapCount >= 5){
+    tapCount = 0;
+    openAdm();
+    showLogin();
+  }
+});
 
 </script>
 </body>
