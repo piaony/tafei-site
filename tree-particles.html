@@ -402,19 +402,74 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
-/* ---------- 粒子水晶树 ---------- */
+/* ---------- 粒子水晶树（树干 + 分层枝叶） ---------- */
 const tree = new THREE.Group();
 scene.add(tree);
 
 const TREE_H = 4.05;
 const R0 = 1.70;
 
-function envR(y){
-  const u = Math.min(1, Math.max(0, (y - 0.15) / TREE_H));
-  return R0 * Math.pow(1 - u, 1.02);
+const TIER_N = 9;
+const TIERS = [];
+for(let i = 0; i < TIER_N; i++){
+  const t = i / (TIER_N - 1);
+  const band = (TREE_H - 0.88) / TIER_N;
+  TIERS.push({
+    baseY: 0.88 + t * (TREE_H - 0.88),
+    band: band,
+    R: (R0 * 0.99) * Math.pow(1 - t, 1.0) + 0.045,
+    t: t
+  });
 }
 
-const P_COUNT = 9000;
+function tierRadius(T, v){ return T.R * (1 - v * 0.62); }
+
+function envR(y){
+  let best = 0;
+  for(let i = 0; i < TIERS.length; i++){
+    const T = TIERS[i];
+    if(y >= T.baseY && y <= T.baseY + T.band){
+      const r = tierRadius(T, (y - T.baseY) / T.band);
+      if(r > best) best = r;
+    }
+  }
+  return best > 0.02 ? best : 0.06;
+}
+
+/* 树干 */
+const trunkMat = new THREE.MeshStandardMaterial({
+  color: 0x1a0a2c, emissive: 0x5c2496, emissiveIntensity: 0.12,
+  metalness: 0.35, roughness: 0.42
+});
+const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.105, 0.95, 20, 1), trunkMat);
+trunk.position.y = 0.44;
+tree.add(trunk);
+
+
+
+const root = new THREE.Mesh(
+  new THREE.ConeGeometry(0.22, 0.14, 20, 1),
+  new THREE.MeshStandardMaterial({ color: 0x220d36, emissive: 0x5c1fa0, emissiveIntensity: 0.5, roughness: 0.7 })
+);
+root.position.y = 0.07;
+tree.add(root);
+
+const bulbs2 = null;
+
+
+
+/* 分层枝叶：半透水晶锥 + 发光层边 */
+const branchMat = new THREE.MeshStandardMaterial({
+  color: 0x7b3cc0, emissive: 0xa85cff, emissiveIntensity: 0.28,
+  metalness: 0.3, roughness: 0.55, transparent: true, opacity: 0.1,
+  side: THREE.DoubleSide, depthWrite: false
+});
+const rimMat = new THREE.MeshBasicMaterial({
+  color: 0xffa6ee, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+});
+
+/* 粒子 */
+const P_COUNT = 11000;
 const pGeo = new THREE.BufferGeometry();
 const pPos = new Float32Array(P_COUNT * 3);
 const pTarget = new Float32Array(P_COUNT * 3);
@@ -429,16 +484,20 @@ const cTop = new THREE.Color(0xc46bff);
 const tmpC = new THREE.Color();
 
 for(let i = 0; i < P_COUNT; i++){
-  const u = Math.pow(Math.random(), 1.45);
-  const y = 0.16 + u * TREE_H;
-  const baseR = R0 * Math.pow(1 - u, 1.02);
+  // 下层更密
+  const ti = Math.min(TIER_N - 1, Math.floor(Math.pow(Math.random(), 1.35) * TIER_N));
+  const T = TIERS[ti];
+  const v = Math.random();
+  const baseR = tierRadius(T, v);
+
+  const shell = Math.random() < 0.76;
+  const rr = shell ? baseR * (0.95 + Math.random() * 0.09) : baseR * (0.3 + Math.random() * 0.62);
+
   const arm = Math.floor(Math.random() * 5);
-  const ang = u * 17 + arm * (Math.PI * 2 / 5) + (Math.random() - 0.5) * 0.75;
-  const shell = Math.random() < 0.66;
-  const rr = baseR * (shell ? (0.93 + Math.random() * 0.12) : (0.28 + Math.random() * 0.66));
+  const ang = (T.t * 3.4 + v * 1.6) * Math.PI * 2 * 1.6 + arm * (Math.PI * 2 / 5) + (Math.random() - 0.5) * 0.7;
 
   pTarget[i*3]     = Math.cos(ang) * rr;
-  pTarget[i*3 + 1] = y + (Math.random() - 0.5) * 0.05;
+  pTarget[i*3 + 1] = T.baseY + v * T.band + (Math.random() - 0.5) * 0.04;
   pTarget[i*3 + 2] = Math.sin(ang) * rr;
 
   const rad = 6 + Math.random() * 8;
@@ -452,9 +511,10 @@ for(let i = 0; i < P_COUNT; i++){
   pPos[i*3 + 1] = pStart[i*3 + 1];
   pPos[i*3 + 2] = pStart[i*3 + 2];
 
+  const u = T.t;
   if(u < 0.5) tmpC.copy(cBot).lerp(cMid, u * 2);
   else tmpC.copy(cMid).lerp(cTop, (u - 0.5) * 2);
-  const k = (0.95 + Math.random() * 0.55) * (1.05 - 0.62 * u);
+  const k = (0.95 + Math.random() * 0.55) * (1.05 - 0.55 * u);
   pCol[i*3] = tmpC.r * k;
   pCol[i*3 + 1] = tmpC.g * k;
   pCol[i*3 + 2] = tmpC.b * k;
@@ -532,7 +592,7 @@ const sDummy = new THREE.Object3D();
 for(let i = 0; i < SHARD_N; i++){
   const u = Math.pow(Math.random(), 1.3);
   const y = 0.2 + u * TREE_H;
-  const rr = R0 * Math.pow(1 - u, 1.02) * (0.9 + Math.random() * 0.18);
+  const rr = envR(0.2 + u * TREE_H) * (0.92 + Math.random() * 0.14);
   const a = Math.random() * Math.PI * 2;
   sDummy.position.set(Math.cos(a) * rr, y, Math.sin(a) * rr);
   sDummy.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
