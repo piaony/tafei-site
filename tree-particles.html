@@ -32,6 +32,9 @@
   .brand i{width:6px;height:6px;border-radius:50%;background:#7fe3b0;box-shadow:0 0 8px #7fe3b0;display:block;animation:blink 2.4s ease-in-out infinite}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 
+  .sign{position:fixed;left:22px;top:calc(52px + env(safe-area-inset-top));
+    font:600 10px/1 -apple-system,"PingFang SC",sans-serif;letter-spacing:.22em;
+    color:rgba(244,201,234,.42);z-index:5;pointer-events:none}
   .hint{
     position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
     transform:translateX(-50%);
@@ -157,6 +160,17 @@
   .btn.pri{flex:1;background:linear-gradient(100deg,#ff5fa8,#c46bff);color:#fff;font-weight:600;
     box-shadow:0 8px 24px rgba(196,107,255,.35)}
   .btn.gho{background:rgba(255,255,255,.07);color:#d9c6ff;border:1px solid rgba(196,107,255,.3)}
+  .up{flex:none;border:1px solid rgba(196,107,255,.4);background:rgba(196,107,255,.12);
+    color:#d9b8ff;border-radius:9px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .up:active{transform:scale(.96)}
+  .thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid rgba(196,107,255,.35)}
+  .vBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    border:1px dashed rgba(196,107,255,.35);border-radius:12px;padding:9px 11px;
+    background:rgba(196,107,255,.07);font-size:12px;color:#c9a8ff}
+  .vBar b{color:#ffb3dd}
+  .vChip{border:1px solid rgba(196,107,255,.4);background:rgba(255,255,255,.06);color:#e8d7ff;
+    border-radius:8px;padding:3px 9px;font-size:11.5px;cursor:pointer}
+  .vChip.on{background:linear-gradient(100deg,#ff5fa8,#c46bff);border-color:transparent;color:#fff}
   .toast{position:fixed;left:50%;top:26px;transform:translate(-50%,-16px);z-index:80;
     padding:10px 20px;border-radius:999px;font-size:13px;color:#fff;
     background:linear-gradient(100deg,rgba(255,95,168,.95),rgba(196,107,255,.95));
@@ -170,6 +184,7 @@
 <canvas id="scene"></canvas>
 
 <div class="brand" id="brand"><i></i>挞飞 · 粒子圣诞树 2026</div>
+<div class="sign">powered by piaony</div>
 <div class="hint" id="hint">拖动旋转 · 双指缩放 · 点水晶礼物</div>
 
 <div class="modal" id="modal" hidden>
@@ -192,6 +207,7 @@
     <div class="admBody" id="admBody"></div>
     <div class="admFoot" id="admFoot">
       <button class="btn gho" id="admAdd">＋ 挂新礼物</button>
+      <button class="btn gho" id="admCopy">复制链接</button>
       <button class="btn pri" id="admSave">保存并应用</button>
     </div>
   </div>
@@ -782,8 +798,18 @@ function encodeHash(list){
 }
 
 function loadGiftConfig(){
+  // 1) #v3 这样的版本后缀（本机版本库）
+  const vm = location.hash.match(/^#v(\d+)$/);
+  if(vm){
+    try{
+      const o = JSON.parse(localStorage.getItem('tp_versions_v1')) || {};
+      if(o['v' + vm[1]]) return o['v' + vm[1]].slice();
+    }catch(e){}
+  }
+  // 2) #g=... 自包含配置（可跨设备分享）
   const fromHash = decodeHash();
   if(fromHash) return fromHash;
+  // 3) 上次编辑
   try{
     const raw = localStorage.getItem(CFG_KEY);
     if(raw){
@@ -970,7 +996,7 @@ function showModal(cfg){
 
   if(cfg.type === 'photo'){
     const img = document.createElement('img');
-    img.src = cfg.src || PHOTO_MAP[cfg.photo] || PHOTO_MAP.A;
+    img.src = cfg.photoUrl || cfg.src || PHOTO_MAP[cfg.photo] || PHOTO_MAP.A;
     img.alt = '礼物照片';
     mbody.appendChild(img);
   }else{
@@ -1420,10 +1446,90 @@ function showLogin(){
   pw.onkeydown = e => { if(e.key === 'Enter') go(); };
 }
 
+/* ---- 本地文件：图片压缩 / 音频转码 ---- */
+function compressImage(file, max, q){
+  return new Promise(res => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight;
+      const k = Math.min(1, max / Math.max(w, h));
+      w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res(cv.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
+function readDataURL(file){
+  return new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.onerror = () => res(null);
+    fr.readAsDataURL(file);
+  });
+}
+function sizeText(n){
+  return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+}
+
+/* ---- 版本库：每个版本一个后缀 ---- */
+const VER_KEY = 'tp_versions_v1';
+function loadVers(){
+  try{ return JSON.parse(localStorage.getItem(VER_KEY)) || {}; }catch(e){ return {}; }
+}
+function versList(){
+  const o = loadVers();
+  return Object.keys(o).filter(k => /^v\d+$/.test(k))
+    .sort((x, y) => parseInt(x.slice(1)) - parseInt(y.slice(1)));
+}
+function nextVerName(){
+  const list = versList();
+  return 'v' + (list.length ? parseInt(list[list.length - 1].slice(1)) + 1 : 1);
+}
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).then(() => true).catch(() => false);
+  }
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return Promise.resolve(ok);
+  }catch(e){ return Promise.resolve(false); }
+}
+
 function renderEditor(){
   admTitle.textContent = '礼物后台 · ' + draft.length + ' 件';
   admFoot.style.display = 'flex';
   admBody.innerHTML = '';
+
+  // 版本条
+  const bar = document.createElement('div');
+  bar.className = 'vBar';
+  const list = versList();
+  const cur = location.hash.replace(/^#/, '');
+  bar.innerHTML = '<b>版本</b>' +
+    (list.length ? list.map(v => `<span class="vChip ${('#' + v) === location.hash ? 'on' : ''}" data-v="${v}">${v}</span>`).join('') : '<span>还没有保存过</span>') +
+    '<span style="margin-left:auto;opacity:.75">保存后会生成新后缀</span>';
+  admBody.appendChild(bar);
+  bar.querySelectorAll('[data-v]').forEach(ch => {
+    ch.onclick = () => {
+      const o = loadVers();
+      if(o[ch.dataset.v]){
+        draft = JSON.parse(JSON.stringify(o[ch.dataset.v]));
+        history.replaceState(null, '', '#' + ch.dataset.v);
+        renderEditor();
+        toast('已载入 ' + ch.dataset.v);
+      }
+    };
+  });
 
   draft.forEach((g, i) => {
     const item = document.createElement('div');
@@ -1432,8 +1538,12 @@ function renderEditor(){
     const styleOpts = Object.keys(STYLE_CN)
       .map(k => `<option value="${k}" ${g.style === k ? 'selected' : ''}>${STYLE_CN[k]}</option>`).join('');
 
+    const isPhoto = g.type === 'photo';
+    const srcVal = isPhoto ? (g.photoUrl || '') : (g.src || '');
+    const isLocal = srcVal.startsWith('data:');
+
     item.innerHTML = `
-      <div class="gTop"><b>礼物 ${i + 1}</b><span>${g.type === 'photo' ? '照片' : '语音'}</span>
+      <div class="gTop"><b>礼物 ${i + 1}</b><span>${isPhoto ? '照片' : '语音'}</span>
         <button class="del" data-del="${i}">删除</button></div>
       <div class="row"><label>造型</label>
         <select data-f="style" data-i="${i}">${styleOpts}</select>
@@ -1441,17 +1551,21 @@ function renderEditor(){
       </div>
       <div class="row"><label>类型</label>
         <select data-f="type" data-i="${i}">
-          <option value="photo" ${g.type === 'photo' ? 'selected' : ''}>照片</option>
-          <option value="voice" ${g.type === 'voice' ? 'selected' : ''}>语音</option>
+          <option value="photo" ${isPhoto ? 'selected' : ''}>照片</option>
+          <option value="voice" ${!isPhoto ? 'selected' : ''}>语音</option>
         </select>
       </div>
-      <div class="row"><label>${g.type === 'photo' ? '图片' : '音频'}</label>
-        <input type="url" data-f="${g.type === 'photo' ? 'photoUrl' : 'src'}" data-i="${i}"
-          placeholder="${g.type === 'photo' ? '图片外链 https://…' : '音频直链 https://…（可留空）'}"
-          value="${g.type === 'photo' ? (g.photoUrl || '') : (g.src || '')}">
+      <div class="row">
+        <label>${isPhoto ? '图片' : '音频'}</label>
+        ${isLocal ? `<img class="thumb" src="${srcVal}" alt="">` : ''}
+        <input type="text" data-f="${isPhoto ? 'photoUrl' : 'src'}" data-i="${i}"
+          placeholder="${isPhoto ? '粘贴链接，或点右侧上传' : '粘贴音频链接，或上传'}"
+          value="${isLocal ? '（本地文件）' : srcVal}" ${isLocal ? 'readonly' : ''}>
+        <label class="up">${isLocal ? '换' : '上传'}<input type="file" accept="${isPhoto ? 'image/*' : 'audio/*'}" data-up="${i}" hidden></label>
+        ${isLocal ? `<button class="up" data-clear="${i}">清除</button>` : ''}
       </div>
-      ${g.type === 'voice' ? `<div class="row"><label>朗读词</label>
-        <input type="text" data-f="say" data-i="${i}" value="${g.say || ''}" placeholder="没有音频链接时用系统朗读"></div>` : ''}
+      ${!isPhoto ? `<div class="row"><label>朗读词</label>
+        <input type="text" data-f="say" data-i="${i}" value="${g.say || ''}" placeholder="没有音频时用系统朗读"></div>` : ''}
       <div class="row"><label>说明</label>
         <input type="text" data-f="cap" data-i="${i}" value="${g.cap || ''}" placeholder="底部小字说明"></div>
       <div class="row"><label>高度</label>
@@ -1462,20 +1576,46 @@ function renderEditor(){
     admBody.appendChild(item);
   });
 
-  admBody.querySelectorAll('input,select').forEach(el => {
+  admBody.querySelectorAll('input[data-f],select[data-f]').forEach(el => {
     el.oninput = el.onchange = () => {
       const i = +el.dataset.i, f = el.dataset.f;
       const v = (f === 'y' || f === 'a') ? parseFloat(el.value) : el.value;
       draft[i][f] = v;
-      if(f === 'type'){
-        if(v === 'photo'){ draft[i].say = draft[i].say || ''; }
-        renderEditor();
-      }
+      if(f === 'type') renderEditor();
     };
   });
+
   admBody.querySelectorAll('[data-del]').forEach(b => {
+    b.onclick = () => { draft.splice(+b.dataset.del, 1); renderEditor(); };
+  });
+
+  admBody.querySelectorAll('[data-clear]').forEach(b => {
     b.onclick = () => {
-      draft.splice(+b.dataset.del, 1);
+      const i = +b.dataset.clear;
+      draft[i].photoUrl = ''; draft[i].src = '';
+      renderEditor();
+    };
+  });
+
+  admBody.querySelectorAll('input[data-up]').forEach(inp => {
+    inp.onchange = async () => {
+      const i = +inp.dataset.up;
+      const file = inp.files && inp.files[0];
+      if(!file) return;
+      const isPhoto = draft[i].type === 'photo';
+      toast('处理中…');
+      if(isPhoto){
+        const data = await compressImage(file, 1080, 0.7);
+        if(!data){ toast('这张图读不出来'); return; }
+        draft[i].photoUrl = data;
+        toast('图片已压缩 ' + sizeText(file.size) + ' → ' + sizeText(Math.round(data.length * 0.75)));
+      }else{
+        if(file.size > 2.2 * 1024 * 1024){ toast('音频超过 2.2MB，建议用外链'); return; }
+        const data = await readDataURL(file);
+        if(!data){ toast('这个音频读不出来'); return; }
+        draft[i].src = data;
+        toast('语音已添加 ' + sizeText(file.size));
+      }
       renderEditor();
     };
   });
@@ -1492,22 +1632,46 @@ document.getElementById('admAdd').onclick = () => {
   admBody.scrollTop = admBody.scrollHeight;
 };
 
+document.getElementById('admCopy').onclick = () => {
+  copyText(location.href.split('#')[0] + (location.hash || '')).then(ok => {
+    toast(ok ? '链接已复制 · 就是当前版本' : '复制失败，可长按地址栏复制');
+  });
+};
+
 document.getElementById('admSave').onclick = () => {
   if(!draft) return;
-  giftConfig = JSON.parse(JSON.stringify(draft));
-  try{ localStorage.setItem(CFG_KEY, JSON.stringify(giftConfig)); }catch(e){}
 
-  const code = encodeHash(giftConfig);
-  if(code && code.length < 2000){
-    history.replaceState(null, '', '#g=' + code);
+  const payload = JSON.stringify(draft);
+  if(payload.length > 3.0e6){
+    toast('本地素材太大，浏览器存不下 · 请减小图片或改用外链');
+    return;
   }
 
+  giftConfig = JSON.parse(JSON.stringify(draft));
+
+  const name = nextVerName();
+  const all = loadVers();
+  all[name] = giftConfig;
+
+  try{
+    localStorage.setItem(VER_KEY, JSON.stringify(all));
+    localStorage.setItem(CFG_KEY, JSON.stringify(giftConfig));
+  }catch(e){
+    toast('存储空间不足，删掉旧版本或改用外链再试');
+    return;
+  }
+
+  history.replaceState(null, '', '#' + name);
   rebuildGifts(giftConfig);
   openedSet.clear();
-  hint.textContent = '已更新 · 点礼物拆开看看';
+  hint.textContent = '已保存 ' + name + ' · 点礼物拆开看看';
   setTimeout(() => { hint.textContent = '拖动旋转 · 双指缩放 · 点水晶礼物'; }, 2600);
-  toast(code && code.length < 2000 ? '已保存 · 当前网址就是定制版链接' : '已保存并应用');
-  closeAdm();
+
+  copyText(location.href).then(ok => {
+    toast(ok ? '已保存为 ' + name + ' · 链接已复制' : '已保存为 ' + name);
+  });
+  renderEditor();
+  setTimeout(closeAdm, 300);
 };
 
 document.getElementById('admX').onclick = closeAdm;
