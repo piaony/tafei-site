@@ -164,6 +164,11 @@
     color:#d9b8ff;border-radius:9px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
   .up:active{transform:scale(.96)}
   .thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid rgba(196,107,255,.35)}
+  .cTag{display:flex;align-items:center;gap:7px;font-size:12px;color:#c9a8ff;
+    border:1px solid rgba(196,107,255,.28);border-radius:10px;padding:8px 11px;background:rgba(255,255,255,.04)}
+  .cTag i{width:7px;height:7px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px #ffb347}
+  .cTag.on i{background:#5ce0a8;box-shadow:0 0 8px #5ce0a8}
+  .cTag.off i{background:#ff8f6b;box-shadow:0 0 8px #ff8f6b}
   .vBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
     border:1px dashed rgba(196,107,255,.35);border-radius:12px;padding:9px 11px;
     background:rgba(196,107,255,.07);font-size:12px;color:#c9a8ff}
@@ -797,6 +802,99 @@ function encodeHash(list){
   }catch(e){ return ''; }
 }
 
+/* ============================================================
+   云端（Supabase）：版本表 tree_versions + 存储桶 tree_gifts
+   ============================================================ */
+const SB = {
+  url: 'https://kwkewmhmxyjmzdjyutwa.supabase.co',
+  key: 'sb_publishable_tyeDf4FmwSW6j7C7s0Gdfg_Me5HqXkV'
+};
+const ADMIN_KEY = 'piaony666';
+let cloudOK = null;   // null=未检测 true=已连接 false=不可用
+
+async function sbCall(path, opt){
+  const r = await fetch(SB.url + path, opt);
+  if(!r.ok){
+    let msg = 'HTTP ' + r.status;
+    try{ const j = await r.json(); msg += ' ' + (j.message || j.error || ''); }catch(e){}
+    throw new Error(msg);
+  }
+  const txt = await r.text();
+  return txt ? JSON.parse(txt) : null;
+}
+
+async function cloudGet(vid){
+  try{
+    const cfg = await sbCall('/rest/v1/rpc/tree_get', {
+      method: 'POST',
+      headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_vid: vid })
+    });
+    cloudOK = true;
+    return Array.isArray(cfg) ? cfg : null;
+  }catch(e){
+    console.warn('[cloud get]', e.message);
+    cloudOK = false;
+    return null;
+  }
+}
+
+async function cloudPut(vid, cfg){
+  const res = await sbCall('/rest/v1/rpc/tree_put', {
+    method: 'POST',
+    headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_vid: vid, p_config: cfg, p_key: ADMIN_KEY })
+  });
+  cloudOK = true;
+  return res;
+}
+
+async function cloudPing(){
+  try{
+    await sbCall('/rest/v1/rpc/tree_get', {
+      method: 'POST',
+      headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_vid: '__ping__' })
+    });
+    cloudOK = true;
+  }catch(e){
+    cloudOK = false;
+  }
+  return cloudOK;
+}
+
+function extOf(mime){
+  if(mime.indexOf('png') >= 0) return 'png';
+  if(mime.indexOf('webp') >= 0) return 'webp';
+  if(mime.indexOf('jpeg') >= 0 || mime.indexOf('jpg') >= 0) return 'jpg';
+  if(mime.indexOf('wav') >= 0) return 'wav';
+  if(mime.indexOf('mp4') >= 0 || mime.indexOf('m4a') >= 0 || mime.indexOf('aac') >= 0) return 'm4a';
+  if(mime.indexOf('webm') >= 0) return 'webm';
+  if(mime.indexOf('ogg') >= 0) return 'ogg';
+  return 'mp3';
+}
+
+async function uploadAsset(dataUrl){
+  const blob = await (await fetch(dataUrl)).blob();
+  const name = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + extOf(blob.type || '');
+  const r = await fetch(SB.url + '/storage/v1/object/tree_gifts/' + name, {
+    method: 'POST',
+    headers: {
+      apikey: SB.key,
+      Authorization: 'Bearer ' + SB.key,
+      'Content-Type': blob.type || 'application/octet-stream',
+      'x-upsert': 'true'
+    },
+    body: blob
+  });
+  if(!r.ok){
+    let m = 'HTTP ' + r.status;
+    try{ const j = await r.json(); m += ' ' + (j.message || j.error || ''); }catch(e){}
+    throw new Error(m);
+  }
+  return SB.url + '/storage/v1/object/public/tree_gifts/' + name;
+}
+
 function loadGiftConfig(){
   // 1) #v3 这样的版本后缀（本机版本库）
   const vm = location.hash.match(/^#v(\d+)$/);
@@ -821,6 +919,25 @@ function loadGiftConfig(){
 }
 let giftConfig = loadGiftConfig();
 rebuildGifts(giftConfig);
+
+// 带 #vXXX 后缀时优先读云端版本
+(async () => {
+  const m = location.hash.match(/^#(v[0-9a-z]{3,12})$/i);
+  if(!m) return;
+  const vid = m[1];
+  const cloudCfg = await cloudGet(vid);
+  if(cloudCfg && cloudCfg.length){
+    giftConfig = cloudCfg;
+    rebuildGifts(giftConfig);
+    try{
+      const all = JSON.parse(localStorage.getItem('tp_versions_v1')) || {};
+      all[vid] = cloudCfg;
+      localStorage.setItem('tp_versions_v1', JSON.stringify(all));
+      localStorage.setItem(CFG_KEY, JSON.stringify(cloudCfg));
+    }catch(e){}
+    hint.textContent = '云端版本 ' + vid + ' · ' + cloudCfg.length + ' 件礼物';
+  }
+})();
 
 /* ---------- 飘雪 ---------- */
 function dotTexture(){
@@ -1396,7 +1513,7 @@ animate();
 /* ============================================================
    隐藏后台：连点左上角「挞飞」5 次 → 输入卡密 → 编辑礼物
    ============================================================ */
-const PASS = 'piaony666';
+const PASS = ADMIN_KEY;
 const admEl = document.getElementById('adm');
 const admBody = document.getElementById('admBody');
 const admFoot = document.getElementById('admFoot');
@@ -1425,6 +1542,7 @@ function showLogin(){
   admFoot.style.display = 'none';
   admBody.innerHTML = `
     <div class="row" style="flex-direction:column;align-items:stretch;gap:12px;padding:8px 0 4px">
+      <div class="cTag" id="cTag"><i></i><span>正在检测云端…</span></div>
       <div style="color:#c9a8ff;font-size:13px">请输入卡密</div>
       <input type="password" id="pw" placeholder="••••••••" autocomplete="off">
       <button class="btn pri" id="pwGo" style="width:100%">进入编辑</button>
@@ -1444,6 +1562,13 @@ function showLogin(){
   };
   document.getElementById('pwGo').onclick = go;
   pw.onkeydown = e => { if(e.key === 'Enter') go(); };
+
+  cloudPing().then(ok => {
+    const tag = document.getElementById('cTag');
+    if(!tag) return;
+    tag.className = 'cTag ' + (ok ? 'on' : 'off');
+    tag.querySelector('span').textContent = ok ? '已连接云端' : '云端未连上 · 仅本地';
+  });
 }
 
 /* ---- 本地文件：图片压缩 / 音频转码 ---- */
@@ -1517,7 +1642,7 @@ function renderEditor(){
   const cur = location.hash.replace(/^#/, '');
   bar.innerHTML = '<b>版本</b>' +
     (list.length ? list.map(v => `<span class="vChip ${('#' + v) === location.hash ? 'on' : ''}" data-v="${v}">${v}</span>`).join('') : '<span>还没有保存过</span>') +
-    '<span style="margin-left:auto;opacity:.75">保存后会生成新后缀</span>';
+    `<span style="margin-left:auto;opacity:.8;color:${cloudOK ? '#5ce0a8' : '#ff8f6b'}">云端 ${cloudOK ? '已连接' : '未连接'}</span>`;
   admBody.appendChild(bar);
   bar.querySelectorAll('[data-v]').forEach(ch => {
     ch.onclick = () => {
@@ -1638,40 +1763,72 @@ document.getElementById('admCopy').onclick = () => {
   });
 };
 
-document.getElementById('admSave').onclick = () => {
+document.getElementById('admSave').onclick = async () => {
   if(!draft) return;
+  const btn = document.getElementById('admSave');
+  if(btn.disabled) return;
 
-  const payload = JSON.stringify(draft);
-  if(payload.length > 3.0e6){
-    toast('本地素材太大，浏览器存不下 · 请减小图片或改用外链');
-    return;
+  btn.disabled = true;
+  btn.textContent = '保存中…';
+
+  const cfg = JSON.parse(JSON.stringify(draft));
+
+  // 1) 把本地素材推上存储桶，换成公开链接
+  let upCount = 0;
+  for(const g of cfg){
+    const f = g.type === 'photo' ? 'photoUrl' : 'src';
+    const v = g[f];
+    if(typeof v === 'string' && v.indexOf('data:') === 0){
+      try{
+        g[f] = await uploadAsset(v);
+        upCount++;
+      }catch(e){
+        btn.disabled = false; btn.textContent = '保存并应用';
+        const m = e.message || '';
+        toast(m.indexOf('row-level security') >= 0 || m.indexOf('AccessDenied') >= 0
+          ? '存储桶还缺「上传权限」，请先跑最新那条 SQL'
+          : '素材上传失败：' + m);
+        return;
+      }
+    }
   }
 
-  giftConfig = JSON.parse(JSON.stringify(draft));
-
-  const name = nextVerName();
-  const all = loadVers();
-  all[name] = giftConfig;
-
+  // 2) 写云端版本
+  const vid = 'v' + Date.now().toString(36).slice(-6);
   try{
-    localStorage.setItem(VER_KEY, JSON.stringify(all));
-    localStorage.setItem(CFG_KEY, JSON.stringify(giftConfig));
+    await cloudPut(vid, cfg);
   }catch(e){
-    toast('存储空间不足，删掉旧版本或改用外链再试');
+    btn.disabled = false; btn.textContent = '保存并应用';
+    toast('云端保存失败：' + e.message);
     return;
   }
 
-  history.replaceState(null, '', '#' + name);
+  giftConfig = cfg;
+
+  // 3) 本地留一份缓存（图片已是链接，体积很小）
+  try{
+    const all = loadVers();
+    all[vid] = cfg;
+    localStorage.setItem(VER_KEY, JSON.stringify(all));
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  }catch(e){}
+
+  history.replaceState(null, '', '#' + vid);
   rebuildGifts(giftConfig);
   openedSet.clear();
-  hint.textContent = '已保存 ' + name + ' · 点礼物拆开看看';
+  hint.textContent = '已保存 ' + vid + ' · 点礼物拆开看看';
   setTimeout(() => { hint.textContent = '拖动旋转 · 双指缩放 · 点水晶礼物'; }, 2600);
 
+  btn.disabled = false;
+  btn.textContent = '保存并应用';
+
   copyText(location.href).then(ok => {
-    toast(ok ? '已保存为 ' + name + ' · 链接已复制' : '已保存为 ' + name);
+    const extra = upCount ? ' · ' + upCount + ' 个素材已上云' : '';
+    toast((ok ? '已保存 ' + vid + ' · 链接已复制' : '已保存 ' + vid) + extra);
   });
+
   renderEditor();
-  setTimeout(closeAdm, 300);
+  setTimeout(closeAdm, 400);
 };
 
 document.getElementById('admX').onclick = closeAdm;
