@@ -385,61 +385,61 @@ const LANES = [
   { name:'近现代', short:'近代', note:'鸦片·洋务·第13课交通', col:'#6e7783' }
 ];
 
-/* 每个朝代一批重大事件：s=方块上的简称 f=事件名 k=考点 */
+/* 每个朝代一批重大事件：s=方块上的简称 f=事件名 k=考点 ic=小图标 */
 const EVENTS = [
   [ /* 先秦 */
-    {s:'分封', f:'分封制',     k:'天子封诸侯，以藩屏周'},
-    {s:'宗法', f:'宗法制',     k:'嫡长子继承，血缘定尊卑'},
-    {s:'井田', f:'井田制',     k:'土地国有，集体耕作'},
-    {s:'百家', f:'百家争鸣',   k:'儒墨道法，思想大爆发'},
-    {s:'铁犁', f:'铁犁牛耕',   k:'生产力跃升，井田制瓦解'},
-    {s:'都江', f:'都江堰',     k:'战国水利，成都平原变天府'}
+    {s:'分封', f:'分封制',     k:'天子封诸侯，以藩屏周',   ic:'wall'},
+    {s:'宗法', f:'宗法制',     k:'嫡长子继承，血缘定尊卑', ic:'seal'},
+    {s:'井田', f:'井田制',     k:'土地国有，集体耕作',     ic:'grain'},
+    {s:'百家', f:'百家争鸣',   k:'儒墨道法，思想大爆发',   ic:'book'},
+    {s:'铁犁', f:'铁犁牛耕',   k:'生产力跃升，井田制瓦解', ic:'grain'},
+    {s:'都江', f:'都江堰',     k:'战国水利，成都平原变天府', ic:'boat'}
   ],
   [ /* 秦汉 */
-    {s:'一统', f:'秦灭六国',   k:'前221年，中国首次大一统'},
-    {s:'郡县', f:'郡县制',     k:'中央任免，官僚制取代分封'},
-    {s:'儒术', f:'独尊儒术',   k:'董仲舒新儒学，思想定于一尊'},
-    {s:'丝路', f:'丝绸之路',   k:'张骞通西域，东西贸易大道'},
-    {s:'推恩', f:'推恩令',     k:'汉武帝削藩，王国越分越小'},
-    {s:'察举', f:'察举制',     k:'乡举里选，孝廉入仕'}
+    {s:'一统', f:'秦灭六国',   k:'前221年，中国首次大一统', ic:'flag'},
+    {s:'郡县', f:'郡县制',     k:'中央任免，官僚制取代分封', ic:'seal'},
+    {s:'儒术', f:'独尊儒术',   k:'董仲舒新儒学，思想定于一尊', ic:'book'},
+    {s:'丝路', f:'丝绸之路',   k:'张骞通西域，东西贸易大道', ic:'route'},
+    {s:'推恩', f:'推恩令',     k:'汉武帝削藩，王国越分越小', ic:'seal'},
+    {s:'察举', f:'察举制',     k:'乡举里选，孝廉入仕',     ic:'seal'}
   ],
   [ /* 魏晋 */
-    {s:'汉化', f:'孝文帝改革', k:'迁都洛阳，改汉姓穿汉服'},
-    {s:'九品', f:'九品中正制', k:'门第取士，上品无寒门'},
-    {s:'江南', f:'江南开发',   k:'北民南迁，南方经济起飞'},
-    {s:'交融', f:'民族交融',   k:'胡汉互化，为隋唐奠基'},
-    {s:'佛道', f:'佛教东传',   k:'佛道盛行，玄学清谈'}
+    {s:'汉化', f:'孝文帝改革', k:'迁都洛阳，改汉姓穿汉服', ic:'scroll'},
+    {s:'九品', f:'九品中正制', k:'门第取士，上品无寒门',   ic:'seal'},
+    {s:'江南', f:'江南开发',   k:'北民南迁，南方经济起飞', ic:'grain'},
+    {s:'交融', f:'民族交融',   k:'胡汉互化，为隋唐奠基',   ic:'route'},
+    {s:'佛道', f:'佛教东传',   k:'佛道盛行，玄学清谈',     ic:'temple'}
   ],
   [ /* 隋唐 */
-    {s:'运河', f:'大运河',     k:'贯通南北，粮运商旅'},
-    {s:'科举', f:'科举制',     k:'分科考试，寒门可入仕'},
-    {s:'三省', f:'三省六部制', k:'中书决策、门下审议、尚书执行'},
-    {s:'安史', f:'安史之乱',   k:'755年，唐由盛转衰'},
-    {s:'两税', f:'两税法',     k:'按资产征税，人身依附减弱'},
-    {s:'坊市', f:'长安坊市',   k:'坊市分开，国际大都会'}
+    {s:'运河', f:'大运河',     k:'贯通南北，粮运商旅',     ic:'boat'},
+    {s:'科举', f:'科举制',     k:'分科考试，寒门可入仕',   ic:'scroll'},
+    {s:'三省', f:'三省六部制', k:'中书决策、门下审议、尚书执行', ic:'seal'},
+    {s:'安史', f:'安史之乱',   k:'755年，唐由盛转衰',      ic:'sword'},
+    {s:'两税', f:'两税法',     k:'按资产征税，人身依附减弱', ic:'coin'},
+    {s:'坊市', f:'长安坊市',   k:'坊市分开，国际大都会',   ic:'wall'}
   ],
   [ /* 宋元 */
-    {s:'交子', f:'交子',       k:'世界最早纸币，四川发行'},
-    {s:'市舶', f:'市舶司',     k:'管理海外贸易，泉州刺桐港'},
-    {s:'行省', f:'行省制',     k:'元朝创设，影响后世行政区划'},
-    {s:'变法', f:'王安石变法', k:'青苗募役，富国强兵'},
-    {s:'活字', f:'活字印刷',   k:'毕昇泥活字，文化传播加速'},
-    {s:'澶渊', f:'澶渊之盟',   k:'宋辽议和，岁币换和平'}
+    {s:'交子', f:'交子',       k:'世界最早纸币，四川发行', ic:'coin'},
+    {s:'市舶', f:'市舶司',     k:'管理海外贸易，泉州刺桐港', ic:'boat'},
+    {s:'行省', f:'行省制',     k:'元朝创设，影响后世行政区划', ic:'wall'},
+    {s:'变法', f:'王安石变法', k:'青苗募役，富国强兵',     ic:'scroll'},
+    {s:'活字', f:'活字印刷',   k:'毕昇泥活字，文化传播加速', ic:'print'},
+    {s:'澶渊', f:'澶渊之盟',   k:'宋辽议和，岁币换和平',   ic:'sword'}
   ],
   [ /* 明清 */
-    {s:'郑和', f:'郑和下西洋', k:'1405年起七下西洋，朝贡贸易'},
-    {s:'鞭法', f:'一条鞭法',   k:'赋役合并，计亩征银'},
-    {s:'军机', f:'军机处',     k:'雍正设，君主专制顶峰'},
-    {s:'闭关', f:'闭关锁国',   k:'只留广州一口通商'},
-    {s:'内阁', f:'内阁制',     k:'明成祖设内阁，票拟批红'}
+    {s:'郑和', f:'郑和下西洋', k:'1405年起七下西洋，朝贡贸易', ic:'boat'},
+    {s:'鞭法', f:'一条鞭法',   k:'赋役合并，计亩征银',     ic:'coin'},
+    {s:'军机', f:'军机处',     k:'雍正设，君主专制顶峰',   ic:'seal'},
+    {s:'闭关', f:'闭关锁国',   k:'只留广州一口通商',       ic:'wall'},
+    {s:'内阁', f:'内阁制',     k:'明成祖设内阁，票拟批红', ic:'seal'}
   ],
   [ /* 近现代 */
-    {s:'鸦片', f:'鸦片战争',   k:'1840年，中国近代史开端'},
-    {s:'洋务', f:'洋务运动',   k:'师夷长技，近代工业起步'},
-    {s:'交通', f:'火车轮船电报', k:'第13课：交通运输的新变化'},
-    {s:'辛亥', f:'辛亥革命',   k:'1911年，推翻君主专制'},
-    {s:'新文', f:'新文化运动', k:'民主与科学，思想解放'},
-    {s:'改开', f:'改革开放',   k:'1978年起，中国式现代化加速'}
+    {s:'鸦片', f:'鸦片战争',   k:'1840年，中国近代史开端', ic:'sword'},
+    {s:'洋务', f:'洋务运动',   k:'师夷长技，近代工业起步', ic:'gear'},
+    {s:'交通', f:'火车轮船电报', k:'第13课：交通运输的新变化', ic:'train'},
+    {s:'辛亥', f:'辛亥革命',   k:'1911年，推翻君主专制',   ic:'flag'},
+    {s:'新文', f:'新文化运动', k:'民主与科学，思想解放',   ic:'book'},
+    {s:'改开', f:'改革开放',   k:'1978年起，中国式现代化加速', ic:'gear'}
   ]
 ];
 
@@ -733,7 +733,7 @@ function shuffleArr(a){
 function pickEvent(lane){
   const list = EVENTS[lane];
   const e = list[Math.floor(rand() * list.length)];
-  return { lane: lane, s: e.s, f: e.f, k: e.k };
+  return { lane: lane, s: e.s, f: e.f, k: e.k, ic: e.ic };
 }
 function pullEvent(){
   if(!evQueue.length){
@@ -801,7 +801,7 @@ function reset(opts){
   score = 0; lines = 0; level = 1; combo = -1; maxCombo = 0; b2b = false;
   dropTimer = 0; lockTimer = 0; lockResets = 0;
   particles = []; pops = []; shake = 0; flash = 0; clearing = null; boardDirty = true;
-  hp = HP_MAX; streak = 0; accHit = 0; accMiss = 0;
+  hp = HP_MAX; streak = 0; accHit = 0; accMiss = 0; kcard = null;
   laneCount = {}; laneSeen = {}; missFlash = 0; laneHot = -1;
   LANES.forEach((_, i) => { laneCount[i] = 0; });
   elapsed = 0; startTs = performance.now();
@@ -975,7 +975,7 @@ function lockPiece(byDrop){
     if(y < 0){ valid = false; continue; }
     if(y >= 0 && y < ROWS && x >= 0 && x < COLS){
       board[y][x] = cur.type;
-      btag[y][x] = cur.ev ? { lane: cur.ev.lane, s: cur.ev.s } : null;
+      btag[y][x] = cur.ev ? { lane: cur.ev.lane, s: cur.ev.s, n: cur.ev.f, ic: cur.ev.ic } : null;
     }
   }
 
@@ -1024,9 +1024,7 @@ function lockPiece(byDrop){
     }
     if(label) pops.push({ text: label, x: boardX + boardW / 2, y: boardY + boardH * 0.44, life: 1.35, t: 1.35, size: cell * 0.72, color: T.accent });
     if(hard && wasB2B) pops.push({ text: 'BACK-TO-BACK', x: boardX + boardW / 2, y: boardY + boardH * 0.53, life: 1.2, t: 1.2, size: cell * 0.46, color: '#5ce0a8' });
-    if(T.glyph && cur.ev){
-      pops.push({ text: cur.ev.f + ' · ' + cur.ev.k, x: boardX + boardW / 2, y: boardY + boardH * 0.63, life: 1.5, t: 1.5, size: Math.min(cell * 0.4, 15), color: 'rgba(246,242,228,.92)' });
-    }
+    if(T.glyph && cur.ev) showKnowledge(cur.ev);
   }
 
   combo = n > 0 ? combo + 1 : -1;
@@ -1322,29 +1320,207 @@ function rebuildBoardCache(){
       }
       const sp = blockSprites[key];
       if(sp) bctx.drawImage(sp, px, py, cell, cell);
-      if(T.glyph && tag) drawTag(bctx, px, py, cell, tag.s, 1);
+      if(T.glyph && tag) drawCellName(bctx, px, py, cell, tag.n, 1, tag.ic);
     }
   }
   bctx.restore();
   boardDirty = false;
 }
 
-/* 方块上写事件简称：格子够大就写两个字，太小只写头一个字 */
-function drawTag(g, px, py, size, text, alpha){
-  if(!text) return;
-  const two = size >= 23 && text.length > 1;
+/* 方块上写事件全名：3 字一行，长的折成两行 */
+function splitName(t){
+  const n = t.length;
+  if(n <= 3) return [t];
+  if(n === 4) return [t.slice(0, 2), t.slice(2)];
+  if(n === 5) return [t.slice(0, 3), t.slice(3)];
+  return [t.slice(0, 3), t.slice(3, 6)];
+}
+
+function drawCellName(g, px, py, size, text, alpha, ic){
+  if(!text && !ic) return;
+  if(size < 17 && ic){
+    drawIcon(g, ic, px + size * 0.19, py + size * 0.19, size * 0.62, 'rgba(255,252,242,.95)');
+    return;
+  }
+  const lines = splitName(text);
+  const one = lines.length === 1;
+  const maxCh = lines.reduce((m, l) => Math.max(m, l.length), 1);
+  /* 按最长一行和行数双重夹紧，保证文字不越出格子 */
+  let fs = Math.min(size * (one ? 0.36 : 0.34), (size * 0.86) / maxCh);
+  if(!one) fs = Math.min(fs, size * 0.30);
+  fs = Math.round(fs * 10) / 10;
   g.save();
   g.globalAlpha = alpha == null ? 1 : alpha;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.font = '700 ' + Math.round(size * (two ? 0.32 : 0.46)) + 'px "STKaiti","KaiTi","Songti SC",serif';
-  g.fillStyle = 'rgba(255,252,240,.95)';
-  g.shadowColor = 'rgba(18,10,0,.65)';
-  g.shadowBlur = size * 0.12;
-  g.fillText(two ? text : text.charAt(0), px + size / 2, py + size / 2 + size * 0.02);
+  g.font = '700 ' + fs + 'px "STKaiti","KaiTi","Songti SC",serif';
+  g.fillStyle = 'rgba(255,252,242,.96)';
+  g.shadowColor = 'rgba(14,8,0,.7)';
+  g.shadowBlur = size * 0.055;
+  g.shadowOffsetY = 1;
+  const cx = px + size / 2, cy = py + size / 2;
+  if(one){
+    g.fillText(lines[0], cx, cy + size * 0.02);
+  }else{
+    const gap = size * 0.33;
+    g.fillText(lines[0], cx, cy - gap / 2 + size * 0.01);
+    g.fillText(lines[1], cx, cy + gap / 2 + size * 0.01);
+  }
   g.restore();
 }
 
+/* ---------------- 事件小图标：全部用 paths 画，不依赖表情字体 ---------------- */
+function drawIcon(g, key, x, y, s, color){
+  const c = color || 'rgba(255,252,240,.96)';
+  const dk = 'rgba(24,16,8,.55)';
+  g.save();
+  g.translate(x, y);
+  g.fillStyle = c;
+  g.strokeStyle = c;
+  g.lineWidth = Math.max(1, s * 0.085);
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  const X = v => v * s, Y = v => v * s;
+  const box = (a, b, w, h, r) => { roundRect(g, X(a), Y(b), X(w), Y(h), r ? s * r : 0); };
+  const dot = (a, b, r) => { g.beginPath(); g.arc(X(a), Y(b), s * r, 0, 6.2832); g.fill(); };
+  const poly = pts => {
+    g.beginPath();
+    g.moveTo(X(pts[0][0]), Y(pts[0][1]));
+    for(let i = 1; i < pts.length; i++) g.lineTo(X(pts[i][0]), Y(pts[i][1]));
+    g.closePath();
+    g.fill();
+  };
+  switch(key){
+    case 'scroll':
+      box(.24, .1, .52, .8, .09); g.fill();
+      g.fillStyle = dk;
+      box(.33, .26, .34, .065, .03); g.fill();
+      box(.33, .42, .34, .065, .03); g.fill();
+      box(.33, .58, .22, .065, .03); g.fill();
+      break;
+    case 'coin':
+      dot(.5, .5, .34);
+      g.fillStyle = dk;
+      box(.4, .4, .2, .2, .02); g.fill();
+      break;
+    case 'boat':
+      g.beginPath();
+      g.moveTo(X(.06), Y(.6));
+      g.lineTo(X(.94), Y(.6));
+      g.quadraticCurveTo(X(.76), Y(.9), X(.5), Y(.9));
+      g.quadraticCurveTo(X(.24), Y(.9), X(.06), Y(.6));
+      g.closePath(); g.fill();
+      poly([[.54, .1], [.88, .52], [.54, .52]]);
+      break;
+    case 'train':
+      box(.12, .22, .76, .34, .1); g.fill();
+      g.fillStyle = dk;
+      box(.21, .3, .17, .15, .02); g.fill();
+      box(.46, .3, .17, .15, .02); g.fill();
+      g.fillStyle = c;
+      dot(.32, .64, .1); dot(.68, .64, .1);
+      g.fillStyle = dk;
+      dot(.32, .64, .042); dot(.68, .64, .042);
+      g.fillStyle = c;
+      box(.04, .8, .92, .08, .03); g.fill();
+      break;
+    case 'book':
+      g.beginPath();
+      g.moveTo(X(.5), Y(.26));
+      g.quadraticCurveTo(X(.3), Y(.14), X(.06), Y(.23));
+      g.lineTo(X(.06), Y(.78));
+      g.quadraticCurveTo(X(.32), Y(.69), X(.5), Y(.8));
+      g.closePath(); g.fill();
+      g.beginPath();
+      g.moveTo(X(.5), Y(.26));
+      g.quadraticCurveTo(X(.7), Y(.14), X(.94), Y(.23));
+      g.lineTo(X(.94), Y(.78));
+      g.quadraticCurveTo(X(.68), Y(.69), X(.5), Y(.8));
+      g.closePath(); g.fill();
+      g.fillStyle = dk;
+      box(.475, .26, .05, .54, .01); g.fill();
+      break;
+    case 'sword':
+      poly([[.5, .04], [.61, .2], [.57, .56], [.43, .56], [.39, .2]]);
+      box(.24, .56, .52, .1, .04); g.fill();
+      box(.44, .66, .12, .2, .04); g.fill();
+      dot(.5, .9, .07);
+      break;
+    case 'wall':
+      box(.08, .46, .84, .38, 0); g.fill();
+      box(.11, .22, .17, .24, .02); g.fill();
+      box(.42, .22, .17, .24, .02); g.fill();
+      box(.72, .22, .17, .24, .02); g.fill();
+      g.fillStyle = dk;
+      box(.08, .63, .84, .05, 0); g.fill();
+      box(.36, .46, .05, .17, 0); g.fill();
+      box(.6, .46, .05, .17, 0); g.fill();
+      break;
+    case 'seal':
+      box(.14, .14, .72, .72, .1); g.fill();
+      g.fillStyle = dk;
+      box(.28, .44, .44, .1, .02); g.fill();
+      box(.44, .28, .1, .44, .02); g.fill();
+      break;
+    case 'gear':
+      for(let i = 0; i < 6; i++){
+        g.save();
+        g.translate(X(.5), Y(.5));
+        g.rotate(i * Math.PI / 3);
+        g.fillRect(-X(.08), -Y(.47), X(.16), Y(.2));
+        g.restore();
+      }
+      dot(.5, .5, .32);
+      g.fillStyle = dk;
+      dot(.5, .5, .13);
+      break;
+    case 'flag':
+      box(.24, .08, .07, .84, .03); g.fill();
+      poly([[.32, .12], [.9, .25], [.32, .42]]);
+      break;
+    case 'temple':
+      poly([[.5, .06], [.96, .42], [.04, .42]]);
+      box(.19, .45, .1, .33, .02); g.fill();
+      box(.45, .45, .1, .33, .02); g.fill();
+      box(.71, .45, .1, .33, .02); g.fill();
+      box(.06, .8, .88, .1, .03); g.fill();
+      break;
+    case 'print':
+      for(let ry = 0; ry < 3; ry++){
+        for(let cx = 0; cx < 3; cx++){
+          box(.08 + cx * .31, .08 + ry * .31, .22, .22, .04); g.fill();
+        }
+      }
+      break;
+    case 'grain':
+      box(.47, .28, .06, .6, .02); g.fill();
+      poly([[.5, .04], [.6, .26], [.4, .26]]);
+      poly([[.46, .34], [.18, .42], [.46, .54]]);
+      poly([[.54, .46], [.82, .54], [.54, .66]]);
+      poly([[.46, .42], [.22, .3], [.46, .24]]);
+      break;
+    case 'route':
+      g.setLineDash([s * .09, s * .075]);
+      g.lineWidth = Math.max(1, s * .1);
+      g.beginPath();
+      g.moveTo(X(.1), Y(.68));
+      g.bezierCurveTo(X(.34), Y(.16), X(.62), Y(.9), X(.9), Y(.34));
+      g.stroke();
+      g.setLineDash([]);
+      dot(.12, .66, .09); dot(.88, .36, .09);
+      break;
+    default:
+      dot(.5, .5, .3);
+  }
+  g.restore();
+}
+
+/* ---------------- 历史课专用边框 / 挂图 ---------------- */
+const imgTeach = new Image();
+imgTeach.src = PHOTO_TEACH;
+let teachMsg = '看黑板，第13课', teachMsgT = 0;
+
+/* ---------------- 恢复：棋盘/黑板/老师等绘制 ---------------- */
 function drawBoard(t){
   if(boardDirty) rebuildBoardCache();
 
@@ -1419,7 +1595,101 @@ function drawBoard(t){
     const x = cur.x + cx, y = cur.y + cy;
     if(y < 0) continue;
     drawBlock(x, y, curKey, 1);
-    if(T.glyph && cur.ev) drawTag(ctx, boardX + x * cell, boardY + y * cell, cell, cur.ev.s, 1);
+    if(T.glyph && cur.ev) drawCellName(ctx, boardX + x * cell, boardY + y * cell, cell, cur.ev.f, 1, cur.ev.ic);
+  }
+}
+
+function drawChalkFrame(t){
+  const pad = 9;
+  const x0 = boardX - pad, y0 = boardY - pad, w = boardW + pad * 2, h = boardH + pad * 2;
+
+  // 木质外框
+  const wood = ctx.createLinearGradient(x0, y0, x0, y0 + h);
+  wood.addColorStop(0, '#8d6b43');
+  wood.addColorStop(0.28, '#6b4d30');
+  wood.addColorStop(0.55, '#7f5f3c');
+  wood.addColorStop(1, '#4f3821');
+  ctx.fillStyle = wood;
+  roundRect(ctx, x0 - 8, y0 - 8, w + 16, h + 16, 15);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.35)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // 黑板面
+  const bb = ctx.createLinearGradient(x0, y0, x0 + w, y0 + h);
+  bb.addColorStop(0, '#1d3c31');
+  bb.addColorStop(0.5, '#183328');
+  bb.addColorStop(1, '#14291f');
+  ctx.fillStyle = bb;
+  roundRect(ctx, x0, y0, w, h, 4);
+  ctx.fill();
+
+  // 粉笔灰
+  for(const [rx, ry, ra, rr] of chalkNoise()){
+    const px = x0 + rx * w, py = y0 + ry * h;
+    const g2 = ctx.createRadialGradient(px, py, 0, px, py, rr);
+    g2.addColorStop(0, 'rgba(240,245,230,' + (0.05 * ra + 0.02) + ')');
+    g2.addColorStop(1, 'rgba(240,245,230,0)');
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.arc(px, py, rr, 0, 6.2832);
+    ctx.fill();
+  }
+
+  // 粉笔网格
+  ctx.strokeStyle = 'rgba(238,243,226,.06)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for(let x = 1; x < COLS; x++){
+    ctx.moveTo(boardX + x * cell + .5, boardY);
+    ctx.lineTo(boardX + x * cell + .5, boardY + boardH);
+  }
+  for(let y = 1; y < ROWS; y++){
+    ctx.moveTo(boardX, boardY + y * cell + .5);
+    ctx.lineTo(boardX + boardW, boardY + y * cell + .5);
+  }
+  ctx.stroke();
+
+  // 右下角粉笔痕
+  ctx.strokeStyle = 'rgba(238,243,226,.12)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x0 + w * 0.62, y0 + h - 16);
+  ctx.lineTo(x0 + w * 0.86, y0 + h - 26);
+  ctx.stroke();
+
+  // 粉笔槽
+  ctx.fillStyle = '#5b4228';
+  roundRect(ctx, x0 - 9, y0 + h + 4, w + 18, 10, 4);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(240,245,230,.85)';
+  const chalkY = y0 + h + 5;
+  const cbx = x0 + w * 0.16;
+  roundRect(ctx, cbx, chalkY, cell * 0.5, 4, 2); ctx.fill();
+  ctx.fillStyle = 'rgba(226,190,120,.9)';
+  roundRect(ctx, cbx + cell * 0.7, chalkY, cell * 0.45, 4, 2); ctx.fill();
+  ctx.fillStyle = 'rgba(240,245,230,.6)';
+  roundRect(ctx, cbx + cell * 1.3, chalkY + 1, cell * 0.3, 3, 2); ctx.fill();
+
+  // 右侧时间轴（空间够才画，避免贴边像滚动条）
+  const tx = x0 + w + 14;
+  if(tx < W - 26){
+    ctx.strokeStyle = 'rgba(238,243,226,.28)';
+    ctx.setLineDash([3, 5]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(tx, y0 + 12);
+    ctx.lineTo(tx, y0 + h - 12);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for(let i = 0; i < 5; i++){
+      const py = y0 + 12 + (h - 24) * (i / 4);
+      ctx.fillStyle = 'rgba(238,243,226,.5)';
+      ctx.beginPath();
+      ctx.arc(tx, py, 2.2, 0, 6.2832);
+      ctx.fill();
+    }
   }
 }
 
@@ -1477,118 +1747,6 @@ function drawPops(dt){
   ctx.globalAlpha = 1;
 }
 
-
-/* ---------------- 历史课专用边框 / 挂图 ---------------- */
-const imgTeach = new Image();
-imgTeach.src = PHOTO_TEACH;
-let teachMsg = '看黑板，第13课', teachMsgT = 0;
-
-function chalkNoise(){
-  // 固定位置的粉笔灰，避免每帧跳动
-  if(chalkNoise.done) return chalkNoise.pts;
-  const pts = [];
-  let sd = 20261214;
-  const rnd = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
-  for(let i = 0; i < 26; i++) pts.push([rnd(), rnd(), rnd() * 0.5 + 0.1, 8 + rnd() * 26]);
-  chalkNoise.pts = pts; chalkNoise.done = true;
-  return pts;
-}
-
-function drawChalkFrame(t){
-  const pad = 9;
-  const x0 = boardX - pad, y0 = boardY - pad, w = boardW + pad * 2, h = boardH + pad * 2;
-
-  // 木质外框
-  const wood = ctx.createLinearGradient(x0, y0, x0, y0 + h);
-  wood.addColorStop(0, '#8d6b43');
-  wood.addColorStop(0.28, '#6b4d30');
-  wood.addColorStop(0.55, '#7f5f3c');
-  wood.addColorStop(1, '#4f3821');
-  ctx.fillStyle = wood;
-  roundRect(ctx, x0 - 9, y0 - 9, w + 18, h + 18, 15);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(0,0,0,.35)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  // 黑板面
-  const bb = ctx.createLinearGradient(x0, y0, x0 + w, y0 + h);
-  bb.addColorStop(0, '#1d3c31');
-  bb.addColorStop(0.5, '#183328');
-  bb.addColorStop(1, '#14291f');
-  ctx.fillStyle = bb;
-  roundRect(ctx, x0, y0, w, h, 4);
-  ctx.fill();
-
-  // 粉笔灰
-  for(const [rx, ry, ra, rr] of chalkNoise()){
-    const px = x0 + rx * w, py = y0 + ry * h;
-    const g2 = ctx.createRadialGradient(px, py, 0, px, py, rr);
-    g2.addColorStop(0, 'rgba(240,245,230,' + (0.05 * ra + 0.02) + ')');
-    g2.addColorStop(1, 'rgba(240,245,230,0)');
-    ctx.fillStyle = g2;
-    ctx.beginPath();
-    ctx.arc(px, py, rr, 0, 6.2832);
-    ctx.fill();
-  }
-
-  // 粉笔网格
-  ctx.strokeStyle = 'rgba(238,243,226,.06)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for(let x = 1; x < COLS; x++){
-    ctx.moveTo(boardX + x * cell + .5, boardY);
-    ctx.lineTo(boardX + x * cell + .5, boardY + boardH);
-  }
-  for(let y = 1; y < ROWS; y++){
-    ctx.moveTo(boardX, boardY + y * cell + .5);
-    ctx.lineTo(boardX + boardW, boardY + y * cell + .5);
-  }
-  ctx.stroke();
-
-  // 右下角粉笔痕
-  ctx.strokeStyle = 'rgba(238,243,226,.12)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(x0 + w * 0.62, y0 + h - 16);
-  ctx.lineTo(x0 + w * 0.86, y0 + h - 26);
-  ctx.stroke();
-
-  // 粉笔槽
-  ctx.fillStyle = '#5b4228';
-  roundRect(ctx, x0 - 12, y0 + h + 4, w + 24, 10, 4);
-  ctx.fill();
-  ctx.fillStyle = 'rgba(240,245,230,.85)';
-  const chalkY = y0 + h + 5;
-  const cbx = x0 + w * 0.16;
-  roundRect(ctx, cbx, chalkY, cell * 0.5, 4, 2); ctx.fill();
-  ctx.fillStyle = 'rgba(226,190,120,.9)';
-  roundRect(ctx, cbx + cell * 0.7, chalkY, cell * 0.45, 4, 2); ctx.fill();
-  ctx.fillStyle = 'rgba(240,245,230,.6)';
-  roundRect(ctx, cbx + cell * 1.3, chalkY + 1, cell * 0.3, 3, 2); ctx.fill();
-
-  // 右侧时间轴（空间够才画，避免贴边像滚动条）
-  const tx = x0 + w + 14;
-  if(tx < W - 26){
-    ctx.strokeStyle = 'rgba(238,243,226,.28)';
-    ctx.setLineDash([3, 5]);
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(tx, y0 + 12);
-    ctx.lineTo(tx, y0 + h - 12);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    for(let i = 0; i < 5; i++){
-      const py = y0 + 12 + (h - 24) * (i / 4);
-      ctx.fillStyle = 'rgba(238,243,226,.5)';
-      ctx.beginPath();
-      ctx.arc(tx, py, 2.2, 0, 6.2832);
-      ctx.fill();
-    }
-  }
-}
-
-/* 老师盯着你：左栏照片 + 台词气泡 */
 function drawTeacher(){
   if(!imgTeach.complete || !imgTeach.naturalWidth) return;
   const avail = boardX - 24;
@@ -1615,14 +1773,6 @@ function drawTeacher(){
   ctx.fillRect(x, y, w, h);
   ctx.restore();
 
-}
-
-/* 老师台词：贴在黑板上方的一行粉笔字 */
-let teachHoldUntil = 0;
-function teacherSay(msg, ms){
-  teachMsg = msg;
-  teachMsgT = performance.now();
-  teachHoldUntil = teachMsgT + (ms || 2600);
 }
 
 function drawTeacherLine(){
@@ -1672,6 +1822,17 @@ function topRowFilled(){
   return ROWS;
 }
 
+function chalkNoise(){
+  // 固定位置的粉笔灰，避免每帧跳动
+  if(chalkNoise.done) return chalkNoise.pts;
+  const pts = [];
+  let sd = 20261214;
+  const rnd = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+  for(let i = 0; i < 26; i++) pts.push([rnd(), rnd(), rnd() * 0.5 + 0.1, 8 + rnd() * 26]);
+  chalkNoise.pts = pts; chalkNoise.done = true;
+  return pts;
+}
+
 function pickTeacherLine(){
   const top = topRowFilled();
   if(hp <= 1) return '再错一次就下课';
@@ -1683,8 +1844,74 @@ function pickTeacherLine(){
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+let teachHoldUntil = 0;
+function teacherSay(msg, ms){
+  teachMsg = msg;
+  teachMsgT = performance.now();
+  teachHoldUntil = teachMsgT + (ms || 2600);
+}
 
-/* 棋盘上方一行：左边血条，右边「这块是什么 → 该放哪一栏」 */
+/* ---------------- 消行时弹出的知识点卡（带事件图标） ---------------- */
+let kcard = null;
+function showKnowledge(ev){
+  kcard = { ev: ev, t0: (typeof performance !== 'undefined' ? performance.now() : Date.now()), dur: 1500 };
+}
+function wrapCJK(g, text, maxW){
+  const out = []; let line = '';
+  for(const ch of String(text)){
+    if(line && g.measureText(line + ch).width > maxW){ out.push(line); line = ch; }
+    else line += ch;
+  }
+  if(line) out.push(line);
+  return out;
+}
+function drawKnowledgeCard(){
+  if(!kcard) return;
+  const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const k = (now - kcard.t0) / kcard.dur;
+  if(k >= 1){ kcard = null; return; }
+  const a = Math.min(1, k / 0.07) * Math.min(1, (1 - k) / 0.16);
+  const ev = kcard.ev, L = LANES[ev.lane];
+  const w = Math.min(boardW - 16, 360), x = boardX + (boardW - w) / 2;
+  const textW = w - 76;
+  ctx.save();
+  ctx.font = '600 10.5px "STKaiti","KaiTi","Songti SC",serif';
+  const lines = wrapCJK(ctx, ev.k, textW).slice(0, 3);
+  const h = 58 + (lines.length - 1) * 15 + 20;
+  const y = boardY + boardH * 0.44 - h / 2 + (1 - a) * 12;
+  ctx.globalAlpha = a;
+  roundRect(ctx, x, y, w, h, 12);
+  const bg = ctx.createLinearGradient(x, y, x, y + h);
+  bg.addColorStop(0, 'rgba(27,22,18,.97)');
+  bg.addColorStop(1, 'rgba(15,12,9,.97)');
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.strokeStyle = hexA(L.col, .72);
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  roundRect(ctx, x + 2, y + 9, 3, h - 18, 1.5);
+  ctx.fillStyle = L.col;
+  ctx.fill();
+  roundRect(ctx, x + 13, y + 12, 38, 38, 9);
+  ctx.fillStyle = hexA(L.col, .26);
+  ctx.fill();
+  drawIcon(ctx, ev.ic, x + 22, y + 21, 20, 'rgba(255,250,238,.97)');
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 15px "STKaiti","KaiTi","Songti SC",serif';
+  ctx.fillStyle = 'rgba(255,251,239,.99)';
+  ctx.fillText(ev.f, x + 59, y + 23);
+  ctx.font = '600 9.5px "STKaiti","KaiTi","Songti SC",serif';
+  ctx.fillStyle = hexA(L.col, 1);
+  ctx.fillText(L.name + ' · ' + L.note, x + 59, y + 40);
+  ctx.font = '600 10.5px "STKaiti","KaiTi","Songti SC",serif';
+  ctx.fillStyle = 'rgba(246,240,226,.9)';
+  for(let i = 0; i < lines.length; i++){
+    ctx.fillText(lines[i], x + 15, y + 59 + i * 15);
+  }
+  ctx.restore();
+}
+
 function drawEventRow(){
   if(!cur || !cur.ev) return;
   const L = LANES[cur.ev.lane];
@@ -1702,20 +1929,51 @@ function drawEventRow(){
     ctx.fillText('♥', boardX + 15 + i * 14, y + 11);
   }
 
-  const label = cur.ev.f + ' → ' + L.name;
-  ctx.font = '600 11px "STKaiti","KaiTi",serif';
-  const tw = ctx.measureText(label).width + 20;
-  const bw = Math.min(boardW - 100, tw);
+  /* 事件牌：小图标 + 事件全名 + 朝代（宽度不够时自动降级） */
+  const ev = cur.ev;
+  const availW = boardW - 98;
+  const NAME_F = '700 11.5px "STKaiti","KaiTi","Songti SC",serif';
+  const TAG_F = '600 9.5px "STKaiti","KaiTi","Songti SC",serif';
+  ctx.font = NAME_F;
+  let name = ev.f;
+  let nameW = ctx.measureText(name).width;
+  let tagTxt = '· ' + L.name;
+  ctx.font = TAG_F;
+  let tagW = ctx.measureText(tagTxt).width;
+  if(33 + nameW + tagW + 10 > availW){ tagTxt = ''; tagW = 0; }
+  let fsz = 11.5;
+  while(tagW === 0 && 33 + nameW + 10 > availW && fsz > 8){
+    fsz -= 0.5;
+    ctx.font = '700 ' + fsz + 'px "STKaiti","KaiTi","Songti SC",serif';
+    nameW = ctx.measureText(name).width;
+  }
+  while(33 + nameW + 10 > availW && name.length > 2){
+    name = name.slice(0, -1);
+    ctx.font = '700 ' + fsz + 'px "STKaiti","KaiTi","Songti SC",serif';
+    nameW = ctx.measureText(name).width;
+  }
+  if(name !== ev.f) name += '…';
+  const bw = Math.min(availW, 33 + nameW + tagW + 10);
   const bx = boardX + boardW - bw;
-  ctx.fillStyle = hexA(L.col, .36);
-  roundRect(ctx, bx, y, bw, 21, 11);
+  roundRect(ctx, bx, y, bw, 22, 11);
+  const pg = ctx.createLinearGradient(bx, y, bx + bw, y);
+  pg.addColorStop(0, hexA(L.col, .52));
+  pg.addColorStop(1, hexA(L.col, .24));
+  ctx.fillStyle = pg;
   ctx.fill();
-  ctx.strokeStyle = hexA('#f6f2e4', .42);
+  ctx.strokeStyle = hexA('#f6f2e4', .4);
   ctx.lineWidth = 1;
   ctx.stroke();
-  ctx.fillStyle = 'rgba(252,248,236,.96)';
-  ctx.textAlign = 'center';
-  ctx.fillText(label, bx + bw / 2, y + 11);
+  drawIcon(ctx, ev.ic, bx + 7, y + 3, 16, 'rgba(255,252,240,.95)');
+  ctx.textAlign = 'left';
+  ctx.font = '700 ' + fsz + 'px "STKaiti","KaiTi","Songti SC",serif';
+  ctx.fillStyle = 'rgba(252,248,236,.97)';
+  ctx.fillText(name, bx + 27, y + 11.5);
+  if(tagTxt){
+    ctx.font = TAG_F;
+    ctx.fillStyle = 'rgba(255,250,238,.72)';
+    ctx.fillText(tagTxt, bx + 27 + nameW + 3, y + 12);
+  }
   ctx.restore();
 }
 
@@ -1916,7 +2174,7 @@ function loop(ts){
   drawBoard(ts);
   drawParticles(dt);
   drawPops(dt);
-  if(T.glyph){ drawEventRow(); drawTeacherLine(); drawTeacher(); }
+  if(T.glyph){ drawEventRow(); drawTeacherLine(); drawTeacher(); drawKnowledgeCard(); }
   drawHUD();
   ctx.restore();
 
@@ -2520,10 +2778,17 @@ holdType = null;
 
 /* 调试钩子：仅 #dev 链接可用，普通玩家打不开 */
 if(location.hash === '#dev') window.__tt = {
+  start(m){ mode = m; started = true; running = true; startGame(); },
+  card(){ return kcard ? kcard.ev.f : ''; },
+  know(){ if(cur && cur.ev) showKnowledge(cur.ev); },
+  setName(t){ if(cur && cur.ev){ cur.ev.f = t; boardDirty = true; } },
+  cut(y, x0, x1){ for(let x = x0; x <= x1; x++){ board[y][x] = 0; btag[y][x] = null; } boardDirty = true; },
+  put(x, r){ if(cur){ cur.x = x; if(r != null) cur.rot = r; } },
+  geo(){ return { W: W, H: H, cell: cell, boardX: boardX, boardY: boardY, boardW: boardW, boardH: boardH, padTop: padTop, padBottom: padBottom }; },
   fill(y, t, lane){
     for(let x = 0; x < COLS; x++){
       board[y][x] = (t || 'I');
-      btag[y][x] = (lane == null) ? null : { lane: lane, s: '填' };
+      btag[y][x] = (lane == null) ? null : { lane: lane, s: '填', n: '填充' };
     }
     boardDirty = true;
   },
