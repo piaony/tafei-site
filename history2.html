@@ -820,6 +820,11 @@ function renderMatch(q, box){
     rc.appendChild(b);
   });
   box.appendChild(lc); box.appendChild(rc);
+  const tip = document.createElement('div');
+  tip.className = 'otip';
+  tip.style.gridColumn = '1 / -1';
+  tip.textContent = '先点左边一项，再点右边与它对应的一项；连满自动判分，点已连的可以拆开重连';
+  box.appendChild(tip);
   state.tmp = {assign:{}, sel:null, leftEls:leftEls, rightEls:rightEls, done:false};
 }
 
