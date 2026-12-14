@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efe4cd">
+<title>历史 · 选择性必修二《经济与社会生活》知识闯关</title>
+<style>
+  :root{
+    --mw:540px;
+    --ink:#2c2318;
+    --ink2:#5b4a34;
+    --red:#b3342a;
+    --red2:#d8553f;
+    --green:#3f7a4e;
+    --paper:#f6efdd;
+    --line:rgba(120,96,60,.18);
+    --card:#fffdf7;
+    --shadow:0 2px 10px rgba(78,54,20,.10),0 1px 2px rgba(78,54,20,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{min-height:100%;background:#f4ecda}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"Songti SC","STSong","KaiTi","STKaiti","Noto Serif SC",serif;
+    position:relative;
+    min-height:100vh;
+    background:#f4ecda;
+    overflow-x:hidden;
+  }
+  /* 纸纹 + 朱红边线 */
+  body::before{
+    content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-color:transparent;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(120,96,60,.055) 0 1px, transparent 1px 30px),
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.5), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(210,180,130,.18), transparent 50%);
+  }
+  body::after{
+    content:'';position:absolute;top:0;bottom:0;left:18px;width:1px;z-index:0;
+    background:linear-gradient(rgba(179,52,42,0), rgba(179,52,42,.35) 8%, rgba(179,52,42,.35) 92%, rgba(179,52,42,0));
+  }
+  #app{position:relative;z-index:1;width:100%;max-width:var(--mw);margin:0 auto;padding:18px 16px 28px;min-height:100%}
+  .screen{display:none;animation:fade .28s ease both}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  /* ---------- 首页 ---------- */
+  .brand{display:flex;align-items:flex-start;gap:10px;margin:6px 0 2px}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:7px;background:var(--red);color:#fff8ec;
+    display:grid;place-items:center;font-size:11px;line-height:1.05;text-align:center;
+    box-shadow:0 2px 0 rgba(120,26,20,.35);letter-spacing:.5px;padding-top:1px;
+  }
+  h1{font-size:22px;margin:0;letter-spacing:.5px;font-weight:700}
+  .sub{font-size:12px;color:var(--ink2);margin-top:3px;letter-spacing:.4px}
+  .rule{height:1px;background:var(--line);margin:14px 0 12px}
+
+  .stats{display:flex;gap:8px;margin:12px 0 14px}
+  .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:17px;color:var(--red);font-family:"PingFang SC",sans-serif}
+  .stat span{font-size:10.5px;color:var(--ink2);letter-spacing:.3px}
+
+  .ulist{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .ucard{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;
+    box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,box-shadow .18s,border-color .18s;
+    font-family:inherit;color:inherit;
+  }
+  .ucard:active{transform:scale(.985)}
+  .ucard:hover{border-color:rgba(179,52,42,.4)}
+  .unum{
+    flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:rgba(179,52,42,.08);border:1px solid rgba(179,52,42,.35);color:var(--red);
+    font-size:13px;font-family:"PingFang SC",sans-serif;font-weight:600;
+  }
+  .utxt{flex:1;min-width:0}
+  .utxt b{font-size:15px;display:block;letter-spacing:.3px}
+  .utxt span{font-size:11px;color:var(--ink2);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ubest{flex:0 0 auto;font-size:10.5px;color:var(--ink2);text-align:right;line-height:1.35}
+  .ubest em{display:block;font-style:normal;color:var(--red);font-size:13px;font-family:"PingFang SC",sans-serif}
+
+  .wide{
+    width:100%;margin-top:12px;padding:14px;border-radius:12px;cursor:pointer;
+    background:linear-gradient(#be3a2e,#9e2a22);color:#fff6e8;border:0;
+    font-family:inherit;font-size:16px;letter-spacing:1px;
+    box-shadow:0 4px 0 rgba(110,26,20,.4),0 6px 18px rgba(150,40,30,.22);
+  }
+  .wide:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(110,26,20,.4)}
+  .ghost{
+    width:100%;margin-top:9px;padding:12px;border-radius:12px;cursor:pointer;
+    background:transparent;border:1px dashed rgba(120,96,60,.45);color:var(--ink2);
+    font-family:inherit;font-size:13.5px;letter-spacing:.5px;
+  }
+  .foot{margin-top:20px;padding:0 2px 0 6px;font-size:11.5px;color:rgba(91,74,52,.75);line-height:1.85;letter-spacing:.2px}
+
+  /* ---------- 答题页 ---------- */
+  .bar{display:flex;align-items:center;gap:10px;padding:2px 0 10px}
+  .xbtn{
+    width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink2);font-size:15px;cursor:pointer;line-height:1;font-family:sans-serif;
+  }
+  .lbl{flex:1;min-width:0}
+  .lbl b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbl span{font-size:11px;color:var(--ink2);font-family:"PingFang SC",sans-serif}
+  .hp{display:flex;gap:4px;align-items:center}
+  .hp i{
+    width:11px;height:11px;border-radius:50%;background:var(--red);
+    box-shadow:inset 0 0 0 1px rgba(120,26,20,.35);transition:.25s;
+  }
+  .hp i.off{background:rgba(120,96,60,.16);box-shadow:none}
+
+  .timer{height:5px;border-radius:3px;background:rgba(120,96,60,.14);overflow:hidden;margin-bottom:14px}
+  .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c8422f,#e2624a);border-radius:3px;transition:width .1s linear}
+  .timer.warn i{background:linear-gradient(90deg,#8f1d16,#c23125);animation:breathe .7s infinite alternate}
+  @keyframes breathe{to{opacity:.55}}
+
+  .qcard{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 15px 14px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .qcard::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(var(--red),rgba(179,52,42,.15));
+  }
+  .qtag{font-size:11px;color:var(--red);letter-spacing:.6px;margin-bottom:8px;font-family:"PingFang SC",sans-serif}
+  .q{font-size:17.5px;line-height:1.72;margin:0 0 4px;letter-spacing:.2px;font-weight:600}
+  .opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;cursor:pointer;
+    background:#fffef9;border:1px solid rgba(120,96,60,.22);border-radius:11px;
+    padding:12px 12px;font-family:inherit;font-size:15px;line-height:1.55;color:var(--ink);
+    transition:.16s;position:relative;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt .k{
+    flex:0 0 auto;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-family:"PingFang SC",sans-serif;color:var(--red);
+    border:1px solid rgba(179,52,42,.45);background:rgba(179,52,42,.05);margin-top:1px;
+  }
+  .opt .t{flex:1;min-width:0}
+  .opt.ok{border-color:rgba(63,122,78,.6);background:rgba(63,122,78,.09)}
+  .opt.ok .k{color:#fff;background:var(--green);border-color:var(--green)}
+  .opt.no{border-color:rgba(179,52,42,.55);background:rgba(179,52,42,.075)}
+  .opt.no .k{color:#fff;background:var(--red);border-color:var(--red)}
+  .opt.no .t{text-decoration:line-through;text-decoration-color:rgba(179,52,42,.65);text-decoration-thickness:1.5px}
+  .opt.dim{opacity:.55}
+  .opt[disabled]{cursor:default}
+
+  .mark{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-14deg) scale(.4);
+    font-size:34px;font-family:sans-serif;opacity:0;pointer-events:none;
+  }
+  .mark.show{animation:stamp .45s ease-out forwards}
+  @keyframes stamp{
+    0%{opacity:0;transform:translateY(-50%) rotate(-14deg) scale(1.7)}
+    60%{opacity:.95;transform:translateY(-50%) rotate(-14deg) scale(.94)}
+    100%{opacity:.92;transform:translateY(-50%) rotate(-14deg) scale(1)}
+  }
+
+  .explain{
+    margin-top:11px;border-radius:12px;border:1px dashed rgba(120,96,60,.4);
+    background:rgba(255,253,243,.75);padding:0 13px;max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .3s ease,opacity .25s ease,padding .3s;
+  }
+  .explain.on{max-height:340px;opacity:1;padding:11px 13px}
+  .explain .et{font-size:11.5px;color:var(--red);letter-spacing:.4px;margin-bottom:4px;font-family:"PingFang SC",sans-serif}
+  .explain .eb{font-size:13.5px;line-height:1.72;color:var(--ink2)}
+  .explain .eb b{color:var(--ink)}
+
+  #s-play{padding-bottom:96px}
+  #s-over,#s-wrong{padding-top:6px}
+  .pfoot{
+    display:flex;gap:9px;margin-top:14px;
+    position:fixed;left:0;right:0;bottom:0;z-index:5;
+    padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(rgba(246,239,221,0), rgba(246,239,221,.86) 30%, rgba(246,239,221,.95));
+    backdrop-filter:blur(3px);
+    max-width:var(--mw);margin:0 auto;
+  }
+  .pfoot button{max-width:var(--mw)}
+  .pfoot button{
+    flex:1;padding:13px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;font-size:15px;
+    background:linear-gradient(#3d362a,#2a241a);color:#f7efdc;letter-spacing:1px;
+    box-shadow:0 3px 0 rgba(30,24,16,.45);
+  }
+  .pfoot button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(30,24,16,.45)}
+  .pfoot button[disabled]{opacity:.35;box-shadow:none}
+
+  /* ---------- 结算 ---------- */
+  .verdict{text-align:center;padding:16px 0 6px}
+  .vrow{display:flex;align-items:center;justify-content:center;gap:16px}
+  .vbig{
+    font-size:52px;line-height:1;color:var(--red);font-family:"PingFang SC",sans-serif;font-weight:700;
+    letter-spacing:-1px;
+  }
+  .vbig small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--ink2);margin-left:3px}
+  .vsub{font-size:13px;color:var(--ink2);margin:10px auto 0;letter-spacing:.5px;line-height:1.65;max-width:340px}
+  .grade{
+    flex:0 0 auto;width:72px;height:72px;border-radius:50%;
+    border:2.5px solid var(--red);color:var(--red);display:grid;place-items:center;
+    transform:rotate(12deg);opacity:.92;
+  }
+  .grade b{font-size:20px;letter-spacing:2px;line-height:1}
+  .grade span{font-size:9px;letter-spacing:1px;margin-top:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 4px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;box-shadow:var(--shadow)}
+  .box b{display:block;font-size:18px;font-family:"PingFang SC",sans-serif;color:var(--ink)}
+  .box span{font-size:10.5px;color:var(--ink2)}
+
+  .review{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;box-shadow:var(--shadow)}
+  .rvh{font-size:12px;color:var(--ink2);letter-spacing:.4px;margin-bottom:8px}
+  .rvi{display:flex;gap:8px;font-size:12.5px;line-height:1.6;padding:7px 0;border-top:1px dashed rgba(120,96,60,.22)}
+  .rvi:first-of-type{border-top:0}
+  .rvi .flag{flex:0 0 auto;font-family:sans-serif;font-weight:700;font-size:13px}
+  .rvi .flag.y{color:var(--green)}
+  .rvi .flag.n{color:var(--red)}
+  .rvi .txt{flex:1;min-width:0;color:var(--ink2)}
+  .rvi .txt b{color:var(--ink);font-weight:600}
+  .rvi .ans{color:var(--green);font-size:12px}
+
+  /* ---------- 错题本 ---------- */
+  .witem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow)}
+  .wq{font-size:14.5px;line-height:1.65;margin:0 0 7px}
+  .wa{font-size:12.5px;color:var(--green);line-height:1.6}
+  .we{font-size:12px;color:var(--ink2);line-height:1.6;margin-top:5px}
+  .empty{text-align:center;color:var(--ink2);font-size:13px;padding:40px 0}
+  .hint{font-size:11px;color:rgba(91,74,52,.7);text-align:center;margin-top:10px}
+  @media (min-width:880px){
+    :root{--mw:720px}
+    body{background-size:auto,auto,auto,auto}
+    .qcard{padding:26px 28px}
+    .q{font-size:26px;line-height:1.5}
+    .opt{font-size:17px;padding:15px 16px}
+    .ucard{padding:18px 20px}
+    .ucard b{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<main id="app">
+
+  <section id="s-home" class="screen on">
+    <div class="brand">
+      <div class="seal">选修<br>二</div>
+      <div>
+        <h1>经济与社会生活</h1>
+        <div class="sub">历史 · 选择性必修二 · 六单元知识闯关</div>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div class="stats">
+      <div class="stat"><b id="stQ">0</b><span>全册题量</span></div>
+      <div class="stat"><b id="stBest">—</b><span>最高总评</span></div>
+      <div class="stat"><b id="stWrong">0</b><span>错题待清算</span></div>
+    </div>
+    <div class="ulist" id="ulist"></div>
+    <button class="wide" id="btnAll">全册乱斗 · 20 题</button>
+    <button class="ghost" id="btnWrong">错题本</button>
+    <div class="foot">
+      三颗心，答错扣一颗，扣完本局结束。<br>
+      每题 15 秒，答得越快分越高；连对不间断有额外加成。<br>
+      出处与解析都按统编版教材写，点错了正好当复习。
+    </div>
+  </section>
+
+  <section id="s-play" class="screen">
+    <div class="bar">
+      <button class="xbtn" id="quit">✕</button>
+      <div class="lbl"><b id="pUnit">—</b><span id="pIdx">—</span></div>
+      <div class="hp" id="pHp"></div>
+    </div>
+    <div class="timer" id="pTimer"><i id="pTime"></i></div>
+    <div class="qcard">
+      <div class="qtag" id="pTag">—</div>
+      <h2 class="q" id="pQ">—</h2>
+      <div class="opts" id="pOpts"></div>
+    </div>
+    <div class="explain" id="pExp">
+      <div class="et" id="pExpT"></div>
+      <div class="eb" id="pExpB"></div>
+    </div>
+    <div class="pfoot">
+      <button id="pNext" disabled>下一题</button>
+    </div>
+  </section>
+
+  <section id="s-over" class="screen">
+    <div class="verdict">
+      <div class="vrow">
+        <div class="vbig" id="oScore">0<small>分</small></div>
+        <div class="grade" id="oGrade"><b>—</b><span>GRADE</span></div>
+      </div>
+      <div class="vsub" id="oSub">—</div>
+    </div>
+    <div class="grid2">
+      <div class="box"><b id="oAcc">0%</b><span>正确率</span></div>
+      <div class="box"><b id="oCombo">0</b><span>最高连击</span></div>
+      <div class="box"><b id="oRight">0/0</b><span>答对 / 总题</span></div>
+      <div class="box"><b id="oTime">0s</b><span>用时</span></div>
+    </div>
+    <div class="review" id="oReview"></div>
+    <button class="wide" id="btnAgain">再来一局</button>
+    <button class="ghost" id="btnBack">回到首页</button>
+  </section>
+
+  <section id="s-wrong" class="screen">
+    <div class="brand">
+      <div class="seal">错<br>题</div>
+      <div>
+        <h1>错题本</h1>
+        <div class="sub">答错过的题会自动收进来</div>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div id="wlist"></div>
+    <button class="wide" id="btnDrill">只练错题</button>
+    <button class="ghost" id="btnWBack">回到首页</button>
+    <div class="hint" id="wHint"></div>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================
+   题库：统编版 历史 选择性必修2《经济与社会生活》
+   六单元 15 课，u=单元，l=课次，q=题干，o=选项，a=答案序号，e=解析
+   tf=判断题（正确 / 错误）
+   ========================================================= */
+const UNITS = [
+  {u:1, name:'食物生产与社会生活', lessons:'第1—3课', tag:'农业起源 · 物种交流 · 现代食物'},
+  {u:2, name:'生产工具与劳作方式', lessons:'第4—6课', tag:'工具 · 工厂制度 · 现代科技'},
+  {u:3, name:'商业贸易与日常生活', lessons:'第7—9课', tag:'货币 · 世界市场 · 全球化'},
+  {u:4, name:'村落、城镇与居住环境', lessons:'第10—11课', tag:'聚落 · 城市 · 城市化'},
+  {u:5, name:'交通与社会变迁', lessons:'第12—13课', tag:'水陆交通 · 现代运输'},
+  {u:6, name:'医疗与公共卫生', lessons:'第14—15课', tag:'疫病 · 医学 · 卫生体系'}
+];
+
+const DATA = [
+/* ---------- 第一单元 ---------- */
+{u:1,l:'第1课',tf:1,q:'人类从食物采集者转变为食物生产者，始于农业的出现。',o:['正确','错误'],a:0,e:'农业和畜牧业的产生，使人类从食物的采集者变为食物的生产者，这是人类经济和社会生活的一次根本性变革。'},
+{u:1,l:'第1课',q:'世界上最早培育出玉米、马铃薯等作物的农业起源地是',o:['西亚地区','中南美洲','中国黄河、长江流域','东非高原'],a:1,e:'中南美洲是玉米、马铃薯、甘薯等作物的故乡；西亚是小麦、大麦的原产地；中国是粟、稻的重要起源地。'},
+{u:1,l:'第1课',q:'农业产生后引发的社会变化，不包括',o:['人们开始定居，形成聚落','出现私有制与阶级分化','国家逐步产生','阶级差别彻底消失'],a:3,e:'农业产生后，剩余产品出现，私有制、阶级和国家随之产生，阶级差别不是消失而是形成。'},
+{u:1,l:'第1课',q:'中国古代农业生产的突出特点是',o:['刀耕火种为主','精耕细作、重农抑商','以游牧为主','机械化程度高'],a:1,e:'中国古代农业以精耕细作著称，铁犁牛耕为主要耕作方式，历代多推行重农抑商政策。'},
+{u:1,l:'第2课',q:'新航路开辟后传入中国的美洲高产作物主要是',o:['小麦、大麦','水稻、粟','玉米、甘薯','葡萄、橄榄'],a:2,e:'玉米、甘薯、马铃薯等高产作物传入中国后，在山区丘陵推广，成为明清粮食的重要补充。'},
+{u:1,l:'第2课',q:'明清时期中国人口快速增长的重要条件之一是',o:['美洲高产作物的推广','铁犁的普遍使用','蒸汽机的应用','化肥的大量使用'],a:0,e:'玉米、甘薯等高产作物推广，扩大了耕地利用范围，为人口增长提供了粮食基础。'},
+{u:1,l:'第2课',q:'新航路开辟后物种大交换带来的灾难性后果是',o:['茶叶传入欧洲','天花等疾病传入美洲，印第安人大量死亡','玉米传入非洲','马铃薯传入亚洲'],a:1,e:'物种交换并非只有馈赠，欧洲人带去的天花等传染病使缺乏免疫力的美洲原住民大量死亡。'},
+{u:1,l:'第2课',q:'下列作物中原产于美洲的是',o:['番茄、辣椒','小麦、大麦','水稻、甘蔗','葡萄、橄榄'],a:0,e:'番茄、辣椒、南瓜、可可、花生等均原产美洲，新航路开辟后传播到世界各地。'},
+{u:1,l:'第2课',tf:1,q:'物种交流只改变了人们的饮食结构，没有产生其他社会影响。',o:['正确','错误'],a:1,e:'物种交流还影响了人口增长、土地利用、贸易格局乃至社会结构，影响是多方面的。'},
+{u:1,l:'第3课',q:'现代食物生产的特征不包括',o:['机械化耕作','杂交育种技术','刀耕火种','冷链储运'],a:2,e:'刀耕火种是原始农业方式；现代农业以机械化、良种化、化学化、智能化等为特征。'},
+{u:1,l:'第3课',q:'现代食品储备与流通的关键技术是',o:['粮食晾晒','冷链物流与仓储体系','手工腌制','露天堆放'],a:1,e:'冷藏、冷冻、气调储藏和冷链运输，使食品在长时间、远距离流通中保持品质。'},
+{u:1,l:'第3课',q:'保障"舌尖上的安全"，最根本的依靠是',o:['扩大耕地面积','完善食品安全法律与监管体系','提高进口关税','减少粮食储备'],a:1,e:'食品安全需要法律、标准、检测、追溯和监管共同支撑，我国已制定《食品安全法》等法规。'},
+{u:1,l:'第3课',q:'杂交水稻培育成功的重要意义是',o:['提高了粮食单产，有助于保障粮食安全','改变了作物的原产地','使农业回到采集时代','取代了全部传统农具'],a:0,e:'以袁隆平为代表的杂交水稻研究大幅提高单产，为保障中国和世界粮食安全作出重要贡献。'},
+
+/* ---------- 第二单元 ---------- */
+{u:2,l:'第4课',q:'人类最早普遍使用的生产工具是',o:['石器','青铜器','铁器','机器'],a:0,e:'人类最初使用打制、磨制石器，之后才依次进入青铜时代和铁器时代。'},
+{u:2,l:'第4课',q:'中国古代农业的主要耕作方式是',o:['刀耕火种','铁犁牛耕','游牧迁徙','机器耕作'],a:1,e:'春秋战国以后，铁制农具与牛耕逐步推广，铁犁牛耕成为中国长期主要的耕作方式。'},
+{u:2,l:'第4课',q:'下列属于中国古代灌溉工具的是',o:['曲辕犁','筒车','耧车','水排'],a:1,e:'筒车用于提水灌溉；曲辕犁是耕地工具，耧车是播种工具，水排用于冶铁鼓风。'},
+{u:2,l:'第4课',q:'西欧中世纪庄园中的劳作方式属于',o:['家庭式劳作','庄园式劳作','工厂制度','合作社经营'],a:1,e:'庄园是中世纪西欧基本的农业经济组织，农奴在庄园内集体劳作，属于庄园式劳作。'},
+{u:2,l:'第4课',tf:1,q:'男耕女织的家庭式劳作，是中国古代农村普遍的生产方式。',o:['正确','错误'],a:0,e:'以小农家庭为单位的男耕女织，是中国古代农村最普遍的生产组织形式。'},
+{u:2,l:'第5课',q:'工厂制度最早确立于',o:['英国','美国','法国','德国'],a:0,e:'工业革命首先发生在英国，工厂制度也随之在英国率先确立。'},
+{u:2,l:'第5课',q:'使工厂得以摆脱水力、地理条件限制的关键发明是',o:['珍妮纺纱机','改良蒸汽机','内燃机','发电机'],a:1,e:'瓦特改良蒸汽机提供了稳定动力，工厂可以建在城市和原料、市场附近。'},
+{u:2,l:'第5课',q:'工厂制度对工人的直接影响是',o:['劳动时间与纪律被严格规定','工人可自由安排作息','不再需要分工协作','生产与市场完全脱钩'],a:0,e:'工厂实行严格的工时、纪律和分工管理，工人成为机器的附属，劳动强度大。'},
+{u:2,l:'第5课',q:'下列不属于工厂制度特征的是',o:['集中生产','分工协作','严格管理','工人自主安排劳动时间'],a:3,e:'工厂制度的核心是集中、分工与严格的纪律管理，工人不能自主安排劳动时间。'},
+{u:2,l:'第5课',tf:1,q:'工业革命推动了人口向城市集中，加速了城市化进程。',o:['正确','错误'],a:0,e:'工厂集中带来人口聚集，城市规模迅速扩大，城市化进程明显加快。'},
+{u:2,l:'第6课',q:'现代科技进步的表现不包括',o:['计算机与互联网','人工智能','手工工场的复兴','生物技术'],a:2,e:'手工工场是工业革命前的生产组织形式，不属于现代科技进步的表现。'},
+{u:2,l:'第6课',q:'互联网技术对日常生活的重要影响是',o:['电子商务与远程交流普及','取消了一切面对面交往','使货币消失','让生产完全停止'],a:0,e:'互联网推动电子商务、在线教育、远程医疗等发展，深刻改变了人们的生活方式。'},
+{u:2,l:'第6课',q:'人工智能等新技术带来的挑战主要是',o:['就业结构变化与数字鸿沟','粮食产量下降','交通工具消失','人口停止增长'],a:0,e:'新技术在提高效率的同时，也带来就业结构调整、数字鸿沟、数据安全等新问题。'},
+{u:2,l:'第6课',tf:1,q:'科技进步只改变生产方式，不会改变人们的生活方式。',o:['正确','错误'],a:1,e:'科技进步同时改变生产方式与生活方式，如智能家居、移动支付、远程办公等。'},
+
+/* ---------- 第三单元 ---------- */
+{u:3,l:'第7课',q:'中国最早的纸币"交子"出现于',o:['西汉','唐代','北宋','明代'],a:2,e:'北宋时期四川地区出现"交子"，是世界上较早的纸币。'},
+{u:3,l:'第7课',q:'宋代城市商业的显著变化是',o:['交易只能在固定坊市进行','打破坊市界限，出现早市夜市','禁止民间贸易','取消货币流通'],a:1,e:'宋代坊市制度瓦解，商业活动突破时间与空间限制，夜市、草市兴盛。'},
+{u:3,l:'第7课',q:'明清时期以地域为中心形成的商人群体被称为',o:['商帮','行会','公会','洋行'],a:0,e:'晋商、徽商等商帮以乡缘为纽带，经营网络遍及全国乃至海外。'},
+{u:3,l:'第7课',q:'唐宋时期管理对外贸易的机构是',o:['市舶司','理藩院','总理衙门','海关总税务司'],a:0,e:'唐宋设市舶司管理海外贸易，征收关税、检查货物。'},
+{u:3,l:'第7课',tf:1,q:'中国古代商业始终受到政府严格限制，城市中没有专门的交易场所。',o:['正确','错误'],a:1,e:'古代商业前期受"坊市"制度限制，但宋代以后坊市界限被打破，交易场所与时间都更加自由。'},
+{u:3,l:'第8课',q:'新航路开辟后欧洲"商业革命"的表现不包括',o:['贸易中心转移到大西洋沿岸','股份公司等经营方式出现','商品种类与贸易规模扩大','庄园经济迅速扩张'],a:3,e:'商业革命表现为商路和贸易中心转移、商品种类增多、经营方式创新，庄园经济此时走向衰落。'},
+{u:3,l:'第8课',q:'新航路开辟后，欧洲国际贸易中心的变化是',o:['从地中海转移到大西洋沿岸','从大西洋转移到地中海','从印度洋转移到太平洋','没有变化'],a:0,e:'意大利的商业地位被削弱，葡萄牙、西班牙、荷兰、英国等大西洋沿岸国家崛起。'},
+{u:3,l:'第8课',q:'17世纪荷兰、英国从事东方贸易的重要组织形式是',o:['股份公司（如东印度公司）','手工作坊','封建庄园','行会'],a:0,e:'股份公司集中资本、分担风险，东印度公司是典型的殖民贸易垄断公司。'},
+{u:3,l:'第8课',q:'鸦片战争后中国经济的重要变化是',o:['被迫卷入资本主义世界市场','完全实现工业化','闭关政策更加严格','自然经济立即消失'],a:0,e:'列强侵略使中国被迫开放通商口岸，逐步被卷入资本主义世界市场，自然经济开始解体。'},
+{u:3,l:'第8课',tf:1,q:'价格革命使收取固定货币地租的封建地主实力增强。',o:['正确','错误'],a:1,e:'价格革命中物价飞涨、货币贬值，收取固定货币地租的封建地主收入相对缩水，实力削弱。'},
+{u:3,l:'第9课',q:'1929年经济大危机后，资本主义国家普遍',o:['加强国家对经济的干预','回到自由放任','实行闭关锁国','恢复金本位'],a:0,e:'大危机暴露自由放任的弊端，罗斯福新政等开创了国家干预经济的新模式。'},
+{u:3,l:'第9课',q:'二战后建立的国际货币金融体系是',o:['布雷顿森林体系','国际金本位制','银本位制','关税同盟'],a:0,e:'1944年布雷顿森林会议确立以美元为中心的国际货币体系，并建立国际货币基金组织和世界银行。'},
+{u:3,l:'第9课',q:'1995年成立、推动贸易自由化的国际组织是',o:['世界贸易组织','国际联盟','华沙条约组织','石油输出国组织'],a:0,e:'世界贸易组织（WTO）1995年成立，取代关贸总协定，成为多边贸易体系的核心。'},
+{u:3,l:'第9课',q:'20世纪以来人类经济生活的新变化不包括',o:['信用卡与电子支付普及','电子商务兴起','跨国公司发展','以物易物成为主流'],a:3,e:'20世纪以来信用制度、电子商务、跨国公司迅速发展，以物易物并非主流。'},
+{u:3,l:'第9课',tf:1,q:'关贸总协定与世界贸易组织都是战后推动贸易自由化的重要机制。',o:['正确','错误'],a:0,e:'关贸总协定通过多轮谈判削减关税，WTO成立后进一步推动贸易自由化和规则化。'},
+
+/* ---------- 第四单元 ---------- */
+{u:4,l:'第10课',q:'人类最早出现的聚落形态是',o:['村落','大城市','工厂区','特区'],a:0,e:'村落是人类最早形成的聚落，是与农业定居生活相适应的居住形态。'},
+{u:4,l:'第10课',q:'明清时期江南市镇繁荣的主要原因是',o:['商品经济发展','闭关锁国政策','庄园经济扩张','科举制度推行'],a:0,e:'农业商品化与手工业、商业发展，使江南一批市镇因商而兴，成为区域经济中心。'},
+{u:4,l:'第10课',q:'古希腊城邦典型的公共空间是',o:['卫城与广场','坊与市','胡同与四合院','工厂与仓库'],a:0,e:'古希腊城邦以卫城、广场（阿戈拉）等公共空间为中心，公民在此参与公共生活。'},
+{u:4,l:'第10课',tf:1,q:'中国古代城市在宋代以后，经济功能明显增强。',o:['正确','错误'],a:0,e:'宋代以后坊市制瓦解，商业性街道、专业市场增多，城市的经济职能显著增强。'},
+{u:4,l:'第11课',q:'近代城市化进程的主要动力是',o:['工业化','宗教改革','文艺复兴','新航路开辟'],a:0,e:'工业革命使工厂集中、人口聚集，工业化成为近代城市化的主要推动力。'},
+{u:4,l:'第11课',q:'近代城市发展中出现的问题不包括',o:['贫民窟蔓延','环境污染严重','疫病流行','城乡差别消失'],a:3,e:'近代城市化伴随贫民窟、污染、疫病等问题，城乡差别不是消失而是扩大。'},
+{u:4,l:'第11课',q:'近代中国城市化的突出表现是',o:['通商口岸城市兴起','全国人口均迁入城市','城乡差别被消除','农村完全消失'],a:0,e:'上海、天津、武汉等通商口岸因对外贸易和近代工业而迅速扩张。'},
+{u:4,l:'第11课',q:'缓解近代城市问题的重要途径是',o:['进行城市规划、改善基础设施','取消城市管理','停止工业发展','限制人口流动'],a:0,e:'近代欧美通过城市规划、下水道与公共卫生建设、住房改造等缓解城市病。'},
+
+/* ---------- 第五单元 ---------- */
+{u:5,l:'第12课',q:'中国古代贯通南北的水运大动脉是',o:['大运河','都江堰','灵渠','海上丝绸之路'],a:0,e:'隋朝开通的大运河沟通南北五大水系，是古代重要的漕运与商运通道。'},
+{u:5,l:'第12课',q:'世界上最早投入使用的蒸汽机车铁路出现在',o:['1807年的美国','1825年的英国','1903年的美国','1866年的德国'],a:1,e:'1825年英国斯托克顿至达灵顿铁路通车，是世界铁路运输的开端。'},
+{u:5,l:'第12课',q:'1807年试航成功、开创汽船时代的是',o:['富尔顿的"克莱蒙特号"','史蒂芬孙的"旅行者号"','莱特兄弟的飞机','本茨的汽车'],a:0,e:'1807年美国人富尔顿的汽船"克莱蒙特号"试航成功，标志汽船时代的到来。'},
+{u:5,l:'第12课',q:'中国近代铁路建设的代表性工程是',o:['京张铁路','秦直道','大运河','驿道'],a:0,e:'詹天佑主持修建的京张铁路（1909年建成）是中国人自行设计施工的第一条干线铁路。'},
+{u:5,l:'第12课',tf:1,q:'交通进步只是缩短了出行时间，不会影响经济与社会。',o:['正确','错误'],a:1,e:'交通进步促进商品流通、人口流动、城市兴起和文化交流，深刻影响经济与社会。'},
+{u:5,l:'第13课',q:'现代交通运输的新变化不包括',o:['高速公路网的形成','高速铁路的发展','集装箱运输普及','马车驿站兴盛'],a:3,e:'马车驿站是古代交通方式，现代交通以高速化、大型化、专业化、智能化为特征。'},
+{u:5,l:'第13课',q:'集装箱运输的主要意义是',o:['提高装卸效率，降低运输成本','增加运输环节','延长运输时间','只适用于客运'],a:0,e:'标准化集装箱实现"门到门"联运，大幅提高效率、降低成本，推动全球贸易。'},
+{u:5,l:'第13课',q:'高速铁路迅速发展带来的影响是',o:['"缩短"时空距离，促进区域联系','使区域间联系减弱','使物流成本上升','阻碍城市化'],a:0,e:'高铁压缩了城市间的时间距离，促进人员往来、产业分工和城市群形成。'},
+{u:5,l:'第13课',tf:1,q:'现代交通发展也带来交通拥堵、环境污染等问题。',o:['正确','错误'],a:0,e:'交通发展便利生活的同时，也带来拥堵、事故、污染和能源消耗等问题，需要绿色智能发展。'},
+
+/* ---------- 第六单元 ---------- */
+{u:6,l:'第14课',q:'14世纪黑死病对欧洲的直接影响是',o:['人口锐减，社会动荡','引发工业革命','开辟新航路','实现城市化'],a:0,e:'黑死病夺去欧洲大量人口，劳动力短缺、社会矛盾加剧，也客观上推动了社会结构的变动。'},
+{u:6,l:'第14课',q:'中国古代药物学的集大成著作是',o:['《黄帝内经》','《伤寒杂病论》','《本草纲目》','《齐民要术》'],a:2,e:'明代李时珍的《本草纲目》系统总结了中国古代药物学成就，被誉为"东方医药巨典"。'},
+{u:6,l:'第14课',q:'青蒿素的发现者是',o:['屠呦呦','林巧稚','伍连德','李时珍'],a:0,e:'屠呦呦从东晋葛洪《肘后备急方》获得灵感，提取青蒿素，2015年获诺贝尔生理学或医学奖。'},
+{u:6,l:'第14课',q:'1910年东北鼠疫防治工作的组织者是',o:['伍连德','詹天佑','华佗','张仲景'],a:0,e:'伍连德采取隔离、消毒、焚尸等措施控制东北鼠疫，是中国近代防疫史上的重要事件。'},
+{u:6,l:'第15课',q:'世界卫生组织成立于',o:['1945年','1948年','1978年','2003年'],a:1,e:'世界卫生组织（WHO）于1948年成立，是联合国负责卫生事务的专门机构。'},
+{u:6,l:'第15课',q:'新中国改善公共卫生的重要举措是',o:['开展爱国卫生运动','取消医疗保障','停办医院','限制疫苗接种'],a:0,e:'爱国卫生运动广泛动员群众除害灭病，配合基层医疗网络，显著改善了公共卫生状况。'},
+{u:6,l:'第15课',q:'现代医疗卫生体系的目标不包括',o:['保障人民健康','预防疾病','提高人均预期寿命','扩大贫富差距'],a:3,e:'现代医疗卫生体系以保障健康、预防疾病、提高生命质量为目标，缩小而非扩大健康差距。'},
+{u:6,l:'第15课',tf:1,q:'疫苗接种是预防传染病的重要手段。',o:['正确','错误'],a:0,e:'疫苗使人体产生免疫力，是控制乃至消灭天花等传染病的关键手段。'}
+];
+
+/* =========================================================
+   状态与工具
+   ========================================================= */
+const LS_WRONG = 'tafei_hist2_wrong_v1';
+const LS_BEST  = 'tafei_hist2_best_v1';
+const KEYS = ['A','B','C','D'];
+const TIME_MS = 15000;
+
+const state = {
+  queue: [],      // 当前题目对象数组
+  idx: 0,
+  hp: 3,
+  score: 0,
+  combo: 0,
+  maxCombo: 0,
+  right: 0,
+  answers: [],    // {q, ok, pick, correct}
+  unit: 0,        // 0=混战
+  t0: 0,
+  timer: null,
+  deadline: 0,
+  locked: true
+};
+
+const $ = id => document.getElementById(id);
+const screens = ['s-home','s-play','s-over','s-wrong'];
+function show(id){
+  screens.forEach(s => $(s).classList.toggle('on', s === id));
+  window.scrollTo(0,0);
+}
+
+function loadJSON(k, def){
+  try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; }catch(e){ return def; }
+}
+function saveJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+function wrongList(){ return loadJSON(LS_WRONG, []); }
+function bestMap(){ return loadJSON(LS_BEST, {}); }
+
+/* =========================================================
+   首页
+   ========================================================= */
+function renderHome(){
+  $('stQ').textContent = DATA.length;
+  const bm = bestMap();
+  const scores = Object.values(bm).filter(v => typeof v === 'number');
+  $('stBest').textContent = scores.length ? Math.max.apply(null, scores) : '—';
+  const wl = wrongList();
+  $('stWrong').textContent = wl.length;
+
+  const host = $('ulist');
+  host.innerHTML = '';
+  UNITS.forEach(U => {
+    const n = DATA.filter(d => d.u === U.u).length;
+    const best = bm['u' + U.u];
+    const b = document.createElement('button');
+    b.className = 'ucard';
+    b.innerHTML =
+      '<div class="unum">' + U.u + '</div>' +
+      '<div class="utxt"><b>' + U.name + '</b><span>' + U.lessons + ' · ' + U.tag + '</span></div>' +
+      '<div class="ubest">' + (best ? '<em>' + best + '</em>最好' : n + ' 题') + '</div>';
+    b.onclick = () => startGame(U.u);
+    host.appendChild(b);
+  });
+  const wcount = wrongList().length;
+  $('btnWrong').textContent = wcount ? '错题本 · ' + wcount + ' 题' : '错题本（还空着）';
+  show('s-home');
+}
+
+/* =========================================================
+   出题
+   ========================================================= */
+function shuffle(a){
+  const r = a.slice();
+  for(let i = r.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = r[i]; r[i] = r[j]; r[j] = t;
+  }
+  return r;
+}
+
+function buildQueue(unit){
+  if(unit === 0){
+    // 全册乱斗：每单元抽 3—4 题，共 20 题
+    let pool = [];
+    UNITS.forEach(U => {
+      const arr = DATA.filter(d => d.u === U.u);
+      pool = pool.concat(shuffle(arr).slice(0, 3));
+    });
+    pool = pool.concat(shuffle(DATA.filter(d => !pool.includes(d))).slice(0, 20 - pool.length));
+    return shuffle(pool).slice(0, 20);
+  }
+  return shuffle(DATA.filter(d => d.u === unit));
+}
+
+function startGame(unit){
+  const q = buildQueue(unit);
+  if(!q.length){ return; }
+  state.queue = q;
+  state.unit = unit;
+  state.idx = 0;
+  state.hp = 3;
+  state.score = 0;
+  state.combo = 0;
+  state.maxCombo = 0;
+  state.right = 0;
+  state.answers = [];
+  state.t0 = Date.now();
+  $('pUnit').textContent = unit === 0 ? '全册乱斗' : '第' + ['','一','二','三','四','五','六'][unit] + '单元 · ' + UNITS[unit-1].name;
+  show('s-play');
+  ask();
+}
+
+function ask(){
+  const q = state.queue[state.idx];
+  state.locked = false;
+  $('pIdx').textContent = (state.idx + 1) + ' / ' + state.queue.length;
+  $('pTag').textContent = '第' + ['','一','二','三','四','五','六'][q.u] + '单元 · ' + q.l + (q.tf ? ' · 判断' : ' · 单项选择');
+  $('pQ').textContent = q.q;
+  $('pExp').classList.remove('on');
+  $('pNext').disabled = true;
+  $('pNext').textContent = state.idx === state.queue.length - 1 ? '看结果 →' : '下一题';
+
+  const box = $('pOpts');
+  box.innerHTML = '';
+  q.o.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="k">' + (q.tf ? (i === 0 ? '√' : '×') : KEYS[i]) + '</span><span class="t">' + text + '</span>';
+    b.onclick = () => pick(i);
+    box.appendChild(b);
+  });
+  renderHp();
+  startTimer();
+}
+
+function renderHp(){
+  const host = $('pHp');
+  host.innerHTML = '';
+  for(let i = 0; i < 3; i++){
+    const d = document.createElement('i');
+    if(i >= state.hp) d.className = 'off';
+    host.appendChild(d);
+  }
+}
+
+function startTimer(){
+  stopTimer();
+  state.deadline = Date.now() + TIME_MS;
+  const bar = $('pTime');
+  bar.style.width = '100%';
+  $('pTimer').classList.remove('warn');
+  state.timer = setInterval(() => {
+    const left = state.deadline - Date.now();
+    const k = Math.max(0, left / TIME_MS);
+    bar.style.width = (k * 100).toFixed(2) + '%';
+    $('pTimer').classList.toggle('warn', left < 5000);
+    if(left <= 0){
+      stopTimer();
+      if(!state.locked) pick(-1);
+    }
+  }, 100);
+}
+function stopTimer(){
+  if(state.timer){ clearInterval(state.timer); state.timer = null; }
+}
+
+function pick(i){
+  if(state.locked) return;
+  state.locked = true;
+  stopTimer();
+  const q = state.queue[state.idx];
+  const ok = i === q.a;
+  const leftSec = Math.max(0, (state.deadline - Date.now()) / 1000);
+
+  const opts = Array.prototype.slice.call($('pOpts').children);
+  opts.forEach((b, k) => {
+    b.disabled = true;
+    if(k === q.a) b.classList.add('ok');
+    else if(k === i) b.classList.add('no');
+    else b.classList.add('dim');
+  });
+
+  // 盖章
+  const stamp = document.createElement('div');
+  stamp.className = 'mark';
+  stamp.textContent = ok ? '√' : (i === -1 ? '!' : '×');
+  stamp.style.color = ok ? 'rgba(63,122,78,.85)' : 'rgba(179,52,42,.85)';
+  opts[i >= 0 ? i : 0].appendChild(stamp);
+  requestAnimationFrame(() => stamp.classList.add('show'));
+
+  if(ok){
+    // 答对就把它从错题本里剔掉
+    const wl0 = wrongList().filter(w => w.q !== q.q);
+    saveJSON(LS_WRONG, wl0);
+    state.right++;
+    state.combo++;
+    if(state.combo > state.maxCombo) state.maxCombo = state.combo;
+    const base = 100;
+    const timeBonus = Math.round(leftSec * 6);
+    const comboBonus = Math.min(100, (state.combo - 1) * 20);
+    state.score += base + timeBonus + comboBonus;
+  }else{
+    state.combo = 0;
+    state.hp--;
+    renderHp();
+    const wl = wrongList();
+    if(!wl.some(w => w.q === q.q)){
+      wl.push({u:q.u, l:q.l, q:q.q, o:q.o, a:q.a, e:q.e});
+      saveJSON(LS_WRONG, wl);
+    }
+  }
+
+  state.answers.push({q:q, ok:ok, pick:i});
+
+  $('pExpT').textContent = (ok ? '答对了 · ' : (i === -1 ? '超时 · ' : '答错了 · ')) + '第' + q.u + '单元 ' + q.l;
+  $('pExpB').innerHTML = '<b>正解：' + q.o[q.a] + '</b><br>' + q.e;
+  $('pExp').classList.add('on');
+  $('pNext').disabled = false;
+
+  if(state.hp <= 0){
+    $('pNext').textContent = '本局结束 →';
+    $('pNext').onclick = () => finish(true);
+  }else{
+    $('pNext').onclick = () => { state.idx++; if(state.idx >= state.queue.length) finish(false); else ask(); };
+  }
+}
+
+/* =========================================================
+   结算
+   ========================================================= */
+function finish(dead){
+  stopTimer();
+  if(!dead && state.answers.length >= state.queue.length) state.idx = state.queue.length;
+  const total = state.answers.length;
+  const acc = total ? Math.round(state.right / total * 100) : 0;
+  const secs = Math.round((Date.now() - state.t0) / 1000);
+
+  $('oScore').innerHTML = state.score + '<small>分</small>';
+  $('oAcc').textContent = acc + '%';
+  $('oCombo').textContent = state.maxCombo;
+  $('oRight').textContent = state.right + '/' + total;
+  $('oTime').textContent = secs + 's';
+
+  let g = '再练';
+  if(acc >= 90) g = '优秀';
+  else if(acc >= 75) g = '良好';
+  else if(acc >= 60) g = '及格';
+  if(dead) g = '补考';
+  $('oGrade').innerHTML = '<b>' + g + '</b><span>GRADE</span>';
+  $('oSub').textContent = dead
+    ? '三颗心用完了 —— 出现在错题本里的题，回头再点一遍'
+    : (state.unit === 0 ? '全册乱斗完成 · 六单元一次扫过' : '第' + state.unit + '单元通关 · 共 ' + total + ' 题');
+
+  const bm = bestMap();
+  const key = 'u' + state.unit;
+  if(!bm[key] || state.score > bm[key]){ bm[key] = state.score; saveJSON(LS_BEST, bm); }
+
+  const rv = $('oReview');
+  rv.innerHTML = '<div class="rvh">逐题回顾（红叉＝需要再看一眼）</div>';
+  state.answers.forEach((a, i) => {
+    const q = a.q;
+    rv.innerHTML +=
+      '<div class="rvi">' +
+        '<div class="flag ' + (a.ok ? 'y' : 'n') + '">' + (a.ok ? '√' : '×') + '</div>' +
+        '<div class="txt"><b>' + (i + 1) + '. ' + q.q + '</b>' +
+          (a.ok ? '' : '<div class="ans">正解：' + q.o[q.a] + '</div>') +
+        '</div>' +
+      '</div>';
+  });
+  show('s-over');
+}
+
+/* =========================================================
+   错题本
+   ========================================================= */
+function renderWrong(){
+  const wl = wrongList();
+  const host = $('wlist');
+  host.innerHTML = '';
+  if(!wl.length){
+    host.innerHTML = '<div class="empty">还没有错题。去答几道，错题会自动收进来。</div>';
+    $('btnDrill').style.display = 'none';
+    $('wHint').textContent = '';
+  }else{
+    wl.forEach((w, i) => {
+      const d = document.createElement('div');
+      d.className = 'witem';
+      d.innerHTML =
+        '<div class="wq">' + (i + 1) + '. ' + w.q + '</div>' +
+        '<div class="wa">正解：' + w.o[w.a] + '</div>' +
+        '<div class="we">第' + w.u + '单元 · ' + w.l + ' —— ' + w.e + '</div>';
+      host.appendChild(d);
+    });
+    $('btnDrill').style.display = 'block';
+    $('wHint').textContent = '连对会自动把这道题剔出错题本';
+  }
+  show('s-wrong');
+}
+
+function drillWrong(){
+  const wl = wrongList();
+  if(!wl.length) return;
+  state.queue = shuffle(wl.map(w => {
+    const f = DATA.find(d => d.q === w.q);
+    return f || {u:w.u, l:w.l, q:w.q, o:w.o, a:w.a, e:w.e};
+  }));
+  state.unit = 0;
+  state.idx = 0; state.hp = 3; state.score = 0; state.combo = 0;
+  state.maxCombo = 0; state.right = 0; state.answers = []; state.t0 = Date.now();
+  $('pUnit').textContent = '错题重练';
+  show('s-play');
+  ask();
+}
+
+
+/* =========================================================
+   绑定
+   ========================================================= */
+$('btnAll').onclick = () => startGame(0);
+$('btnWrong').onclick = renderWrong;
+$('btnWBack').onclick = renderHome;
+$('btnDrill').onclick = drillWrong;
+$('quit').onclick = () => { stopTimer(); renderHome(); };
+$('btnAgain').onclick = () => startGame(state.unit);
+$('btnBack').onclick = renderHome;
+
+document.addEventListener('keydown', e => {
+  if(!$('s-play').classList.contains('on')) return;
+  const n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 4){
+    const opts = $('pOpts').children;
+    if(opts[n - 1] && !state.locked) pick(n - 1);
+  }
+  if(e.key === 'Enter' && !$('pNext').disabled) $('pNext').click();
+  if(e.key === 'Escape'){ stopTimer(); renderHome(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>
