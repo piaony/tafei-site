@@ -165,7 +165,7 @@
     background:rgba(255,253,243,.75);padding:0 13px;max-height:0;opacity:0;overflow:hidden;
     transition:max-height .3s ease,opacity .25s ease,padding .3s;
   }
-  .explain.on{max-height:340px;opacity:1;padding:11px 13px}
+  .explain.on{max-height:620px;opacity:1;padding:11px 13px}
   .explain .et{font-size:11.5px;color:var(--red);letter-spacing:.4px;margin-bottom:4px;font-family:"PingFang SC",sans-serif}
   .explain .eb{font-size:13.5px;line-height:1.72;color:var(--ink2)}
   .explain .eb b{color:var(--ink)}
@@ -176,7 +176,7 @@
     display:flex;gap:9px;margin-top:14px;
     position:fixed;left:0;right:0;bottom:0;z-index:5;
     padding:10px 16px calc(12px + env(safe-area-inset-bottom));
-    background:linear-gradient(rgba(246,239,221,0), rgba(246,239,221,.86) 30%, rgba(246,239,221,.95));
+    background:linear-gradient(rgba(244,236,218,0), rgba(244,236,218,.88) 32%, rgba(244,236,218,.96));
     backdrop-filter:blur(3px);
     max-width:var(--mw);margin:0 auto;
   }
@@ -228,9 +228,97 @@
   .we{font-size:12px;color:var(--ink2);line-height:1.6;margin-top:5px}
   .empty{text-align:center;color:var(--ink2);font-size:13px;padding:40px 0}
   .hint{font-size:11px;color:rgba(91,74,52,.7);text-align:center;margin-top:10px}
+
+  /* ---------- 连线配对 ---------- */
+  #s-play{position:relative}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+  .mcol{display:flex;flex-direction:column;gap:7px}
+  .mitem{
+    position:relative;text-align:left;background:#fffef9;border:1px solid rgba(120,96,60,.22);
+    border-radius:10px;padding:9px 10px;font-family:inherit;font-size:13px;line-height:1.45;
+    color:var(--ink);cursor:pointer;transition:.16s;min-height:42px;
+  }
+  .mitem:active{transform:scale(.985)}
+  .mitem.sel{border-color:var(--red);background:rgba(179,52,42,.07);box-shadow:0 0 0 2px rgba(179,52,42,.14)}
+  .mitem.linked{border-style:dashed;background:rgba(120,96,60,.06)}
+  .mitem.ok{border-color:rgba(63,122,78,.55);background:rgba(63,122,78,.1)}
+  .mitem.no{border-color:rgba(179,52,42,.5);background:rgba(179,52,42,.08)}
+  .mitem .mk{
+    position:absolute;top:-6px;right:-3px;min-width:15px;height:15px;border-radius:8px;
+    background:rgba(120,96,60,.72);color:#fff;font-size:9.5px;line-height:15px;text-align:center;padding:0 4px;
+    font-family:"PingFang SC",sans-serif;
+  }
+  .mitem.ok .mk{background:var(--green)}
+  .mitem.no .mk{background:var(--red)}
+  .mhead{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink2);letter-spacing:.4px;margin-top:12px}
+
+  /* ---------- 时间排序 ---------- */
+  .olist{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+  .oitem{
+    display:flex;align-items:center;gap:9px;background:#fffef9;border:1px solid rgba(120,96,60,.22);
+    border-radius:11px;padding:10px 11px;font-family:inherit;font-size:13.5px;line-height:1.5;
+    color:var(--ink);cursor:pointer;transition:.16s;text-align:left;
+  }
+  .oitem:active{transform:scale(.99)}
+  .oitem .n{
+    flex:0 0 auto;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+    font-size:10.5px;font-family:sans-serif;color:var(--red);border:1px solid rgba(179,52,42,.4);
+    background:rgba(179,52,42,.05);
+  }
+  .oitem.sel{border-color:var(--red);background:rgba(179,52,42,.07)}
+  .oitem.ok{border-color:rgba(63,122,78,.55);background:rgba(63,122,78,.09)}
+  .oitem.ok .n{background:var(--green);color:#fff;border-color:var(--green)}
+  .oitem.no{border-color:rgba(179,52,42,.5);background:rgba(179,52,42,.07)}
+  .oitem.no .n{background:var(--red);color:#fff;border-color:var(--red)}
+  .otip{font-size:11px;color:var(--ink2);margin-top:9px;letter-spacing:.3px}
+
+  /* ---------- 连击飘字 ---------- */
+  .fwrap{position:absolute;right:14px;top:320px;width:110px;height:0;pointer-events:none;z-index:4}
+  .fw{
+    position:absolute;right:0;bottom:0;font-size:12.5px;letter-spacing:1.2px;
+    color:rgba(179,52,42,.72);white-space:nowrap;animation:fwup 1.25s ease-out forwards;
+    text-shadow:0 1px 0 rgba(255,255,255,.8);transform-origin:right bottom;
+  }
+  @keyframes fwup{
+    0%{opacity:0;transform:translate(0,5px) scale(.9) rotate(-3deg)}
+    20%{opacity:1;transform:translate(0,0) scale(1) rotate(-3deg)}
+    100%{opacity:0;transform:translate(-6px,-18px) scale(1.02) rotate(-3deg)}
+  }
+  .timer.gold i{background:linear-gradient(90deg,#b8871f,#e8c766);box-shadow:0 0 9px rgba(210,170,60,.55)}
+
+  /* ---------- 史官评语 ---------- */
+  .note{
+    margin:11px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink2);text-align:left;
+    border-left:2px solid rgba(179,52,42,.42);padding:7px 0 7px 11px;
+    background:rgba(255,253,243,.62);border-radius:0 9px 9px 0;
+  }
+  .note b{color:var(--red);font-weight:600}
+
+  /* ---------- 首页新增 ---------- */
+  .duo{display:flex;gap:9px;margin-top:9px}
+  .duo .ghost{margin-top:0;flex:1}
+  .snd{
+    display:block;width:100%;margin:12px 0 0;padding:6px 0;background:none;border:0;cursor:pointer;
+    font-family:inherit;font-size:11px;color:rgba(91,74,52,.72);letter-spacing:.4px;
+  }
+  .daily{margin-top:9px}
+  .daily .ghost{width:100%}
+  .dstreak{font-size:10.5px;color:var(--red);letter-spacing:.3px}
+  @media (max-width:382px){
+    .mitem{font-size:12px;padding:8px 9px;line-height:1.42}
+    .mgrid{gap:6px}
+    .mcol{gap:6px}
+    .oitem{font-size:13px;padding:9px 10px}
+    .q{font-size:16.5px}
+  }
   @media (min-width:880px){
     :root{--mw:720px}
     body{background-size:auto,auto,auto,auto}
+    .mitem{font-size:15px;padding:12px 13px;min-height:48px}
+    .oitem{font-size:15.5px;padding:13px 14px}
+    .otip{font-size:12.5px}
+    .explain .eb{font-size:14.5px}
+    .explain .et{font-size:12.5px}
     .qcard{padding:26px 28px}
     .q{font-size:26px;line-height:1.5}
     .opt{font-size:17px;padding:15px 16px}
@@ -257,11 +345,17 @@
       <div class="stat"><b id="stWrong">0</b><span>错题待清算</span></div>
     </div>
     <div class="ulist" id="ulist"></div>
+    <div class="duo">
+      <button class="ghost" id="btnSpeed">60 秒极速赛</button>
+      <button class="ghost" id="btnDaily">每日一练</button>
+    </div>
     <button class="wide" id="btnAll">全册乱斗 · 20 题</button>
     <button class="ghost" id="btnWrong">错题本</button>
+    <button class="snd" id="btnSnd">音效：开</button>
     <div class="foot">
       三颗心，答错扣一颗，扣完本局结束。<br>
       每题 15 秒，答得越快分越高；连对不间断有额外加成。<br>
+      题型混排：单选、判断、连线配对、时间排序都有。<br>
       出处与解析都按统编版教材写，点错了正好当复习。
     </div>
   </section>
@@ -278,6 +372,7 @@
       <h2 class="q" id="pQ">—</h2>
       <div class="opts" id="pOpts"></div>
     </div>
+    <div class="fwrap" id="pFloat"></div>
     <div class="explain" id="pExp">
       <div class="et" id="pExpT"></div>
       <div class="eb" id="pExpB"></div>
@@ -294,6 +389,7 @@
         <div class="grade" id="oGrade"><b>—</b><span>GRADE</span></div>
       </div>
       <div class="vsub" id="oSub">—</div>
+      <div class="note" id="oNote">—</div>
     </div>
     <div class="grid2">
       <div class="box"><b id="oAcc">0%</b><span>正确率</span></div>
@@ -416,7 +512,30 @@ const DATA = [
 {u:6,l:'第15课',q:'世界卫生组织成立于',o:['1945年','1948年','1978年','2003年'],a:1,e:'世界卫生组织（WHO）于1948年成立，是联合国负责卫生事务的专门机构。'},
 {u:6,l:'第15课',q:'新中国改善公共卫生的重要举措是',o:['开展爱国卫生运动','取消医疗保障','停办医院','限制疫苗接种'],a:0,e:'爱国卫生运动广泛动员群众除害灭病，配合基层医疗网络，显著改善了公共卫生状况。'},
 {u:6,l:'第15课',q:'现代医疗卫生体系的目标不包括',o:['保障人民健康','预防疾病','提高人均预期寿命','扩大贫富差距'],a:3,e:'现代医疗卫生体系以保障健康、预防疾病、提高生命质量为目标，缩小而非扩大健康差距。'},
-{u:6,l:'第15课',tf:1,q:'疫苗接种是预防传染病的重要手段。',o:['正确','错误'],a:0,e:'疫苗使人体产生免疫力，是控制乃至消灭天花等传染病的关键手段。'}
+{u:6,l:'第15课',tf:1,q:'疫苗接种是预防传染病的重要手段。',o:['正确','错误'],a:0,e:'疫苗使人体产生免疫力，是控制乃至消灭天花等传染病的关键手段。'},
+
+/* ---------- 连线配对 match / 时间排序 order ---------- */
+/* 一单元 */
+{u:1,l:'第2课',type:'match',q:'把作物和它的原产地连起来',pairs:[['玉米','美洲'],['小麦、大麦','西亚'],['粟、水稻','中国'],['葡萄、橄榄','地中海沿岸']],e:'美洲贡献了玉米、马铃薯、甘薯、番茄、辣椒；西亚是小麦、大麦的原产地；中国培育了粟和稻；葡萄、橄榄原产于地中海沿岸。'},
+{u:1,l:'第3课',type:'match',q:'把变化和它的直接结果连起来',pairs:[['物种大交换','美洲原住民大量死亡、饮食结构改变'],['高产作物传入中国','明清人口快速增长'],['冷链与气调储藏','食品长距离流通成为可能'],['杂交水稻推广','单位面积产量大幅提高']],e:'物种交换双重影响：既丰富了食物结构，也带来疾病传播；高产作物支撑人口增长；冷链支撑现代食品流通；杂交育种提高单产。'},
+{u:1,l:'第1课',type:'order',q:'把人类获取食物的方式按时间先后排序',items:['采集渔猎','原始农业与畜牧业的出现','铁犁牛耕的推广','机械化、良种化与智能化生产'],e:'农业的出现是人类经济和社会生活的第一次革命；铁犁牛耕是传统农业的标志；机械化、良种化、智能化属于现代农业。'},
+/* 二单元 */
+{u:2,l:'第4课',type:'match',q:'把工具和它的用途连起来',pairs:[['曲辕犁','耕地翻土'],['筒车','提水灌溉'],['耧车','播种'],['水排','冶铁鼓风']],e:'曲辕犁轻便省力，江东地区出现；筒车借水力提水；耧车是汉代发明的播种工具；水排是东汉杜诗发明的水力鼓风装置。'},
+{u:2,l:'第5课',type:'match',q:'把技术发明和它带来的变化连起来',pairs:[['改良蒸汽机','工厂摆脱水力与地理限制'],['内燃机','汽车、飞机问世'],['互联网','电子商务与远程协作普及'],['人工智能','生产与服务走向智能化']],e:'蒸汽机使工厂可以建在城市；内燃机推动交通工具革命；互联网与人工智能深刻改变生产和生活方式。'},
+{u:2,l:'第4课',type:'order',q:'把生产工具按出现时间排序',items:['打制、磨制石器','青铜工具','铁制农具','机器大工业'],e:'人类依次经历石器时代、青铜时代、铁器时代，工业革命后进入机器大工业时代。'},
+/* 三单元 */
+{u:3,l:'第7课',type:'match',q:'把机构或货币和它的职能连起来',pairs:[['市舶司','管理海外贸易、征收关税'],['交子','北宋四川出现的纸币'],['东印度公司','殖民贸易垄断公司'],['布雷顿森林体系','以美元为中心的国际货币体系']],e:'市舶司是唐宋管理外贸的机构；交子是世界上较早的纸币；东印度公司是股份公司形式的殖民贸易垄断组织；布雷顿森林体系确立美元的中心地位。'},
+{u:3,l:'第9课',type:'match',q:'把事件和它的后果连起来',pairs:[['商业革命','贸易中心转向大西洋沿岸'],['价格革命','收取固定地租的封建地主实力削弱'],['1929年经济大危机','国家干预经济成为普遍选择'],['世界贸易组织成立','多边贸易体系走向规则化']],e:'新航路开辟引发商业革命与价格革命；大危机催生国家干预模式；WTO 1995 年成立，推动贸易自由化。'},
+{u:3,l:'第7课',type:'order',q:'把世界市场形成的过程按先后排序',items:['新航路开辟，世界开始连为整体','商业革命与价格革命','工业革命后世界市场基本形成','二战后经济全球化加速'],e:'新航路开辟是世界市场形成的起点；工业革命使世界市场基本形成；二战后全球化进程明显加快。'},
+/* 四单元 */
+{u:4,l:'第10课',type:'match',q:'把聚落形态和它的特征连起来',pairs:[['村落','人类最早的聚落形态'],['卫城与广场','古希腊城邦的公共生活空间'],['坊与市','唐以前严格分开的居住区与商业区'],['通商口岸城市','近代中国城市化的代表']],e:'村落与农业定居相适应；古希腊城邦以卫城、广场为中心；唐代以前坊市分离，宋代以后界限被打破；通商口岸城市因外贸与近代工业兴起。'},
+{u:4,l:'第11课',type:'order',q:'把城市发展的阶段按先后排序',items:['古代村落与集镇','近代工业城市兴起','郊区化与城市群形成','智慧城市与生态城市'],e:'城市化由工业化推动；20世纪后期出现郊区化与城市群；当代更强调智慧、绿色、宜居。'},
+/* 五单元 */
+{u:5,l:'第12课',type:'match',q:'把交通工程和它的意义连起来',pairs:[['大运河','沟通南北的漕运与商运'],['京张铁路','中国人自行设计施工的第一条干线铁路'],['集装箱运输','门到门联运，降低成本'],['高速铁路','压缩城市间的时间距离']],e:'隋朝大运河沟通五大水系；京张铁路 1909 年建成，由詹天佑主持；集装箱实现标准化联运；高铁促进城市群形成。'},
+{u:5,l:'第12课',type:'order',q:'把交通方式按出现时间排序',items:['驿道与漕运','汽船与蒸汽机车','汽车与飞机','高铁与智能交通'],e:'古代以驿道、漕运为主；工业革命带来汽船和火车；20世纪汽车、飞机普及；当代走向高速化、智能化。'},
+/* 六单元 */
+{u:6,l:'第14课',type:'match',q:'把人物和他的成就连起来',pairs:[['李时珍','《本草纲目》'],['张仲景','《伤寒杂病论》'],['屠呦呦','提取青蒿素'],['伍连德','组织东北鼠疫防治']],e:'《本草纲目》是古代药物学集大成之作；《伤寒杂病论》奠定中医临床基础；青蒿素获诺贝尔奖；伍连德是中国近代防疫先驱。'},
+{u:6,l:'第14课',type:'order',q:'把医学与防疫的大事按时间排序',items:['14世纪黑死病肆虐欧洲','18世纪牛痘接种法推广','20世纪青霉素与疫苗广泛应用','当代全球卫生合作与公共卫生体系'],e:'黑死病促使欧洲重视公共卫生；牛痘接种开启近代免疫预防；抗生素和疫苗大幅降低死亡率；当代强调全球卫生治理。'}
 ];
 
 /* =========================================================
@@ -424,23 +543,22 @@ const DATA = [
    ========================================================= */
 const LS_WRONG = 'tafei_hist2_wrong_v1';
 const LS_BEST  = 'tafei_hist2_best_v1';
+const LS_SND   = 'tafei_hist2_snd_v1';
+const LS_DAILY = 'tafei_hist2_daily_v1';
 const KEYS = ['A','B','C','D'];
 const TIME_MS = 15000;
+function limitFor(q){
+  if(q && q.type === 'match') return 26000;
+  if(q && q.type === 'order') return 22000;
+  return TIME_MS;
+}
+const SPEED_MS = 60000;
+const CN = ['','一','二','三','四','五','六'];
 
 const state = {
-  queue: [],      // 当前题目对象数组
-  idx: 0,
-  hp: 3,
-  score: 0,
-  combo: 0,
-  maxCombo: 0,
-  right: 0,
-  answers: [],    // {q, ok, pick, correct}
-  unit: 0,        // 0=混战
-  t0: 0,
-  timer: null,
-  deadline: 0,
-  locked: true
+  queue: [], idx: 0, hp: 3, score: 0, combo: 0, maxCombo: 0, right: 0,
+  answers: [], unit: 0, mode: 'unit', t0: 0, timer: null, deadline: 0,
+  speedEnd: 0, locked: true, ended: false, tmp: null
 };
 
 const $ = id => document.getElementById(id);
@@ -449,14 +567,74 @@ function show(id){
   screens.forEach(s => $(s).classList.toggle('on', s === id));
   window.scrollTo(0,0);
 }
-
 function loadJSON(k, def){
   try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; }catch(e){ return def; }
 }
 function saveJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-
 function wrongList(){ return loadJSON(LS_WRONG, []); }
 function bestMap(){ return loadJSON(LS_BEST, {}); }
+
+/* ---------- 音效（WebAudio 现场合成，不引外部文件） ---------- */
+let actx = null;
+function sndOn(){ return loadJSON(LS_SND, true) !== false; }
+function tone(freq, dur, type, gain, slideTo){
+  if(!sndOn()) return;
+  try{
+    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(freq, t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gain || .07, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + .03);
+  }catch(e){}
+}
+function sfxOk(){ tone(640, .15, 'triangle', .07, 980); setTimeout(() => tone(980, .11, 'sine', .05), 72); }
+function sfxNo(){ tone(230, .24, 'sawtooth', .05, 148); }
+function sfxTick(){ tone(1180, .05, 'sine', .028); }
+function sfxDone(){ tone(500, .14, 'sine', .06, 760); setTimeout(() => tone(760, .2, 'sine', .05, 1020), 130); }
+
+/* ---------- 连击飘字：历史词条 ---------- */
+const WORDS = {
+  1:['粟','甘薯','玉米','曲辕犁','冷链','杂交稻','物种交换'],
+  2:['珍妮机','蒸汽机','工厂','流水线','内燃机','算法','分工'],
+  3:['交子','商帮','市舶司','价格革命','世贸','股份公司'],
+  4:['村落','坊市','卫城','城市化','下水道','城市群'],
+  5:['漕运','驿道','汽船','铁路','集装箱','高铁'],
+  6:['本草纲目','青蒿素','鼠疫','疫苗','隔离','世卫']
+};
+function floatWord(u){
+  const host = $('pFloat');
+  if(!host) return;
+  const card = document.querySelector('#s-play .qcard');
+  if(card){
+    const r = card.getBoundingClientRect();
+    host.style.top = Math.round(r.top + window.scrollY + 12) + 'px';
+  }
+  const arr = WORDS[u] || ['史料'];
+  const el = document.createElement('div');
+  el.className = 'fw';
+  el.textContent = arr[Math.floor(Math.random() * arr.length)] + ' ×' + state.combo;
+  host.appendChild(el);
+  setTimeout(() => { if(el.parentNode) el.parentNode.removeChild(el); }, 1300);
+}
+
+/* ---------- 题目类型 ---------- */
+function typeName(q){
+  if(q.type === 'match') return '连线配对';
+  if(q.type === 'order') return '时间排序';
+  return q.tf ? '判断' : '单项选择';
+}
+function correctText(q){
+  if(q.type === 'match') return q.pairs.map(p => p[0] + ' → ' + p[1]).join('；');
+  if(q.type === 'order') return q.items.map((t, i) => (i + 1) + '. ' + t).join(' → ');
+  return q.o[q.a];
+}
 
 /* =========================================================
    首页
@@ -466,8 +644,7 @@ function renderHome(){
   const bm = bestMap();
   const scores = Object.values(bm).filter(v => typeof v === 'number');
   $('stBest').textContent = scores.length ? Math.max.apply(null, scores) : '—';
-  const wl = wrongList();
-  $('stWrong').textContent = wl.length;
+  $('stWrong').textContent = wrongList().length;
 
   const host = $('ulist');
   host.innerHTML = '';
@@ -485,7 +662,26 @@ function renderHome(){
   });
   const wcount = wrongList().length;
   $('btnWrong').textContent = wcount ? '错题本 · ' + wcount + ' 题' : '错题本（还空着）';
+
+  const d = loadJSON(LS_DAILY, {date:'', streak:0});
+  const today = todayStr();
+  const streakTxt = d.streak ? '　连续 ' + d.streak + ' 天' : '';
+  $('btnDaily').innerHTML = d.date === today
+    ? '每日一练 · 今日已完成' + (d.streak ? '　连 ' + d.streak + ' 天' : '')
+    : '每日一练 · 6 题' + streakTxt;
+  $('btnSnd').textContent = '音效：' + (sndOn() ? '开' : '关');
   show('s-home');
+}
+
+function todayStr(){
+  const d = new Date();
+  const m = ('0' + (d.getMonth() + 1)).slice(-2);
+  const day = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + m + '-' + day;
+}
+function seeded(seed){
+  let s = seed >>> 0;
+  return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
 
 /* =========================================================
@@ -500,9 +696,18 @@ function shuffle(a){
   return r;
 }
 
-function buildQueue(unit){
+function buildQueue(unit, mode){
+  if(mode === 'speed'){
+    return shuffle(DATA).slice(0, 40);
+  }
+  if(mode === 'daily'){
+    const rnd = seeded(parseInt(todayStr().replace(/-/g, ''), 10));
+    return UNITS.map(U => {
+      const arr = DATA.filter(d => d.u === U.u);
+      return arr[Math.floor(rnd() * arr.length)];
+    });
+  }
   if(unit === 0){
-    // 全册乱斗：每单元抽 3—4 题，共 20 题
     let pool = [];
     UNITS.forEach(U => {
       const arr = DATA.filter(d => d.u === U.u);
@@ -511,14 +716,20 @@ function buildQueue(unit){
     pool = pool.concat(shuffle(DATA.filter(d => !pool.includes(d))).slice(0, 20 - pool.length));
     return shuffle(pool).slice(0, 20);
   }
-  return shuffle(DATA.filter(d => d.u === unit));
+  const all = DATA.filter(d => d.u === unit);
+  const sp = shuffle(all.filter(d => d.type));
+  const ch = shuffle(all.filter(d => !d.type));
+  const picked = sp.slice(0, 2).concat(ch.slice(0, 10));
+  return picked.length >= 8 ? shuffle(picked) : shuffle(all);
 }
 
-function startGame(unit){
-  const q = buildQueue(unit);
-  if(!q.length){ return; }
+function startGame(unit, mode){
+  mode = mode || (unit === 0 ? 'all' : 'unit');
+  const q = buildQueue(unit, mode);
+  if(!q.length) return;
   state.queue = q;
   state.unit = unit;
+  state.mode = mode;
   state.idx = 0;
   state.hp = 3;
   state.score = 0;
@@ -527,7 +738,16 @@ function startGame(unit){
   state.right = 0;
   state.answers = [];
   state.t0 = Date.now();
-  $('pUnit').textContent = unit === 0 ? '全册乱斗' : '第' + ['','一','二','三','四','五','六'][unit] + '单元 · ' + UNITS[unit-1].name;
+  state.speedEnd = 0;
+  state.ended = false;
+  state.tmp = null;
+
+  const label = mode === 'speed' ? '60 秒极速赛'
+    : mode === 'daily' ? '每日一练'
+    : unit === 0 ? '全册乱斗'
+    : '第' + CN[unit] + '单元 · ' + UNITS[unit - 1].name;
+  $('pUnit').textContent = label;
+  $('pHp').style.display = (mode === 'speed') ? 'none' : 'flex';
   show('s-play');
   ask();
 }
@@ -535,26 +755,212 @@ function startGame(unit){
 function ask(){
   const q = state.queue[state.idx];
   state.locked = false;
-  $('pIdx').textContent = (state.idx + 1) + ' / ' + state.queue.length;
-  $('pTag').textContent = '第' + ['','一','二','三','四','五','六'][q.u] + '单元 · ' + q.l + (q.tf ? ' · 判断' : ' · 单项选择');
+  state.tmp = null;
+  syncHdr();
+  $('pTag').textContent = '第' + CN[q.u] + '单元 · ' + q.l + ' · ' + typeName(q);
   $('pQ').textContent = q.q;
   $('pExp').classList.remove('on');
   $('pNext').disabled = true;
   $('pNext').textContent = state.idx === state.queue.length - 1 ? '看结果 →' : '下一题';
+  $('pNext').onclick = nextQ;
 
   const box = $('pOpts');
+  box.className = 'opts';
   box.innerHTML = '';
-  q.o.forEach((text, i) => {
-    const b = document.createElement('button');
-    b.className = 'opt';
-    b.innerHTML = '<span class="k">' + (q.tf ? (i === 0 ? '√' : '×') : KEYS[i]) + '</span><span class="t">' + text + '</span>';
-    b.onclick = () => pick(i);
-    box.appendChild(b);
-  });
+  if(q.type === 'match') renderMatch(q, box);
+  else if(q.type === 'order') renderOrder(q, box);
+  else renderChoice(q, box);
+
   renderHp();
   startTimer();
 }
 
+function syncHdr(){
+  if(state.mode === 'speed'){
+    const left = Math.max(0, state.speedEnd - Date.now());
+    $('pIdx').textContent = '已答 ' + state.answers.length + ' · 剩 ' + Math.ceil(left / 1000) + 's';
+  }else{
+    $('pIdx').textContent = (state.idx + 1) + ' / ' + state.queue.length;
+  }
+}
+
+function renderChoice(q, box){
+  q.o.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="k">' + (q.tf ? (i === 0 ? '√' : '×') : KEYS[i]) + '</span><span class="t">' + text + '</span>';
+    b.onclick = () => pickOpt(i);
+    box.appendChild(b);
+  });
+}
+
+/* ---------- 连线配对 ---------- */
+function renderMatch(q, box){
+  box.className = 'mgrid';
+  const lc = document.createElement('div'); lc.className = 'mcol';
+  const rc = document.createElement('div'); rc.className = 'mcol';
+  const order = shuffle(q.pairs.map((p, i) => i));
+  const leftEls = [], rightEls = [];
+  q.pairs.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'mitem';
+    b.dataset.t = p[0];
+    b.textContent = p[0];
+    b.onclick = () => tapLeft(i);
+    leftEls[i] = b;
+    lc.appendChild(b);
+  });
+  order.forEach(idx => {
+    const b = document.createElement('button');
+    b.className = 'mitem';
+    b.dataset.t = q.pairs[idx][1];
+    b.textContent = q.pairs[idx][1];
+    b.onclick = () => tapRight(idx);
+    rightEls[idx] = b;
+    rc.appendChild(b);
+  });
+  box.appendChild(lc); box.appendChild(rc);
+  state.tmp = {assign:{}, sel:null, leftEls:leftEls, rightEls:rightEls, done:false};
+}
+
+function paintMatch(){
+  const t = state.tmp;
+  if(!t) return;
+  t.leftEls.forEach((el, i) => {
+    el.classList.remove('sel', 'linked');
+    const mk = el.querySelector('.mk');
+    if(mk) mk.remove();
+    el.style.opacity = '';
+    if(t.sel === i) el.classList.add('sel');
+    if(t.assign[i] != null){
+      el.classList.add('linked');
+      const s = document.createElement('span');
+      s.className = 'mk';
+      s.textContent = KEYS[i] || (i + 1);
+      el.appendChild(s);
+    }
+  });
+  t.rightEls.forEach((el, j) => {
+    el.classList.remove('linked');
+    const mk = el.querySelector('.mk');
+    if(mk) mk.remove();
+    const owner = Object.keys(t.assign).find(k => t.assign[k] === j);
+    if(owner != null){
+      el.classList.add('linked');
+      const s = document.createElement('span');
+      s.className = 'mk';
+      s.textContent = KEYS[owner] || (parseInt(owner, 10) + 1);
+      el.appendChild(s);
+    }
+  });
+}
+
+function tapLeft(i){
+  if(state.locked) return;
+  const t = state.tmp;
+  if(!t || t.done) return;
+  if(t.assign[i] != null){ delete t.assign[i]; t.sel = null; paintMatch(); return; }
+  t.sel = i;
+  paintMatch();
+}
+
+function tapRight(j){
+  if(state.locked) return;
+  const t = state.tmp;
+  if(!t || t.done) return;
+  if(t.sel == null){
+    const el = t.rightEls[j];
+    el.classList.add('sel');
+    setTimeout(() => el.classList.remove('sel'), 260);
+    return;
+  }
+  const usedBy = Object.keys(t.assign).find(k => t.assign[k] === j);
+  if(usedBy != null) delete t.assign[usedBy];
+  t.assign[t.sel] = j;
+  t.sel = null;
+  paintMatch();
+  const q = state.queue[state.idx];
+  if(Object.keys(t.assign).length === q.pairs.length) doMatchJudge();
+}
+
+function doMatchJudge(){
+  const q = state.queue[state.idx];
+  const t = state.tmp;
+  t.done = true;
+  let allOk = true;
+  t.leftEls.forEach(el => el.classList.remove('linked', 'sel'));
+  t.rightEls.forEach(el => el.classList.remove('linked', 'sel'));
+  q.pairs.forEach((p, i) => {
+    const ok = t.assign[i] === i;
+    if(!ok) allOk = false;
+    if(t.assign[i] != null) t.rightEls[t.assign[i]].classList.add(ok ? 'ok' : 'no');
+    t.leftEls[i].classList.add(ok ? 'ok' : 'no');
+  });
+  setTimeout(() => judge(allOk), 280);
+}
+
+/* ---------- 时间排序 ---------- */
+function renderOrder(q, box){
+  box.className = 'olist';
+  let arr = shuffle(q.items.slice());
+  if(arr.join('|') === q.items.join('|')) arr = arr.reverse();
+  const els = [];
+  arr.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'oitem';
+    b.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + text + '</span>';
+    b.onclick = () => tapOrder(i, els);
+    els.push(b);
+    box.appendChild(b);
+  });
+  const tip = document.createElement('div');
+  tip.className = 'otip';
+  tip.textContent = '点两张卡片即可交换位置，排好后点下面「提交排序」';
+  box.appendChild(tip);
+  state.tmp = {els: els, sel: null, arr: arr};
+  $('pNext').textContent = '提交排序';
+  $('pNext').disabled = false;
+  $('pNext').onclick = submitOrder;
+}
+
+function tapOrder(i, els){
+  if(state.locked) return;
+  const t = state.tmp;
+  if(!t || t.done) return;
+  if(t.sel == null){
+    t.sel = i;
+  }else if(t.sel === i){
+    t.sel = null;
+  }else{
+    const a = t.sel, b = i;
+    const ta = t.arr[a], tb = t.arr[b];
+    t.arr[a] = tb; t.arr[b] = ta;
+    els[a].querySelector('.t').textContent = tb;
+    els[b].querySelector('.t').textContent = ta;
+    t.sel = null;
+  }
+  els.forEach((el, k) => el.classList.toggle('sel', t.sel === k));
+}
+
+function submitOrder(){
+  if(state.locked) return;
+  const q = state.queue[state.idx];
+  const t = state.tmp;
+  if(!t || t.done) return;
+  t.done = true;
+  let allOk = true;
+  t.arr.forEach((text, i) => {
+    const ok = text === q.items[i];
+    if(!ok) allOk = false;
+    t.els[i].classList.add(ok ? 'ok' : 'no');
+    t.els[i].querySelector('.n').textContent = (i + 1);
+  });
+  const tip = document.querySelector('#pOpts .otip');
+  if(tip) tip.textContent = allOk ? '顺序全对' : '红色的是排错了位置，对照下面正解再看一遍';
+  judge(allOk);
+}
+
+/* ---------- 血量 / 计时 ---------- */
 function renderHp(){
   const host = $('pHp');
   host.innerHTML = '';
@@ -567,18 +973,40 @@ function renderHp(){
 
 function startTimer(){
   stopTimer();
-  state.deadline = Date.now() + TIME_MS;
   const bar = $('pTime');
+  $('pTimer').classList.toggle('gold', state.combo >= 3);
+
+  if(state.mode === 'speed'){
+    if(!state.speedEnd) state.speedEnd = Date.now() + SPEED_MS;
+    state.deadline = state.speedEnd;
+    bar.style.width = Math.max(0, (state.speedEnd - Date.now()) / SPEED_MS * 100).toFixed(2) + '%';
+    $('pTimer').classList.remove('warn');
+    let lastTick = 99;
+    state.timer = setInterval(() => {
+      const left = state.speedEnd - Date.now();
+      bar.style.width = Math.max(0, left / SPEED_MS * 100).toFixed(2) + '%';
+      $('pTimer').classList.toggle('warn', left <= 10000);
+      const sec = Math.ceil(left / 1000);
+      if(sec <= 10 && sec !== lastTick && sec > 0){ lastTick = sec; sfxTick(); }
+      syncHdr();
+      if(left <= 0){ stopTimer(); finish(false); }
+    }, 100);
+    return;
+  }
+
+  const LIM = limitFor(state.queue[state.idx]);
+  state.limit = LIM;
+  state.deadline = Date.now() + LIM;
   bar.style.width = '100%';
   $('pTimer').classList.remove('warn');
   state.timer = setInterval(() => {
     const left = state.deadline - Date.now();
-    const k = Math.max(0, left / TIME_MS);
+    const k = Math.max(0, left / LIM);
     bar.style.width = (k * 100).toFixed(2) + '%';
     $('pTimer').classList.toggle('warn', left < 5000);
     if(left <= 0){
       stopTimer();
-      if(!state.locked) pick(-1);
+      if(!state.locked){ state.locked = false; judge(false, 'timeout'); }
     }
   }, 100);
 }
@@ -586,14 +1014,10 @@ function stopTimer(){
   if(state.timer){ clearInterval(state.timer); state.timer = null; }
 }
 
-function pick(i){
+/* ---------- 选项作答 ---------- */
+function pickOpt(i){
   if(state.locked) return;
-  state.locked = true;
-  stopTimer();
   const q = state.queue[state.idx];
-  const ok = i === q.a;
-  const leftSec = Math.max(0, (state.deadline - Date.now()) / 1000);
-
   const opts = Array.prototype.slice.call($('pOpts').children);
   opts.forEach((b, k) => {
     b.disabled = true;
@@ -601,50 +1025,94 @@ function pick(i){
     else if(k === i) b.classList.add('no');
     else b.classList.add('dim');
   });
-
-  // 盖章
   const stamp = document.createElement('div');
   stamp.className = 'mark';
-  stamp.textContent = ok ? '√' : (i === -1 ? '!' : '×');
-  stamp.style.color = ok ? 'rgba(63,122,78,.85)' : 'rgba(179,52,42,.85)';
-  opts[i >= 0 ? i : 0].appendChild(stamp);
+  stamp.textContent = (i === q.a) ? '√' : '×';
+  stamp.style.color = (i === q.a) ? 'rgba(63,122,78,.85)' : 'rgba(179,52,42,.85)';
+  opts[i].appendChild(stamp);
   requestAnimationFrame(() => stamp.classList.add('show'));
+  judge(i === q.a);
+}
+
+/* ---------- 统一判定 ---------- */
+function judge(ok, reason){
+  if(state.locked) return;
+  state.locked = true;
+  if(state.mode !== 'speed') stopTimer();
+
+  const q = state.queue[state.idx];
+  const leftSec = Math.max(0, (state.deadline - Date.now()) / 1000);
 
   if(ok){
-    // 答对就把它从错题本里剔掉
     const wl0 = wrongList().filter(w => w.q !== q.q);
     saveJSON(LS_WRONG, wl0);
     state.right++;
     state.combo++;
     if(state.combo > state.maxCombo) state.maxCombo = state.combo;
-    const base = 100;
-    const timeBonus = Math.round(leftSec * 6);
+    const ratio = state.limit ? Math.max(0, (state.deadline - Date.now()) / state.limit) : 0;
+    const timeBonus = state.mode === 'speed' ? 0 : Math.round(100 * ratio);
     const comboBonus = Math.min(100, (state.combo - 1) * 20);
-    state.score += base + timeBonus + comboBonus;
+    state.score += 100 + timeBonus + comboBonus;
+    sfxOk();
+    if(state.combo >= 3) floatWord(q.u);
   }else{
     state.combo = 0;
-    state.hp--;
-    renderHp();
+    sfxNo();
+    if(state.mode !== 'speed'){ state.hp--; renderHp(); }
     const wl = wrongList();
     if(!wl.some(w => w.q === q.q)){
-      wl.push({u:q.u, l:q.l, q:q.q, o:q.o, a:q.a, e:q.e});
+      const rec = {u:q.u, l:q.l, q:q.q, e:q.e};
+      if(q.type){
+        rec.type = q.type;
+        if(q.type === 'match') rec.pairs = q.pairs;
+        else rec.items = q.items;
+      }else{
+        rec.o = q.o; rec.a = q.a;
+      }
+      wl.push(rec);
       saveJSON(LS_WRONG, wl);
     }
   }
 
-  state.answers.push({q:q, ok:ok, pick:i});
+  $('pTimer').classList.toggle('gold', state.combo >= 3);
+  state.answers.push({q:q, ok:ok});
 
-  $('pExpT').textContent = (ok ? '答对了 · ' : (i === -1 ? '超时 · ' : '答错了 · ')) + '第' + q.u + '单元 ' + q.l;
-  $('pExpB').innerHTML = '<b>正解：' + q.o[q.a] + '</b><br>' + q.e;
+  $('pExpT').textContent = (ok ? '答对了 · ' : (reason === 'timeout' ? '超时 · ' : '答错了 · ')) + '第' + q.u + '单元 ' + q.l;
+  $('pExpB').innerHTML = '<b>正解：' + correctText(q) + '</b><br>' + q.e;
   $('pExp').classList.add('on');
-  $('pNext').disabled = false;
+
+  if(state.mode === 'speed'){
+    $('pNext').disabled = false;
+    $('pNext').textContent = '继续 →';
+    $('pNext').onclick = nextQ;
+    syncHdr();
+    return;
+  }
 
   if(state.hp <= 0){
+    $('pNext').disabled = false;
     $('pNext').textContent = '本局结束 →';
     $('pNext').onclick = () => finish(true);
   }else{
-    $('pNext').onclick = () => { state.idx++; if(state.idx >= state.queue.length) finish(false); else ask(); };
+    $('pNext').disabled = false;
+    $('pNext').textContent = state.idx === state.queue.length - 1 ? '看结果 →' : '下一题';
+    $('pNext').onclick = nextQ;
   }
+}
+
+function nextQ(){
+  if(state.mode === 'speed'){
+    if(state.ended) return;
+    if(state.idx >= state.queue.length - 1){
+      state.queue = state.queue.concat(shuffle(DATA).slice(0, 24));
+    }
+    state.idx++;
+    ask();
+    return;
+  }
+  state.idx++;
+  if(state.idx >= state.queue.length) finish(false);
+  else ask();
 }
 
 /* =========================================================
@@ -652,30 +1120,45 @@ function pick(i){
    ========================================================= */
 function finish(dead){
   stopTimer();
-  if(!dead && state.answers.length >= state.queue.length) state.idx = state.queue.length;
+  state.ended = true;
   const total = state.answers.length;
   const acc = total ? Math.round(state.right / total * 100) : 0;
-  const secs = Math.round((Date.now() - state.t0) / 1000);
+  const secs = Math.min(60, Math.round((Date.now() - state.t0) / 1000));
 
   $('oScore').innerHTML = state.score + '<small>分</small>';
   $('oAcc').textContent = acc + '%';
   $('oCombo').textContent = state.maxCombo;
   $('oRight').textContent = state.right + '/' + total;
-  $('oTime').textContent = secs + 's';
+  $('oTime').textContent = (state.mode === 'speed' ? 60 : secs) + 's';
 
   let g = '再练';
   if(acc >= 90) g = '优秀';
   else if(acc >= 75) g = '良好';
   else if(acc >= 60) g = '及格';
-  if(dead) g = '补考';
+  if(dead && state.mode !== 'speed') g = '补考';
   $('oGrade').innerHTML = '<b>' + g + '</b><span>GRADE</span>';
-  $('oSub').textContent = dead
-    ? '三颗心用完了 —— 出现在错题本里的题，回头再点一遍'
-    : (state.unit === 0 ? '全册乱斗完成 · 六单元一次扫过' : '第' + state.unit + '单元通关 · 共 ' + total + ' 题');
 
-  const bm = bestMap();
-  const key = 'u' + state.unit;
-  if(!bm[key] || state.score > bm[key]){ bm[key] = state.score; saveJSON(LS_BEST, bm); }
+  if(state.mode === 'speed'){
+    $('oSub').textContent = '六十秒到 · 一共扫过 ' + total + ' 题，最高连击 ' + state.maxCombo;
+  }else if(dead){
+    $('oSub').textContent = '三颗心用完了 —— 出现在错题本里的题，回头再点一遍';
+  }else if(state.mode === 'daily'){
+    $('oSub').textContent = '每日一练完成 · 六单元各扫一题';
+  }else{
+    $('oSub').textContent = state.unit === 0
+      ? '全册乱斗完成 · 六单元一次扫过'
+      : '第' + CN[state.unit] + '单元通关 · 共 ' + total + ' 题';
+  }
+
+  $('oNote').innerHTML = noteText();
+
+  if(state.mode === 'daily') markDaily();
+
+  if(state.mode === 'unit' || state.mode === 'all'){
+    const bm = bestMap();
+    const key = 'u' + state.unit;
+    if(!bm[key] || state.score > bm[key]){ bm[key] = state.score; saveJSON(LS_BEST, bm); }
+  }
 
   const rv = $('oReview');
   rv.innerHTML = '<div class="rvh">逐题回顾（红叉＝需要再看一眼）</div>';
@@ -685,11 +1168,50 @@ function finish(dead){
       '<div class="rvi">' +
         '<div class="flag ' + (a.ok ? 'y' : 'n') + '">' + (a.ok ? '√' : '×') + '</div>' +
         '<div class="txt"><b>' + (i + 1) + '. ' + q.q + '</b>' +
-          (a.ok ? '' : '<div class="ans">正解：' + q.o[q.a] + '</div>') +
+          (a.ok ? '' : '<div class="ans">正解：' + correctText(q) + '</div>') +
         '</div>' +
       '</div>';
   });
+  sfxDone();
   show('s-over');
+}
+
+/* ---------- 史官评语 ---------- */
+function noteText(){
+  const wrongs = state.answers.filter(a => !a.ok);
+  if(!wrongs.length){
+    if(state.mode === 'speed') return '一题没栽 —— <b>这速度可以了</b>。下次试着连到 8 连击以上。';
+    return '一字不差，<b>无话可说</b>。明天把时间压到 6 秒以内再试一次。';
+  }
+  const byU = {};
+  wrongs.forEach(a => { byU[a.q.u] = (byU[a.q.u] || 0) + 1; });
+  const rank = Object.keys(byU).sort((a, b) => byU[b] - byU[a]);
+  const u0 = parseInt(rank[0], 10);
+  const U = UNITS[u0 - 1];
+  const lost = wrongs.filter(a => a.q.u === u0);
+  const lessons = Array.from(new Set(lost.map(a => a.q.l)))
+    .sort((a, b) => parseInt(a.replace(/[^0-9]/g, ''), 10) - parseInt(b.replace(/[^0-9]/g, ''), 10))
+    .join('、');
+  let s = '你在<b>第' + CN[u0] + '单元</b>失分最多（' + byU[u0] + ' 题），回去翻『' + U.name + '』' + lessons + '。';
+  const kinds = [];
+  if(lost.some(a => a.q.type === 'match')) kinds.push('连线题错在把事件归错了时期');
+  if(lost.some(a => a.q.type === 'order')) kinds.push('排序题错在时序没排顺');
+  if(kinds.length) s += ' ' + kinds.join('，') + '。';
+  if(rank.length > 1){
+    const u1 = parseInt(rank[1], 10);
+    s += ' 第' + CN[u1] + '单元也有漏洞，顺带扫一眼。';
+  }
+  return s;
+}
+
+function markDaily(){
+  const today = todayStr();
+  const info = loadJSON(LS_DAILY, {date:'', streak:0});
+  if(info.date === today) return;
+  const d = new Date(Date.now() - 86400000);
+  const y = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  const streak = (info.date === y) ? (info.streak || 0) + 1 : 1;
+  saveJSON(LS_DAILY, {date:today, streak:streak});
 }
 
 /* =========================================================
@@ -709,7 +1231,7 @@ function renderWrong(){
       d.className = 'witem';
       d.innerHTML =
         '<div class="wq">' + (i + 1) + '. ' + w.q + '</div>' +
-        '<div class="wa">正解：' + w.o[w.a] + '</div>' +
+        '<div class="wa">正解：' + correctText(w) + '</div>' +
         '<div class="we">第' + w.u + '单元 · ' + w.l + ' —— ' + w.e + '</div>';
       host.appendChild(d);
     });
@@ -724,37 +1246,52 @@ function drillWrong(){
   if(!wl.length) return;
   state.queue = shuffle(wl.map(w => {
     const f = DATA.find(d => d.q === w.q);
-    return f || {u:w.u, l:w.l, q:w.q, o:w.o, a:w.a, e:w.e};
+    return f || w;
   }));
+  state.mode = 'wrong';
   state.unit = 0;
   state.idx = 0; state.hp = 3; state.score = 0; state.combo = 0;
-  state.maxCombo = 0; state.right = 0; state.answers = []; state.t0 = Date.now();
+  state.maxCombo = 0; state.right = 0; state.answers = [];
+  state.t0 = Date.now(); state.speedEnd = 0; state.ended = false; state.tmp = null;
   $('pUnit').textContent = '错题重练';
+  $('pHp').style.display = 'flex';
   show('s-play');
   ask();
 }
 
-
 /* =========================================================
    绑定
    ========================================================= */
-$('btnAll').onclick = () => startGame(0);
+$('btnAll').onclick = () => startGame(0, 'all');
+$('btnSpeed').onclick = () => startGame(0, 'speed');
+$('btnDaily').onclick = () => startGame(0, 'daily');
 $('btnWrong').onclick = renderWrong;
 $('btnWBack').onclick = renderHome;
 $('btnDrill').onclick = drillWrong;
-$('quit').onclick = () => { stopTimer(); renderHome(); };
-$('btnAgain').onclick = () => startGame(state.unit);
+$('quit').onclick = () => { stopTimer(); state.ended = true; renderHome(); };
+$('btnAgain').onclick = () => {
+  if(state.mode === 'speed') startGame(0, 'speed');
+  else if(state.mode === 'daily') startGame(0, 'daily');
+  else if(state.mode === 'wrong') renderWrong();
+  else startGame(state.unit);
+};
 $('btnBack').onclick = renderHome;
+$('btnSnd').onclick = () => {
+  saveJSON(LS_SND, !sndOn());
+  $('btnSnd').textContent = '音效：' + (sndOn() ? '开' : '关');
+  if(sndOn()) sfxOk();
+};
 
 document.addEventListener('keydown', e => {
   if(!$('s-play').classList.contains('on')) return;
   const n = parseInt(e.key, 10);
   if(n >= 1 && n <= 4){
     const opts = $('pOpts').children;
-    if(opts[n - 1] && !state.locked) pick(n - 1);
+    const q = state.queue[state.idx];
+    if(opts[n - 1] && !state.locked && !q.type) pickOpt(n - 1);
   }
   if(e.key === 'Enter' && !$('pNext').disabled) $('pNext').click();
-  if(e.key === 'Escape'){ stopTimer(); renderHome(); }
+  if(e.key === 'Escape'){ stopTimer(); state.ended = true; renderHome(); }
 });
 
 renderHome();
