@@ -1,0 +1,22 @@
+name: sync-tetris
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-tetris.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch new tetris.html
+        run: |
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/3HUBqRY5UQ -o tetris.html
+      - name: commit
+        run: |
+          git config user.name 'piaony'
+          git config user.email 'piaony@users.noreply.github.com'
+          git add tetris.html
+          git commit -m 'docs(tetris): history mode copy updated' || echo 'no change'
+          git push
