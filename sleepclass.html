@@ -202,6 +202,14 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
   padding:7px 15px;font-size:11.5px;color:#e6dcc4;letter-spacing:.06em;opacity:0;
   transition:.28s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#achToast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 88px);transform:translate(-50%,10px);
+  z-index:60;background:linear-gradient(180deg,rgba(42,36,22,.97),rgba(23,19,12,.97));
+  border:1px solid rgba(233,196,106,.55);border-radius:12px;padding:9px 18px;text-align:center;
+  font-size:11.5px;color:#f0e2c0;letter-spacing:.1em;opacity:0;pointer-events:none;
+  box-shadow:0 12px 30px rgba(0,0,0,.62),0 0 22px rgba(233,196,106,.18);
+  transition:opacity .3s ease,transform .3s ease;max-width:88vw;line-height:1.6}
+#achToast.on{opacity:1;transform:translate(-50%,0)}
+#achToast b{display:block;font-size:15px;color:#e9c46a;letter-spacing:.28em;margin-bottom:3px}
 
 /* ---------- 教程 ---------- */
 #tut,#tut2{position:absolute;inset:0;background:rgba(7,11,9,.93);z-index:20;display:flex;
@@ -728,7 +736,7 @@ function endRun(){
   $('stWrong').textContent=G.wrong+' 次';
   $('stCombo').textContent='×'+G.maxCombo;
   $('stRate').textContent=Math.round(rate*100)+'%';
-  $('sealUnit').textContent='睡眠值';
+  $('sealUnit').textContent='纪律分';
   $('rankTxt').textContent=rank;
   $('scoreFinal').textContent=G.score;
   $('overPic').src=ART[rank==='优秀'?'f_proud':(rank==='通报批评'?'f_rage':(rank==='请家长'?'f_sulk':'f_sigh'))];
@@ -1368,6 +1376,15 @@ function refreshAch(){
   var el=$('achLine');
   if(el)el.innerHTML='成就 <b>'+achCount()+'/'+ACH.length+'</b>';
 }
+function achToast(name,desc){
+  var el=document.getElementById('achToast');
+  if(!el){el=document.createElement('div');el.id='achToast';document.body.appendChild(el);}
+  el.innerHTML='<b>成就解锁</b>'+name+' · '+desc;
+  el.classList.add('on');
+  clearTimeout(achToast._t);
+  achToast._t=setTimeout(function(){el.classList.remove('on')},2500);
+}
+
 function unlock(id){
   if(AOK[id])return;
   AOK[id]=1;
@@ -1375,7 +1392,7 @@ function unlock(id){
   for(var i=0;i<ACH.length;i++){
     if(ACH[i].id===id){
       setTimeout(function(a){return function(){
-        banner('<b>成就解锁</b>'+a.n+' · '+a.d,2100);
+        achToast(a.n,a.d);
         tone(880,0.12,'triangle',0.07);
       }}(ACH[i]),420);
     }
