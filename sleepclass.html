@@ -110,7 +110,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
 .badge img{width:44px;height:44px;border-radius:8px;object-fit:cover;
   border:2px solid #e9ddc4;box-shadow:0 4px 12px rgba(0,0,0,.5);flex:0 0 auto}
 .badge div{min-width:0}
-.badge b{display:block;font-size:12.5px;letter-spacing:.1em;color:#e9ddc4}
+.badge b{display:block;font-size:12.5px;letter-spacing:.1em;color:#e9ddc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge span{display:block;font-size:10.5px;color:#96a49a;letter-spacing:.04em;margin-top:1px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #btnSmack{
@@ -122,6 +122,41 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
 }
 #btnSmack:active{transform:scale(.96);filter:brightness(1.15)}
 
+/* ---------- 难度 / 成就 ---------- */
+.difs{display:flex;align-items:center;gap:6px;margin-top:11px}
+.difs b{font-size:9.5px;letter-spacing:.2em;color:#7f8c83;font-weight:400;margin-right:2px}
+.difs button{
+  flex:1;height:29px;border-radius:7px;border:1px solid rgba(159,176,165,.22);
+  background:rgba(255,255,255,.03);color:#9fb0a5;font-family:inherit;font-size:11px;
+  letter-spacing:.1em;cursor:pointer;transition:.18s;padding:0
+}
+.difs button.on{background:rgba(233,196,106,.14);border-color:rgba(233,196,106,.55);color:#f0d9a0}
+.achline{margin-top:8px;font-size:10.5px;text-align:center;color:#6f7d74;letter-spacing:.14em}
+.achline b{color:#9fc7a8}
+/* ---------- 技能按钮 ---------- */
+#skills{display:flex;gap:7px;flex:0 0 auto;align-self:center}
+.sk{
+  position:relative;width:46px;height:52px;border-radius:11px;padding:0;
+  border:1px solid rgba(233,221,196,.26);background:linear-gradient(180deg,rgba(44,58,50,.95),rgba(20,28,24,.95));
+  color:#e9ddc4;font-family:inherit;cursor:pointer;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transition:transform .07s,filter .15s,border-color .2s
+}
+.sk i{font-style:normal;font-size:17px;line-height:1}
+.sk u{text-decoration:none;font-size:8.5px;letter-spacing:.04em;color:#9fb0a5}
+.sk:active{transform:scale(.94)}
+.sk.rdy{border-color:rgba(233,196,106,.6);box-shadow:0 0 12px rgba(233,196,106,.22)}
+.sk.off{filter:grayscale(1) brightness(.62)}
+.sk .cd{position:absolute;inset:0;background:rgba(6,10,8,.62);display:none;
+  align-items:center;justify-content:center;font-size:14px;color:#e9ddc4}
+.sk.cooling .cd{display:flex}
+.sk.act{border-color:#8fd6a8;box-shadow:0 0 14px rgba(120,220,160,.45)}
+@media (max-width:392px){.sk{width:40px;height:46px}.badge img{width:38px;height:38px}.badge div{display:none}}
+#s-game.stu #bar{gap:8px}
+#s-game.stu .sk{width:43px;height:49px}
+#s-game.stu .sk i{font-size:15px}
+#s-game.stu #btnSleep{width:auto;min-width:86px;padding:0 10px;font-size:14.5px;letter-spacing:.1em}
+#s-game.stu .badge{gap:7px}
 /* ---------- 学生版 ---------- */
 #s-game.stu #hud{display:none}
 #s-game:not(.stu) #hud2{display:none}
@@ -227,11 +262,18 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     <div class="chips">
       <span>60 个座位</span><span>8% 在装睡</span><span>一次集体犯困</span>
     </div>
+    <div class="difs">
+      <b>难度</b>
+      <button data-d="easy">轻 松</button>
+      <button data-d="normal" class="on">正 常</button>
+      <button data-d="hard">地 狱</button>
+    </div>
     <div class="menu">
       <button id="btnTeacher" class="big">我是老师<span>抓 睡 · 开场</span></button>
       <button id="btnStudent" class="big ghost">我是学生<span>偷 睡 · 开场</span></button>
     </div>
-    <div class="best">最高纪律分 <b id="bestScore">0</b></div>
+    <div class="best">最高纪律分 <b id="bestScore">0</b>　·　最高睡眠值 <b id="bestSleep">0</b></div>
+    <div class="achline" id="achLine">成就 <b>0/6</b></div>
     <div class="foot">TAFEI</div>
   </section>
 
@@ -268,6 +310,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
           <li><i>2</i><span>头往下沉、晃着点头的，是<b>走神</b>，别急着敲；真正<b>趴下去</b>冒 Z 的才算睡熟。</span></li>
           <li><i>3</i><span>有些人<b>在装睡</b>——你盯他半秒，他会自己坐直。敲错清醒的人，扣一格耐心。</span></li>
           <li><i>4</i><span>撑到下课铃。中途会有一次<b>全班集体犯困</b>，那会儿别手软。</span></li>
+          <li><i>5</i><span>右下角的<b>课代表</b>帮你圈出三个趴着的人，<b>保温杯</b>能回一格耐心——每局两次，别省。</span></li>
         </ol>
         <button id="btnGo" class="big">开始上课<span>90 秒</span></button>
       </div>
@@ -278,6 +321,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
           <li><i>2</i><span>地上那圈黄线是<b>你的座位</b>。她视线扫到哪，哪一片就亮起来。</span></li>
           <li><i>3</i><span>她<b>转身写板书</b>的时候最安全；她一转身，地上开始扫，这时候别贪。</span></li>
           <li><i>4</i><span>连睡超过三秒会<b>打鼾</b>，鼾声会把她引过来。被抓 <b>3 次</b>，请家长。</span></li>
+          <li><i>5</i><span>右下角三样东西：<b>立书</b>挡脸两秒多、<b>风油精</b>立刻清醒、<b>同桌掩护</b>帮你放风。都有冷却。</span></li>
         </ol>
         <button id="btnGo2" class="big">趴 下<span>90 秒 · 睡满 100</span></button>
       </div>
@@ -287,6 +331,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
         <img id="badgePic" alt="">
         <div><b>李老师</b><span id="badgeMood">正在扫视全班</span></div>
       </div>
+      <div id="skills"></div>
       <button id="btnSmack">举 尺</button>
       <button id="btnSleep">按 住 趴 下</button>
     </div>
@@ -438,7 +483,9 @@ var hudTick=0;
 var CFG={dur:90,hp:5,maxSleep:8,spawn0:1.10,spawn1:0.36};
 
 function reset(){
+  CFG.hp=D().hp;
   G.t=0;G.score=0;G.combo=0;G.maxCombo=0;G.hp=CFG.hp;
+  G.marks=[];G.markT=0;
   G.catches=0;G.missed=0;G.wrong=0;G.spawnT=0.35;
   G.shake=0;G.flash=0;G.smacks=[];G.floats=[];G.wave=null;G.ended=false;G.moodT=0;
   G.gaze.x=G.gazeT.x=W/2;G.gaze.y=G.gazeT.y=G.floorTop+(G.floorBot-G.floorTop)*0.45;
@@ -451,6 +498,12 @@ function reset(){
 function setHearts(){
   var h=$('hearts');
   var its=h.querySelectorAll('i');
+  if(its.length!==CFG.hp){
+    while(h.querySelector('i'))h.removeChild(h.querySelector('i'));
+    for(var q=0;q<CFG.hp;q++)h.appendChild(document.createElement('i'));
+    its=h.querySelectorAll('i');
+    for(var z=0;z<its.length;z++)its[z].className='';
+  }
   for(var i=0;i<its.length;i++){its[i].className=(i>=G.hp)?'off':'';}
 }
 function mood(face,text){
@@ -568,6 +621,8 @@ function updateHud(){
 function update(dt){
   G.t+=dt;
   var k=G.t/CFG.dur;
+  tickSkills(dt);
+  if(G.markT>0)G.markT-=dt;
 
   if(G.moodT>0){G.moodT-=dt;if(G.moodT<=0)mood('stare','正在扫视全班');}
 
@@ -602,7 +657,7 @@ function update(dt){
   /* 生睡者 */
   G.spawnT-=dt;
   if(G.spawnT<=0&&!G.wave){
-    G.spawnT=CFG.spawn0+(CFG.spawn1-CFG.spawn0)*k;
+    G.spawnT=(CFG.spawn0+(CFG.spawn1-CFG.spawn0)*k)/D().spawn;
     if(sleepCount()<CFG.maxSleep){
       var n=1+(Math.random()<0.22?1:0);
       for(var j=0;j<n;j++){var p=pickAwake();if(p)toDoze(p);}
@@ -685,6 +740,10 @@ function endRun(){
   else if(rank==='请家长')v='你的目光总是在<em>走神和睡着了</em>之间犹豫。记住：头还在晃的不算，趴下去冒 Z 的才是真睡。';
   else v='这一节课，教室后排基本处于失守状态。下次别急着敲，先把光圈挪过去，<em>看准了再落尺</em>。';
   $('verdict').innerHTML=v;
+  if(G.catches>=10)unlock('a1');
+  if(G.catches>=40)unlock('a2');
+  if(G.wrong===0&&G.catches>=20)unlock('a3');
+  if(G.maxCombo>=12)unlock('a4');
   var best=0;
   try{best=parseInt(localStorage.getItem('tafei_sleep_best')||'0',10)||0}catch(e){}
   if(G.score>best){
@@ -1022,8 +1081,8 @@ function draw(){
   for(var r=0;r<ROWS;r++){
     for(var c=0;c<COLS;c++){
       var s=seats[r*COLS+c];
-      drawStudent(s);
-      drawDesk(s);
+      var meSeat=(typeof ST!=='undefined'&&ST)?ST.me:null;
+      if(s===meSeat){drawDesk(s);drawStudent(s);}else{drawStudent(s);drawDesk(s);}
     }
   }
   ctx.restore();
@@ -1043,6 +1102,7 @@ function draw(){
     if(G.mode==='play')drawCursor();
     drawSmacks();
     drawFloats();
+    drawMarks();
   }
 
   /* 暗角 */
@@ -1130,7 +1190,7 @@ function startGame(){
   $('sealUnit').textContent='纪律分';
   $('s-over').classList.remove('on');
   show('s-game');
-  layout();reset();
+  layout();reset();initSkills();
   $('badgePic').src=ART.f_stare;
   var tut=$('tut');
   var seen=false;
@@ -1143,6 +1203,19 @@ $('btnGo').addEventListener('click',function(){
   reset();
   G.mode='play';
 });
+(function(){
+  var bs=document.querySelectorAll('.difs button');
+  for(var i=0;i<bs.length;i++){
+    (function(b){
+      b.addEventListener('click',function(){
+        setDif(b.getAttribute('data-d'));
+        try{var a=ac();if(a&&a.state==='suspended')a.resume()}catch(e){}
+        tone(520,0.06,'triangle',0.05);
+      });
+    })(bs[i]);
+    bs[i].className=(bs[i].getAttribute('data-d')===DIF?'on':'');
+  }
+})();
 $('btnTeacher').addEventListener('click',function(){
   try{var a=ac();if(a&&a.state==='suspended')a.resume()}catch(e){}
   startGame();
@@ -1159,8 +1232,175 @@ $('btnGo2').addEventListener('click',function(){
 function refreshBest(){
   var b=0;try{b=parseInt(localStorage.getItem('tafei_sleep_best')||'0',10)||0}catch(e){}
   $('bestScore').textContent=b;
+  var b2=0;try{b2=parseInt(localStorage.getItem('tafei_sleep_best2')||'0',10)||0}catch(e){}
+  $('bestSleep').textContent=b2;
+  refreshAch();
 }
 
+/* ================= 难度 ================= */
+var DCFG={
+  easy:{hp:6,spawn:0.84,alert:0.76,gain:1.20,sweep:0.82},
+  normal:{hp:5,spawn:1,alert:1,gain:1,sweep:1},
+  hard:{hp:4,spawn:1.24,alert:1.26,gain:0.86,sweep:1.24}
+};
+var DIF='normal';
+try{DIF=localStorage.getItem('tafei_sleep_dif')||'normal'}catch(e){}
+if(!DCFG[DIF])DIF='normal';
+function D(){return DCFG[DIF]||DCFG.normal}
+function setDif(k){
+  if(!DCFG[k])return;
+  DIF=k;
+  try{localStorage.setItem('tafei_sleep_dif',k)}catch(e){}
+  var bs=document.querySelectorAll('.difs button');
+  for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-d')===k?'on':'');
+}
+
+/* ================= 技能 ================= */
+var SK={
+  teacher:[
+    {k:'rep',icon:'👀',name:'课代表',cd:26,max:99},
+    {k:'cup',icon:'🍵',name:'保温杯',cd:0,max:2}
+  ],
+  student:[
+    {k:'book',icon:'📕',name:'立书',cd:22,max:99},
+    {k:'oil',icon:'🧴',name:'风油精',cd:20,max:99},
+    {k:'mate',icon:'🙋',name:'掩护',cd:32,max:99}
+  ]
+};
+var SKST={};
+function initSkills(){
+  var wrap=$('skills');if(!wrap)return;
+  wrap.innerHTML='';
+  var list=SK[G.role]||[];
+  for(var i=0;i<list.length;i++){
+    var d=list[i];
+    var b=document.createElement('button');
+    b.className='sk';b.id='sk_'+d.k;b.setAttribute('data-k',d.k);
+    b.innerHTML='<i>'+d.icon+'</i><u>'+d.name+'</u><div class="cd"></div>';
+    b.addEventListener('pointerdown',function(e){
+      e.preventDefault();e.stopPropagation();
+      useSkill(this.getAttribute('data-k'));
+    },{passive:false});
+    wrap.appendChild(b);
+    if(!SKST[d.k])SKST[d.k]={left:0,used:0,shown:-1};
+    SKST[d.k].left=0;SKST[d.k].used=0;SKST[d.k].shown=-1;
+  }
+  renderSkills();
+}
+function renderSkills(){
+  var list=SK[G.role]||[];
+  for(var i=0;i<list.length;i++){
+    var d=list[i],el=$('sk_'+d.k);
+    if(!el)continue;
+    var st=SKST[d.k]||{left:0,used:0};
+    var spent=(d.max<99&&st.used>=d.max);
+    var cooling=st.left>0;
+    var cls='sk';
+    if(cooling||spent)cls+=' cooling off';
+    if(!cooling&&!spent)cls+=' rdy';
+    if(st.active)cls+=' act';
+    el.className=cls;
+    el.querySelector('.cd').textContent=cooling?Math.ceil(st.left):(spent?'—':'');
+  }
+}
+function useSkill(k){
+  if(G.mode!=='play')return;
+  var list=SK[G.role]||[],d=null;
+  for(var i=0;i<list.length;i++)if(list[i].k===k)d=list[i];
+  if(!d)return;
+  var st=SKST[k];if(!st)return;
+  if(st.left>0)return;
+  if(d.max<99&&st.used>=d.max){toast('这个用完了');return;}
+
+  if(k==='rep'){
+    var pool=[];
+    for(var j=0;j<seats.length;j++)if(seats[j].state==='sleep')pool.push(seats[j]);
+    if(!pool.length){toast('这会儿没人趴着');return;}
+    for(var q=pool.length-1;q>0;q--){var r=(Math.random()*(q+1))|0;var t=pool[q];pool[q]=pool[r];pool[r]=t;}
+    G.marks=pool.slice(0,3);G.markT=4.0;
+    toast('课代表指了三个方向');
+    tone(680,0.1,'triangle',0.07);
+  }else if(k==='cup'){
+    if(G.hp>=CFG.hp){toast('耐心还是满的');return;}
+    G.hp=Math.min(CFG.hp,G.hp+1);
+    setHearts();toast('喝一口，缓一格耐心');
+    tone(300,0.16,'sine',0.06);
+  }else if(k==='book'){
+    ST.coverT=2.8;
+    toast('把课本立起来挡住脸');
+  }else if(k==='oil'){
+    ST.alert=0;ST.seen=0;ST.oilT=3.6;
+    ST.sleep=Math.max(0,ST.sleep-5);
+    toast('风油精一抹，眼睛硬撑着睁开了');
+  }else if(k==='mate'){
+    ST.mateT=8;
+    toast('同桌帮你挡着，放心低头');
+  }
+  st.used++;
+  st.left=d.cd||0.6;
+  if(st.left>0)st.shown=-1;
+  renderSkills();
+}
+function tickSkills(dt){
+  var list=SK[G.role]||[];
+  for(var i=0;i<list.length;i++){
+    var st=SKST[list[i].k];
+    if(!st||st.left<=0)continue;
+    st.left=Math.max(0,st.left-dt);
+    var n=Math.ceil(st.left);
+    if(n!==st.shown){st.shown=n;renderSkills();}
+  }
+}
+
+/* ================= 成就 ================= */
+var ACH=[
+  {id:'a1',n:'初次立威',d:'单局抓到 10 人'},
+  {id:'a2',n:'戒尺成精',d:'单局抓到 40 人'},
+  {id:'a3',n:'火眼金睛',d:'0 冤枉抓到 20 人'},
+  {id:'a4',n:'连击十二',d:'单局连击 12'},
+  {id:'a5',n:'睡神',d:'一局睡满 100'},
+  {id:'a6',n:'滴水不漏',d:'0 被抓睡满 100'}
+];
+var AOK={};
+try{AOK=JSON.parse(localStorage.getItem('tafei_sleep_ach')||'{}')||{}}catch(e){AOK={}}
+function achCount(){var n=0;for(var i=0;i<ACH.length;i++)if(AOK[ACH[i].id])n++;return n;}
+function refreshAch(){
+  var el=$('achLine');
+  if(el)el.innerHTML='成就 <b>'+achCount()+'/'+ACH.length+'</b>';
+}
+function unlock(id){
+  if(AOK[id])return;
+  AOK[id]=1;
+  try{localStorage.setItem('tafei_sleep_ach',JSON.stringify(AOK))}catch(e){}
+  for(var i=0;i<ACH.length;i++){
+    if(ACH[i].id===id){
+      setTimeout(function(a){return function(){
+        banner('<b>成就解锁</b>'+a.n+' · '+a.d,2100);
+        tone(880,0.12,'triangle',0.07);
+      }}(ACH[i]),420);
+    }
+  }
+  refreshAch();
+}
+
+/* 老师版：课代表标出的圈 */
+function drawMarks(){
+  if(!G.marks||!G.marks.length||!(G.markT>0))return;
+  var a=Math.min(1,G.markT/0.7);
+  for(var i=0;i<G.marks.length;i++){
+    var s=G.marks[i];
+    if(!s||s.state!=='sleep')continue;
+    var p=0.5+0.5*Math.sin(G.t*5.4+i*1.7);
+    ctx.save();
+    ctx.globalAlpha=a*(0.45+0.5*p);
+    ctx.strokeStyle='#ffe08a';ctx.lineWidth=Math.max(1.6,W*0.006);
+    ctx.beginPath();ctx.arc(s.x,s.y-s.dh*0.55,s.dw*(0.78+0.10*p),0,6.28);ctx.stroke();
+    ctx.globalAlpha=a*0.9;
+    ctx.fillStyle='#ffe08a';
+    ctx.beginPath();ctx.arc(s.x,s.y-s.dh*2.05,Math.max(2,W*0.008),0,6.28);ctx.fill();
+    ctx.restore();
+  }
+}
 /* ================= 学生版：偷睡 ================= */
 var ST=null;
 var MYNAME='林洋';
@@ -1187,7 +1427,8 @@ function resetStudent(){
     snore:0,dodges:0,snores:0,inSight:false,wasSight:false,
     phase:'write',phaseT:4.6,phaseDur:4.6,
     x:W*0.115,y:H*0.262,face:Math.PI/2,pose:'desk',me:me,
-    call:null,callT:13,ended:false,lookT:0
+    call:null,callT:13,ended:false,lookT:0,
+    coverT:0,oilT:0,mateT:0,ph:0
   };
   G.t=0;G.ended=false;G.flash=0;G.smacks=[];G.floats=[];
   btnDown(false);
@@ -1255,6 +1496,11 @@ function updateStudent(dt){
   G.t+=dt;
   if(!ST||ST.ended)return;
   if(G.t>=CFG.dur){endStudent(false);return;}
+  tickSkills(dt);
+  if(ST.coverT>0)ST.coverT-=dt;
+  if(ST.oilT>0)ST.oilT-=dt;
+  if(ST.mateT>0)ST.mateT-=dt;
+  ST.ph+=dt*0.92*D().sweep*((CFG.dur-G.t)<10?1.45:1);
 
   /* 阶段推进 */
   ST.phaseT-=dt;
@@ -1270,7 +1516,7 @@ function updateStudent(dt){
     ST.lookT-=dt;
     want=Math.atan2((ST.me.y-ST.me.dh*0.6)-ey,ST.me.x-ex);
   }else{
-    var gx=W*(0.50+0.40*Math.sin(G.t*0.92));
+    var gx=W*(0.50+0.40*Math.sin(ST.ph));
     want=Math.atan2(H*0.62-ey,gx-ex);
   }
   if(ST.phase==='patrol'){ST.x=W*(0.50+0.36*Math.sin(G.t*0.92));ST.y=H*0.302;}
@@ -1292,7 +1538,7 @@ function updateStudent(dt){
 
   /* 睡眠值 */
   if(ST.asleep){
-    ST.sleep=Math.min(100,ST.sleep+dt*3.4);
+    ST.sleep=Math.min(100,ST.sleep+dt*3.4*D().gain);
     ST.cont+=dt;ST.longest=Math.max(ST.longest,ST.cont);
     me.state='sleep';me.t=0;
   }else{
@@ -1312,7 +1558,12 @@ function updateStudent(dt){
   }
 
   /* 警觉 */
-  if(ST.asleep&&ST.inSight)ST.seen+=dt*0.92;
+  var mul=1;
+  if(ST.coverT>0)mul=0;
+  else if(ST.oilT>0)mul=0;
+  else if(ST.mateT>0)mul=0.25;
+  mul*=D().alert;
+  if(ST.asleep&&ST.inSight)ST.seen+=dt*0.92*mul;
   else ST.seen=Math.max(0,ST.seen-dt*1.6);
   ST.alert=Math.min(1,ST.seen/2.45);
 
@@ -1391,6 +1642,7 @@ function endStudent(win){
   var nr=$('newrec');
   if(score>best){try{localStorage.setItem('tafei_sleep_best2',String(score))}catch(e){}nr.classList.add('on');}
   else nr.classList.remove('on');
+  if(ST.sleep>=100){unlock('a5');if(ST.caught===0)unlock('a6');}
   sfxBell();
   show('s-over');
   setTimeout(function(){G.mode='over';},0);
@@ -1403,7 +1655,7 @@ function startStudent(){
   $('s-over').classList.remove('on');
   show('s-game');
   layout();
-  resetStudent();
+  resetStudent();initSkills();
   var seen=false;
   try{seen=localStorage.getItem('tafei_sleep_tut2')==='1'}catch(e){}
   var t2=$('tut2');
