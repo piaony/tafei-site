@@ -202,7 +202,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
   padding:7px 15px;font-size:11.5px;color:#e6dcc4;letter-spacing:.06em;opacity:0;
   transition:.28s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#achToast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 88px);transform:translate(-50%,10px);
+#achToast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 40px);transform:translate(-50%,10px);
   z-index:60;background:linear-gradient(180deg,rgba(42,36,22,.97),rgba(23,19,12,.97));
   border:1px solid rgba(233,196,106,.55);border-radius:12px;padding:9px 18px;text-align:center;
   font-size:11.5px;color:#f0e2c0;letter-spacing:.1em;opacity:0;pointer-events:none;
@@ -210,6 +210,15 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
   transition:opacity .3s ease,transform .3s ease;max-width:88vw;line-height:1.6}
 #achToast.on{opacity:1;transform:translate(-50%,0)}
 #achToast b{display:block;font-size:15px;color:#e9c46a;letter-spacing:.28em;margin-bottom:3px}
+.ratebar{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin:-4px 0 14px}
+.ratebar i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,#4f8f74,#e9c46a 70%,#e05b4b);transition:width 1.1s cubic-bezier(.2,.9,.2,1)}
+.seal{transform:scale(.4) rotate(-16deg);opacity:0;transition:transform .55s cubic-bezier(.18,1.5,.4,1),opacity .35s}
+.seal.in{transform:scale(1) rotate(-6deg);opacity:1}
+.sharebtn{width:100%;margin-top:10px;padding:11px 0;border-radius:9px;font-family:inherit;font-size:12.5px;
+  letter-spacing:.18em;color:#d8e4d9;background:rgba(255,255,255,.04);
+  border:1px solid rgba(233,221,196,.18);cursor:pointer;transition:.18s}
+.sharebtn:active{transform:scale(.985);background:rgba(233,196,106,.12)}
 
 /* ---------- 教程 ---------- */
 #tut,#tut2{position:absolute;inset:0;background:rgba(7,11,9,.93);z-index:20;display:flex;
@@ -279,6 +288,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     <div class="menu">
       <button id="btnTeacher" class="big">我是老师<span>抓 睡 · 开场</span></button>
       <button id="btnStudent" class="big ghost">我是学生<span>偷 睡 · 开场</span></button>
+      <button id="btnCheat" class="big ghost">另一场：谁在抄！<span>期中监考 · 抓作弊</span></button>
     </div>
     <div class="best">最高纪律分 <b id="bestScore">0</b>　·　最高睡眠值 <b id="bestSleep">0</b></div>
     <div class="achline" id="achLine">成就 <b>0/6</b></div>
@@ -361,6 +371,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
       <div><span>最长连击</span><b id="stCombo">0</b></div>
       <div><span>抓睡率</span><b id="stRate">0%</b></div>
     </div>
+    <div class="ratebar"><i id="rateFill"></i></div>
     <div class="stat" id="stat2" style="display:none">
       <div><span>睡到多少</span><b id="stSleep">0</b></div>
       <div><span>被抓现行</span><b id="stCaught">0 次</b></div>
@@ -368,13 +379,14 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
       <div><span>躲过扫视</span><b id="stDodge">0 次</b></div>
       <div><span>数到鼾声</span><b id="stSnore">0 次</b></div>
     </div>
-    <div class="seal">
+    <div class="seal" id="seal">
       <b id="rankTxt">良好</b>
       <span id="scoreFinal">0</span>
       <small id="sealUnit">纪律分</small>
     </div>
     <div class="verdict" id="verdict"></div>
     <div class="newrec" id="newrec">新 纪 录</div>
+    <button class="sharebtn" id="btnShare">把成绩发到群里</button>
     <div class="over-btns">
       <button id="btnAgain">再来一节</button>
       <button id="btnBack" class="ghost">回讲台</button>
@@ -736,9 +748,10 @@ function endRun(){
   $('stWrong').textContent=G.wrong+' 次';
   $('stCombo').textContent='×'+G.maxCombo;
   $('stRate').textContent=Math.round(rate*100)+'%';
+  $('rateFill').style.width=(rate*100).toFixed(0)+'%';
   $('sealUnit').textContent='纪律分';
   $('rankTxt').textContent=rank;
-  $('scoreFinal').textContent=G.score;
+  $('scoreFinal').textContent='0';
   $('overPic').src=ART[rank==='优秀'?'f_proud':(rank==='通报批评'?'f_rage':(rank==='请家长'?'f_sulk':'f_sigh'))];
   $('overTitle').textContent=rank==='优秀'?'这节历史课，我很满意':(rank==='良好'?'凑合，但别得意':(rank==='请家长'?'下课到办公室来一趟':'你等着家长会吧'));
   $('overSub').textContent='本节课 · 抓到 '+G.catches+' 人';
@@ -762,6 +775,9 @@ function endRun(){
   setTimeout(function(){
     $('s-game').classList.remove('on');
     $('s-over').classList.add('on');
+    $('seal').classList.remove('in');
+    setTimeout(function(){$('seal').classList.add('in')},120);
+    countUp($('scoreFinal'),0,G.score,900);
     if(G.score>best)$('newrec').classList.add('on');
   },900);
 }
@@ -1228,9 +1244,17 @@ $('btnTeacher').addEventListener('click',function(){
   try{var a=ac();if(a&&a.state==='suspended')a.resume()}catch(e){}
   startGame();
 });
+$('btnShare').addEventListener('click',function(){
+  var isStu=(G.role==='student');
+  var txt=isStu
+    ? ('我在《历史老师：你们怎么这么困！》里睡到 '+$('stSleep').textContent+' 睡眠值，被抓 '+$('stCaught').textContent+'，评级「'+$('rankTxt').textContent+'」。来试试：https://piaony.github.io/tafei-site/sleepclass.html')
+    : ('我在《历史老师：你们怎么这么困！》里抓了 '+G.catches+' 个人，纪律分 '+G.score+'，评级「'+$('rankTxt').textContent+'」。来试试：https://piaony.github.io/tafei-site/sleepclass.html');
+  shareScore(txt);
+});
 $('btnAgain').addEventListener('click',function(){ if(G.role==='student')startStudent(); else startGame(); });
 $('btnBack').addEventListener('click',function(){G.mode='idle';show('s-intro');refreshBest();});
 $('btnStudent').addEventListener('click',function(){startStudent();});
+$('btnCheat').addEventListener('click',function(){location.href='cheat.html';});
 $('btnGo2').addEventListener('click',function(){
   $('tut2').classList.remove('on');
   try{localStorage.setItem('tafei_sleep_tut2','1')}catch(e){}
@@ -1376,6 +1400,27 @@ function refreshAch(){
   var el=$('achLine');
   if(el)el.innerHTML='成就 <b>'+achCount()+'/'+ACH.length+'</b>';
 }
+function countUp(el,from,to,ms){
+  var t0=performance.now();
+  (function step(t){
+    var k=Math.min(1,(t-t0)/ms);
+    var e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(from+(to-from)*e);
+    if(k<1)requestAnimationFrame(step);
+  })(t0);
+}
+function shareScore(txt){
+  var ok=false;
+  try{if(navigator.clipboard){navigator.clipboard.writeText(txt);ok=true;}}catch(e){}
+  if(!ok){
+    try{
+      var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok=true;
+    }catch(e){}
+  }
+  toast(ok?'成绩已复制，去群里发吧':'复制失败，长按选择文字吧');
+}
+
 function achToast(name,desc){
   var el=document.getElementById('achToast');
   if(!el){el=document.createElement('div');el.id='achToast';document.body.appendChild(el);}
@@ -1652,8 +1697,9 @@ function endStudent(win){
   $('stSnore').textContent=ST.snores+' 次';
   $('sealUnit').textContent='睡眠值';
   $('rankTxt').textContent=rank;
-  $('scoreFinal').textContent=score;
+  $('scoreFinal').textContent='0';
   $('verdict').textContent=verdict;
+  $('rateFill').style.width=Math.min(100,Math.round(sl)).toFixed(0)+'%';
   var best=0;
   try{best=parseInt(localStorage.getItem('tafei_sleep_best2')||'0',10)||0}catch(e){}
   var nr=$('newrec');
@@ -1662,6 +1708,9 @@ function endStudent(win){
   if(ST.sleep>=100){unlock('a5');if(ST.caught===0)unlock('a6');}
   sfxBell();
   show('s-over');
+  $('seal').classList.remove('in');
+  setTimeout(function(){$('seal').classList.add('in')},120);
+  countUp($('scoreFinal'),0,score,900);
   setTimeout(function(){G.mode='over';},0);
 }
 
