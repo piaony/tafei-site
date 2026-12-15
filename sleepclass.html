@@ -122,7 +122,40 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
 }
 #btnSmack:active{transform:scale(.96);filter:brightness(1.15)}
 
+/* ---------- 学生版 ---------- */
+#s-game.stu #hud{display:none}
+#s-game:not(.stu) #hud2{display:none}
+#s-game.stu #btnSmack{display:none}
+#s-game:not(.stu) #btnSleep{display:none}
+#s-game:not(.stu) #tut2{display:none}
+#s-game.stu #tut{display:none}
+#hud2{position:relative;padding:calc(env(safe-area-inset-top) + 9px) 14px 11px;flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(22,34,28,.97),rgba(12,17,14,.8));
+  border-bottom:1px solid rgba(233,221,196,.09);z-index:5}
+#hud2 .caught{display:flex;align-items:baseline;gap:5px;margin-left:auto;margin-right:12px}
+#hud2 .caught em{font-style:normal;font-size:9.5px;color:#7f8c83;letter-spacing:.16em}
+#hud2 .caught b{font-size:15px;color:#e08a6a;font-variant-numeric:tabular-nums}
+#hud2 .alarm{height:4px;margin-top:6px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.06)}
+#hud2 .alarm i{display:block;height:100%;width:0;opacity:0;transition:width .1s linear,opacity .25s;
+  background:linear-gradient(90deg,#e0a34a,#e05b4b);box-shadow:0 0 8px rgba(224,91,75,.7)}
+#btnSleep{
+  flex:0 0 auto;width:134px;height:56px;border-radius:12px;border:1px solid rgba(255,220,180,.3);
+  background:linear-gradient(180deg,#d9b26a,#a47c37);color:#231a0c;
+  font-family:inherit;font-size:14px;letter-spacing:.12em;font-weight:600;cursor:pointer;
+  box-shadow:0 9px 20px rgba(120,80,20,.4),0 1px 0 rgba(255,255,255,.35) inset;
+  transition:transform .07s ease,filter .15s,background .15s;touch-action:none
+}
+#btnSleep.down{background:linear-gradient(180deg,#c85a46,#8e3527);color:#ffeede;
+  box-shadow:0 6px 16px rgba(140,40,25,.5),0 0 0 2px rgba(255,180,150,.35) inset;transform:scale(.97)}
+
 /* ---------- 覆盖层 ---------- */
+#phchip{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;
+  font-size:11px;letter-spacing:.14em;padding:4px 13px;border-radius:999px;white-space:nowrap;
+  background:rgba(12,17,14,.72);border:1px solid rgba(233,196,106,.3);color:#e9c46a;
+  backdrop-filter:blur(4px);opacity:0;transition:.25s;pointer-events:none}
+#phchip.on{opacity:1}
+#phchip.safe{color:#8fd6a8;border-color:rgba(143,214,168,.45);box-shadow:0 0 16px rgba(80,200,130,.22)}
+#phchip.danger{color:#ff9b83;border-color:rgba(255,120,90,.5);box-shadow:0 0 16px rgba(220,80,60,.3)}
 #banner{position:absolute;left:0;right:0;top:20%;text-align:center;pointer-events:none;
   font-size:13.5px;letter-spacing:.14em;color:#f6ecd4;opacity:0;transform:translateY(8px) scale(.96);
   text-shadow:0 2px 12px rgba(0,0,0,.9);padding:0 24px;line-height:1.7;transition:.4s}
@@ -136,15 +169,15 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 教程 ---------- */
-#tut{position:absolute;inset:0;background:rgba(7,11,9,.93);z-index:20;display:flex;
+#tut,#tut2{position:absolute;inset:0;background:rgba(7,11,9,.93);z-index:20;display:flex;
   flex-direction:column;justify-content:center;padding:28px 26px;gap:16px;opacity:0;pointer-events:none;transition:.35s}
-#tut.on{opacity:1;pointer-events:auto}
-#tut h3{font-size:18px;letter-spacing:.16em;color:#e9c46a}
-#tut ol{list-style:none;display:flex;flex-direction:column;gap:13px}
-#tut li{display:flex;gap:11px;font-size:13px;line-height:1.72;color:#c8d3ca;letter-spacing:.03em}
-#tut li i{flex:0 0 auto;width:21px;height:21px;border-radius:50%;border:1px solid rgba(233,196,106,.5);
+#tut.on,#tut2.on{opacity:1;pointer-events:auto}
+#tut h3,#tut2 h3{font-size:18px;letter-spacing:.16em;color:#e9c46a}
+#tut ol,#tut2 ol{list-style:none;display:flex;flex-direction:column;gap:13px}
+#tut li,#tut2 li{display:flex;gap:11px;font-size:13px;line-height:1.72;color:#c8d3ca;letter-spacing:.03em}
+#tut li i,#tut2 li i{flex:0 0 auto;width:21px;height:21px;border-radius:50%;border:1px solid rgba(233,196,106,.5);
   color:#e9c46a;font-size:11px;display:flex;align-items:center;justify-content:center;font-style:normal;margin-top:2px}
-#tut b{color:#f2e6c8}
+#tut b,#tut2 b{color:#f2e6c8}
 
 /* ---------- 结算 ---------- */
 #s-over{padding:calc(env(safe-area-inset-top) + 22px) 24px calc(env(safe-area-inset-bottom) + 18px);gap:0;overflow-y:auto}
@@ -196,7 +229,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     </div>
     <div class="menu">
       <button id="btnTeacher" class="big">我是老师<span>抓 睡 · 开场</span></button>
-      <button id="btnStudent" class="big ghost">我是学生<span>偷 睡 · 敬请期待</span></button>
+      <button id="btnStudent" class="big ghost">我是学生<span>偷 睡 · 开场</span></button>
     </div>
     <div class="best">最高纪律分 <b id="bestScore">0</b></div>
     <div class="foot">TAFEI</div>
@@ -213,8 +246,18 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
       </div>
       <div class="prog"><i id="progBar"></i></div>
     </div>
+    <div id="hud2">
+      <div class="hrow">
+        <div class="clock"><i></i><span id="clockTxt2">第 1 分钟</span></div>
+        <div class="caught"><em>被抓</em><b id="caughtTxt">0/3</b></div>
+        <div class="scorewrap"><b id="sleepTxt">0</b><small>睡眠值</small></div>
+      </div>
+      <div class="prog"><i id="progBar2"></i></div>
+      <div class="alarm"><i id="alertBar"></i></div>
+    </div>
     <div id="stage">
       <canvas id="cv"></canvas>
+      <div id="phchip"></div>
       <div id="banner"></div>
       <div id="flash"></div>
       <div id="toast"></div>
@@ -228,6 +271,16 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
         </ol>
         <button id="btnGo" class="big">开始上课<span>90 秒</span></button>
       </div>
+      <div id="tut2">
+        <h3>你坐在第五排</h3>
+        <ol>
+          <li><i>1</i><span><b>按住画面</b>（或按住下方按钮）就是趴下，<b>松手</b>就是抬头。趴着才涨睡眠值。</span></li>
+          <li><i>2</i><span>地上那圈黄线是<b>你的座位</b>。她视线扫到哪，哪一片就亮起来。</span></li>
+          <li><i>3</i><span>她<b>转身写板书</b>的时候最安全；她一转身，地上开始扫，这时候别贪。</span></li>
+          <li><i>4</i><span>连睡超过三秒会<b>打鼾</b>，鼾声会把她引过来。被抓 <b>3 次</b>，请家长。</span></li>
+        </ol>
+        <button id="btnGo2" class="big">趴 下<span>90 秒 · 睡满 100</span></button>
+      </div>
     </div>
     <div id="bar">
       <div class="badge">
@@ -235,6 +288,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
         <div><b>李老师</b><span id="badgeMood">正在扫视全班</span></div>
       </div>
       <button id="btnSmack">举 尺</button>
+      <button id="btnSleep">按 住 趴 下</button>
     </div>
   </section>
 
@@ -247,17 +301,24 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
         <p id="overSub">这一节课，教室里发生了什么</p>
       </div>
     </div>
-    <div class="stat">
+    <div class="stat" id="stat1">
       <div><span>当场抓获</span><b id="stCatch">0</b></div>
       <div><span>眼皮底下睡过去</span><b id="stMiss">0</b></div>
       <div><span>冤枉好人</span><b id="stWrong">0</b></div>
       <div><span>最长连击</span><b id="stCombo">0</b></div>
       <div><span>抓睡率</span><b id="stRate">0%</b></div>
     </div>
+    <div class="stat" id="stat2" style="display:none">
+      <div><span>睡到多少</span><b id="stSleep">0</b></div>
+      <div><span>被抓现行</span><b id="stCaught">0 次</b></div>
+      <div><span>最长连睡</span><b id="stLong">0 秒</b></div>
+      <div><span>躲过扫视</span><b id="stDodge">0 次</b></div>
+      <div><span>数到鼾声</span><b id="stSnore">0 次</b></div>
+    </div>
     <div class="seal">
       <b id="rankTxt">良好</b>
       <span id="scoreFinal">0</span>
-      <small>纪律分</small>
+      <small id="sealUnit">纪律分</small>
     </div>
     <div class="verdict" id="verdict"></div>
     <div class="newrec" id="newrec">新 纪 录</div>
@@ -612,6 +673,7 @@ function endRun(){
   $('stWrong').textContent=G.wrong+' 次';
   $('stCombo').textContent='×'+G.maxCombo;
   $('stRate').textContent=Math.round(rate*100)+'%';
+  $('sealUnit').textContent='睡眠值';
   $('rankTxt').textContent=rank;
   $('scoreFinal').textContent=G.score;
   $('overPic').src=ART[rank==='优秀'?'f_proud':(rank==='通报批评'?'f_rage':(rank==='请家长'?'f_sulk':'f_sigh'))];
@@ -700,7 +762,11 @@ function drawBoard(){
 }
 
 function drawTeacher(){
-  var im=(G.smackT>0&&IMG.p_raise.complete)?IMG.p_raise:IMG.p_stand;
+  var key;
+  if(G.role==='student')key=(ST&&ST.pose)||'stand';
+  else key=(G.smackT>0)?'raise':'stand';
+  var im=(key==='raise'?IMG.p_raise:key==='desk'?IMG.p_desk:IMG.p_stand);
+  if(!im||!im.complete||!im.width)im=IMG.p_stand;
   if(!im||!im.width)return;
   var h=G.th,w=h*im.width/im.height;
   var x=G.tx-w/2,y=G.ty-h;
@@ -962,11 +1028,22 @@ function draw(){
   }
   ctx.restore();
 
-  drawSpot();
-  drawTeacher();
-  if(G.mode==='play')drawCursor();
-  drawSmacks();
-  drawFloats();
+  if(G.role==='student'){
+    drawCone();
+    syncTeacherPose();
+    drawTeacher();
+    drawConeApex();
+    drawMe();
+    drawSmacks();
+    drawFloats();
+    drawSleepVeil();
+  }else{
+    drawSpot();
+    drawTeacher();
+    if(G.mode==='play')drawCursor();
+    drawSmacks();
+    drawFloats();
+  }
 
   /* 暗角 */
   var vg=ctx.createRadialGradient(W/2,H*0.52,H*0.30,W/2,H*0.52,H*1.05);
@@ -984,7 +1061,7 @@ function loop(ts){
   requestAnimationFrame(loop);
   if(!G.last)G.last=ts;
   var dt=Math.min(0.05,(ts-G.last)/1000);G.last=ts;
-  if(G.mode==='play'){update(dt);}
+  if(G.mode==='play'){ if(G.role==='student')updateStudent(dt); else update(dt); }
   if(G.mode==='play'||G.mode==='ready'||G.mode==='over')draw();
 }
 
@@ -996,6 +1073,12 @@ function stagePos(e){
 }
 cv.addEventListener('pointerdown',function(e){
   e.preventDefault();
+  if(G.role==='student'){
+    ptr.down=true;
+    if(G.mode==='play'&&ST){ST.asleep=true;btnDown(true);}
+    try{cv.setPointerCapture(e.pointerId)}catch(err){}
+    return;
+  }
   var p=stagePos(e);ptr.down=true;ptr.x=p.x;ptr.y=p.y;ptr.moved=0;
   G.gazeT.x=p.x;G.gazeT.y=p.y;
   try{cv.setPointerCapture(e.pointerId)}catch(err){}
@@ -1008,11 +1091,30 @@ cv.addEventListener('pointermove',function(e){
 },{passive:true});
 cv.addEventListener('pointerup',function(e){
   if(!ptr.down)return;ptr.down=false;
+  if(G.role==='student'){ if(ST){ST.asleep=false;btnDown(false);} return; }
   if(ptr.moved<16)doCatch(G.gazeT.x,G.gazeT.y);
 },{passive:true});
+$('btnSleep').addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  if(G.mode==='play'&&ST){ST.asleep=true;btnDown(true);}
+  try{$('btnSleep').setPointerCapture(e.pointerId)}catch(err){}
+},{passive:false});
+['pointerup','pointercancel'].forEach(function(k){
+  $('btnSleep').addEventListener(k,function(){ if(ST){ST.asleep=false;btnDown(false);} });
+});
 $('btnSmack').addEventListener('pointerdown',function(e){e.preventDefault();doCatch(G.gaze.x,G.gaze.y);},{passive:false});
 window.addEventListener('keydown',function(e){
-  if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(G.mode==='play')doCatch(G.gaze.x,G.gaze.y);}
+  if(e.code==='Space'||e.code==='Enter'){
+    e.preventDefault();
+    if(G.mode!=='play')return;
+    if(G.role==='student'){if(ST){ST.asleep=true;btnDown(true);}}
+    else doCatch(G.gaze.x,G.gaze.y);
+  }
+});
+window.addEventListener('keyup',function(e){
+  if(e.code==='Space'||e.code==='Enter'){
+    if(G.role==='student'&&ST){ST.asleep=false;btnDown(false);}
+  }
 });
 
 /* ================= 流程 ================= */
@@ -1021,6 +1123,11 @@ function show(id){
 }
 function startGame(){
   G.mode='play';G.last=0;G.flag1=G.flag2=G.flag3=G.flag4=false;
+  G.role='teacher';
+  $('s-game').classList.remove('stu');
+  $('tut2').classList.remove('on');$('phchip').className='';
+  $('stat1').style.display='';$('stat2').style.display='none';
+  $('sealUnit').textContent='纪律分';
   $('s-over').classList.remove('on');
   show('s-game');
   layout();reset();
@@ -1040,16 +1147,342 @@ $('btnTeacher').addEventListener('click',function(){
   try{var a=ac();if(a&&a.state==='suspended')a.resume()}catch(e){}
   startGame();
 });
-$('btnAgain').addEventListener('click',function(){startGame();});
+$('btnAgain').addEventListener('click',function(){ if(G.role==='student')startStudent(); else startGame(); });
 $('btnBack').addEventListener('click',function(){G.mode='idle';show('s-intro');refreshBest();});
-$('btnStudent').addEventListener('click',function(){toast('学生版还在备课本上');});
+$('btnStudent').addEventListener('click',function(){startStudent();});
+$('btnGo2').addEventListener('click',function(){
+  $('tut2').classList.remove('on');
+  try{localStorage.setItem('tafei_sleep_tut2','1')}catch(e){}
+  resetStudent();G.mode='play';
+});
 
 function refreshBest(){
   var b=0;try{b=parseInt(localStorage.getItem('tafei_sleep_best')||'0',10)||0}catch(e){}
   $('bestScore').textContent=b;
 }
 
-window.__dbg={get G(){return G},get seats(){return seats},doCatch:doCatch,layout:layout,startGame:startGame,endRun:endRun,startWave:startWave};
+/* ================= 学生版：偷睡 ================= */
+var ST=null;
+var MYNAME='林洋';
+var NAMES=['王浩','张雨','李欣然','刘子豪','陈嘉怡','赵一鸣','周雅','孙博','吴倩','郑凯'];
+
+function studentSeatIdx(){ return 4*COLS+2; }
+
+function btnDown(on){
+  var b=$('btnSleep');if(!b)return;
+  b.classList.toggle('down',!!on);
+  b.textContent=on?'松 手 抬 头':'按 住 趴 下';
+}
+
+function resetStudent(){
+  var me=seats[studentSeatIdx()];
+  seats.forEach(function(s){s.state='awake';s.t=0;s.dwell=0;s.st=0;s.book=Math.random()<0.55;});
+  for(var i=0;i<12;i++){
+    var q=seats[(Math.random()*seats.length)|0];
+    if(q!==me&&q.state==='awake'){q.state='sleep';q.t=0;q.dur=999;}
+  }
+  me.state='awake';
+  ST={
+    sleep:0,caught:0,alert:0,seen:0,asleep:false,cont:0,longest:0,
+    snore:0,dodges:0,snores:0,inSight:false,wasSight:false,
+    phase:'write',phaseT:4.6,phaseDur:4.6,
+    x:W*0.115,y:H*0.262,face:Math.PI/2,pose:'desk',me:me,
+    call:null,callT:13,ended:false,lookT:0
+  };
+  G.t=0;G.ended=false;G.flash=0;G.smacks=[];G.floats=[];
+  btnDown(false);
+  setPhase('write',4.6);
+  updateHud2(true);
+  $('badgePic').src=ART.f_sigh;
+  $('badgeMood').textContent='在写板书，快睡';
+}
+
+function setPhase(p,dur){
+  ST.phase=p;ST.phaseT=dur;ST.phaseDur=dur||1;
+  if(p==='write'){ST.pose='stand';ST.x=W*0.115;ST.y=H*0.262;mood('sigh','在写板书，快睡');}
+  else if(p==='turn'){ST.pose='stand';mood('stare','她转过身来了');}
+  else if(p==='patrol'){ST.pose='stand';mood('stare','正在扫视全班');}
+  else if(p==='notice'){ST.pose='stand';mood('rage','看见你了');}
+  else if(p==='call'){ST.pose='stand';mood('stare','在翻点名册');}
+}
+
+function phChip(){
+  var el=$('phchip');if(!el||!ST)return;
+  var t='',c='';
+  if(ST.ended||$('tut2').classList.contains('on')){el.className='';return;}
+  if(ST.phase==='write'){t='她背过身写字 · 快睡';c='safe';}
+  else if(ST.phase==='turn'){t='她转过身来了';c='danger';}
+  else if(ST.phase==='notice'){t='她看见你了';c='danger';}
+  else if(ST.phase==='call'){t='她在翻点名册';c='';}
+  else {t=ST.inSight?'视线扫过来了':(ST.nearSight?'她往这边看了':'她正看向别处');c=ST.inSight?'danger':(ST.nearSight?'':'safe');}
+  el.textContent=t;el.className='on '+c;
+}
+function updateHud2(force){
+  if(!ST)return;
+  phChip();
+  $('sleepTxt').textContent=Math.round(ST.sleep);
+  $('caughtTxt').textContent=ST.caught+'/3';
+  $('progBar2').style.width=Math.min(100,G.t/CFG.dur*100).toFixed(1)+'%';
+  $('clockTxt2').textContent='第 '+Math.max(1,Math.ceil(G.t/CFG.dur*45))+' 分钟';
+  $('alertBar').style.width=(ST.alert*100).toFixed(0)+'%';
+  $('alertBar').style.opacity=ST.alert>0.02?1:0;
+}
+
+function angDiff(a,b){
+  var d=(a-b)%(Math.PI*2);
+  if(d>Math.PI)d-=Math.PI*2;
+  if(d<-Math.PI)d+=Math.PI*2;
+  return Math.abs(d);
+}
+
+function studentCaught(){
+  if(!ST||ST.ended)return;
+  ST.caught++;ST.asleep=false;ST.seen=0;ST.alert=0;ST.cont=0;ST.snore=0;
+  ST.sleep=Math.max(0,ST.sleep-15);
+  btnDown(false);
+  sfxSlap();
+  G.flash=0.95;G.shake=11;
+  ST.pose='raise';
+  mood('rage','抓住你了！');
+  G.smacks.push({x:ST.me.x,y:ST.me.y-ST.me.dh*0.85,t:0,dur:0.62,hit:true,boom:true});
+  banner('<b>李老师</b>站起来，把戒尺放桌上',1800);
+  if(navigator.vibrate)navigator.vibrate([30,40,30]);
+  if(ST.caught>=3){setTimeout(function(){endStudent(false)},700);}
+  else{setTimeout(function(){if(ST&&!ST.ended)setPhase('write',4.2)},900);}
+}
+
+function updateStudent(dt){
+  G.t+=dt;
+  if(!ST||ST.ended)return;
+  if(G.t>=CFG.dur){endStudent(false);return;}
+
+  /* 阶段推进 */
+  ST.phaseT-=dt;
+  if(ST.phase==='write'&&ST.phaseT<=0){setPhase('turn',0.85);}
+  else if(ST.phase==='turn'&&ST.phaseT<=0){setPhase('patrol',3.3+Math.random()*1.7);}
+  else if(ST.phase==='patrol'&&ST.phaseT<=0){setPhase('write',3.5+Math.random()*2.0);}
+
+  /* 老师位姿 */
+  var ex=ST.x,ey=ST.y-G.th*0.80;
+  var coneOn=(ST.phase==='turn'||ST.phase==='patrol'||ST.phase==='notice'||ST.phase==='call');
+  var want;
+  if(ST.lookT>0){
+    ST.lookT-=dt;
+    want=Math.atan2((ST.me.y-ST.me.dh*0.6)-ey,ST.me.x-ex);
+  }else{
+    var gx=W*(0.50+0.40*Math.sin(G.t*0.92));
+    want=Math.atan2(H*0.62-ey,gx-ex);
+  }
+  if(ST.phase==='patrol'){ST.x=W*(0.50+0.36*Math.sin(G.t*0.92));ST.y=H*0.302;}
+  if(coneOn||ST.lookT>0){
+    ST.face+=(want-ST.face)*Math.min(1,dt*7);
+  }else{
+    ST.face+=(Math.PI/2-ST.face)*Math.min(1,dt*4);
+  }
+
+  /* 视线判定 */
+  var me=ST.me;
+  var hx=me.x,hy=me.y-me.dh*(ST.asleep?0.55:1.0);
+  var dx=Math.cos(ST.face),dy=Math.sin(ST.face);
+  var rx=hx-ex,ry=hy-ey;
+  var proj=rx*dx+ry*dy;
+  var perp=Math.abs(-rx*dy+ry*dx);
+  ST.inSight=coneOn&&proj>0&&proj<H*1.15&&perp<W*0.205;
+  ST.nearSight=coneOn&&proj>0&&proj<H*1.15&&perp<W*0.46;
+
+  /* 睡眠值 */
+  if(ST.asleep){
+    ST.sleep=Math.min(100,ST.sleep+dt*3.4);
+    ST.cont+=dt;ST.longest=Math.max(ST.longest,ST.cont);
+    me.state='sleep';me.t=0;
+  }else{
+    ST.cont=0;ST.snore=Math.max(0,ST.snore-dt*1.6);
+    me.state='awake';me.t=0;
+  }
+
+  /* 鼾声：连睡太久会被听见 */
+  if(ST.asleep&&ST.cont>3.0){
+    ST.snore+=dt*(1+(ST.cont-3.0)*0.45);
+    if(ST.snore>=1){
+      ST.snore=0;ST.snores++;ST.lookT=1.5;
+      toast('呼—— 你打鼾了');
+      G.floats.push({x:me.x,y:me.y-me.dh*1.4,txt:'呼—',t:0,color:'#c9b48a'});
+      tone(180,0.5,'sine',0.05);
+    }
+  }
+
+  /* 警觉 */
+  if(ST.asleep&&ST.inSight)ST.seen+=dt*0.92;
+  else ST.seen=Math.max(0,ST.seen-dt*1.6);
+  ST.alert=Math.min(1,ST.seen/2.45);
+
+  /* 躲过扫视 */
+  if(ST.wasSight&&!ST.inSight&&ST.asleep&&ST.alert>0.25)ST.dodges++;
+  ST.wasSight=ST.inSight;
+
+  /* 点名事件 */
+  if(ST.call){
+    ST.call.t-=dt;
+    if(ST.call.t<=0){
+      var nm=ST.call.name;
+      ST.call=null;
+      banner('<b>李老师</b>'+nm+'，你来回答一下',1900);
+      tone(520,0.18,'triangle',0.08);
+      if(nm===MYNAME&&ST.asleep){studentCaught();}
+      setPhase('write',3.6);
+    }
+  }else{
+    ST.callT-=dt;
+    if(ST.callT<=0&&ST.phase==='patrol'){
+      ST.callT=17+Math.random()*8;
+      var mine=Math.random()<0.5;
+      ST.call={t:1.5,name:mine?MYNAME:NAMES[(Math.random()*NAMES.length)|0]};
+      toast('李老师翻开了点名册');
+      setPhase('call',1.5);
+    }
+  }
+
+  /* 到点被抓 / 睡满 */
+  if(ST.alert>=1&&ST.asleep)studentCaught();
+  if(ST.sleep>=100)endStudent(true);
+
+  if(!ST.ended)updateHud2();
+}
+
+function endStudent(win){
+  if(!ST||ST.ended)return;
+  ST.ended=true;G.ended=true;G.mode='over';
+  var sl=Math.round(ST.sleep);
+  var score=Math.max(0,sl*10-ST.caught*120);
+  var rank,title,sub,verdict;
+  if(ST.caught>=3){
+    rank='请家长';title='你等着家长会吧';sub='这节课被抓了 3 次';
+    verdict='三次。李老师连备课本都合上了。下次睡觉前先把脑袋换个角度——她是看着过道，不是看着天花板。';
+  }else if(win||sl>=100){
+    rank='睡神';title='这一觉睡得很扎实';sub='整整一节课，一次都没被抓';
+    verdict='粉笔声、翻书声、她走过来的脚步声，全成了背景音。下课铃响的时候你甚至还想再睡五分钟。';
+  }else if(sl>=75){
+    rank='睡得香';title='睡了个七成饱';sub='差一点就睡满了';
+    verdict='节奏抓得不错，就是最后几个安全窗口犹豫了。她转身写板书的那几秒，犹豫一次就是白丢三分。';
+  }else if(sl>=45){
+    rank='打盹高手';title='偷到了一点碎片觉';sub='被抓 '+ST.caught+' 次';
+    verdict='太贪了。她扫过来的时候该抬头就抬头，抬一下又不丢人，被抓一次掉的比你睡回来的还多。';
+  }else{
+    rank='一点没睡';title='你比历史老师还清醒';sub='这节课白熬了';
+    verdict='眼睛瞪了四十五分钟。下次照着黑板上的板书节奏来：她写字你就趴，她转身你就抬头。';
+  }
+  $('overPic').src=ART[ST.caught>=3?'f_rage':(win?'f_sulk':'f_sigh')];
+  $('overTitle').textContent=title;
+  $('overSub').textContent=sub;
+  $('stat1').style.display='none';
+  $('stat2').style.display='';
+  $('stSleep').textContent=sl;
+  $('stCaught').textContent=ST.caught+' 次';
+  $('stLong').textContent=ST.longest.toFixed(1)+' 秒';
+  $('stDodge').textContent=ST.dodges+' 次';
+  $('stSnore').textContent=ST.snores+' 次';
+  $('sealUnit').textContent='睡眠值';
+  $('rankTxt').textContent=rank;
+  $('scoreFinal').textContent=score;
+  $('verdict').textContent=verdict;
+  var best=0;
+  try{best=parseInt(localStorage.getItem('tafei_sleep_best2')||'0',10)||0}catch(e){}
+  var nr=$('newrec');
+  if(score>best){try{localStorage.setItem('tafei_sleep_best2',String(score))}catch(e){}nr.classList.add('on');}
+  else nr.classList.remove('on');
+  sfxBell();
+  show('s-over');
+  setTimeout(function(){G.mode='over';},0);
+}
+
+function startStudent(){
+  try{var a=ac();if(a&&a.state==='suspended')a.resume()}catch(e){}
+  G.role='student';
+  $('s-game').classList.add('stu');
+  $('s-over').classList.remove('on');
+  show('s-game');
+  layout();
+  resetStudent();
+  var seen=false;
+  try{seen=localStorage.getItem('tafei_sleep_tut2')==='1'}catch(e){}
+  var t2=$('tut2');
+  if(!seen){t2.classList.add('on');G.mode='ready';}
+  else{t2.classList.remove('on');G.mode='play';}
+}
+
+function drawCone(){
+  if(!ST)return;
+  var on=(ST.phase==='turn'||ST.phase==='patrol'||ST.phase==='notice'||ST.phase==='call'||ST.lookT>0);
+  if(!on)return;
+  var ex=ST.x,ey=ST.y-G.th*0.80;
+  var dx=Math.cos(ST.face),dy=Math.sin(ST.face);
+  var px=-dy,py=dx,L=H*1.15,hw=W*0.205;
+  var ax=ex+dx*L+px*hw,ay=ey+dy*L+py*hw,bx=ex+dx*L-px*hw,by=ey+dy*L-py*hw;
+  var hot=(ST.inSight&&ST.asleep);
+  var g=ctx.createLinearGradient(ex,ey,ex+dx*L*0.75,ey+dy*L*0.75);
+  if(hot){
+    g.addColorStop(0,'rgba(255,120,88,.34)');g.addColorStop(.45,'rgba(228,80,58,.20)');g.addColorStop(1,'rgba(200,60,40,0)');
+  }else{
+    g.addColorStop(0,'rgba(255,236,186,.26)');g.addColorStop(.45,'rgba(255,214,150,.13)');g.addColorStop(1,'rgba(255,200,120,0)');
+  }
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ax,ay);ctx.lineTo(bx,by);ctx.closePath();
+  ctx.fillStyle=g;ctx.fill();
+  ctx.restore();
+}
+
+function drawConeApex(){
+  if(!ST)return;
+  var on=(ST.phase==='turn'||ST.phase==='patrol'||ST.phase==='notice'||ST.phase==='call'||ST.lookT>0);
+  if(!on)return;
+  var ex=ST.x,ey=ST.y-G.th*0.80,r=W*0.13;
+  var g=ctx.createRadialGradient(ex,ey,0,ex,ey,r);
+  g.addColorStop(0,'rgba(255,240,200,.34)');g.addColorStop(1,'rgba(255,220,160,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(ex,ey,r,0,6.28);ctx.fill();
+}
+function drawMe(){
+  if(!ST)return;
+  var s=ST.me;
+  var pulse=0.5+0.5*Math.sin(G.t*3.4);
+  ctx.save();
+  ctx.strokeStyle='rgba(233,196,106,'+(0.5+0.32*pulse).toFixed(2)+')';
+  ctx.lineWidth=Math.max(1.4,W*0.0055);
+  ctx.beginPath();ctx.ellipse(s.x,s.y+s.dh*0.30,s.dw*0.62,s.dh*0.40,0,0,6.28);ctx.stroke();
+  var fs=Math.round(W*0.028);
+  ctx.font='700 '+fs+'px "Songti SC","STSong",serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  var tw=fs*1.6,th2=fs*1.34;
+  ctx.fillStyle='rgba(14,18,15,.78)';
+  rr(s.x-tw/2,s.y+s.dh*0.86,tw,th2,3);ctx.fill();
+  ctx.strokeStyle='rgba(233,196,106,.55)';ctx.lineWidth=1;
+  rr(s.x-tw/2,s.y+s.dh*0.86,tw,th2,3);ctx.stroke();
+  ctx.fillStyle='rgba(233,196,106,.96)';
+  ctx.fillText('我',s.x,s.y+s.dh*0.86+th2*0.52);
+  if(ST.asleep){
+    ctx.font='700 '+Math.round(W*0.034)+'px system-ui,sans-serif';
+    ctx.fillStyle='rgba(255,226,168,.9)';
+    var zz=0.5+0.5*Math.sin(G.t*2.6);
+    ctx.fillText('Z',s.x+s.dw*0.42,s.y-s.dh*1.35-zz*W*0.012);
+    ctx.globalAlpha=0.6;
+    ctx.fillText('z',s.x+s.dw*0.58,s.y-s.dh*1.62-zz*W*0.006);
+  }
+  ctx.restore();
+}
+
+function drawSleepVeil(){
+  if(!ST||!ST.asleep)return;
+  ctx.save();
+  var g=ctx.createRadialGradient(W/2,H*0.55,H*0.10,W/2,H*0.55,H*0.95);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(6,10,8,.34)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.restore();
+}
+function syncTeacherPose(){
+  if(!ST)return;
+  G.tx=ST.x;G.ty=ST.y;G.th=H*0.196;
+}
+
+window.__dbg={get G(){return G},get seats(){return seats},get ST(){return ST},doCatch:doCatch,layout:layout,startGame:startGame,startStudent:startStudent,endRun:endRun,endStudent:endStudent,startWave:startWave,studentCaught:studentCaught,setPhase:setPhase};
 
 /* ================= 启动 ================= */
 loadArt(function(){
