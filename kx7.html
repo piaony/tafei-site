@@ -460,7 +460,7 @@ function rebuildShade(m, tilt) {
 }
 
 /* ---------------- 参数 ---------------- */
-var P = {sea: 0.50, cloud: 0.34, atmo: 0.70, night: 0.55, bio: 0.12, sun: 0.30, spin: 0.30};
+var P = {sea: 0.50, cloud: 0.34, atmo: 0.70, night: 0.55, bio: 0.12, sun: 0.74, spin: 0.30};
 var sunX = 0, sunY = 0, sunZ = 1;
 function updSun() {
   var a = (P.sun * 2 - 0.35) * Math.PI * 0.92, el = 0.26;
@@ -540,7 +540,7 @@ function render(t) {
       }
 
       // 朗伯 + 环境 + 海面高光
-      var diff = Math.sqrt(sh) * 0.92 + sh * 0.12;
+      var diff = Math.min(1.22, Math.pow(sh, 1.45) * 1.16 + sh * 0.18);
       var lit = 0.035 + diff * 1.02;
       if (hf < seaH) lit += sh * sh * sh * sh * sh * sh * 0.55;
       rr *= lit; gg *= lit; bb *= lit;
@@ -588,7 +588,7 @@ function render(t) {
       if (sh < 0.42 && nightK > 0) {
         var nv = world.N[r0 + x0] * 0.00392157;
         if (nv > 0.05) {
-          var nk = (0.42 - sh) * 2.38 * nightK * nv;
+          var nk = (0.42 - sh) * 2.38 * nightK * Math.pow(nv, 2.6) * 0.85;
           var flick = 0.84 + 0.16 * Math.sin(spinT + nv * 42);
           rr += 255 * nk * flick; gg += 194 * nk * flick; bb += 104 * nk * flick;
         }
