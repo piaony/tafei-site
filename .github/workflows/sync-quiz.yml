@@ -1,0 +1,26 @@
+name: sync-quiz
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-quiz.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch pages
+        run: |
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/4U9S7iN5h0 -o quiz.html
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/dbnDUKgD8P -o sleepclass.html
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/peMGVDVCfW -o cheat.html
+          ls -l quiz.html sleepclass.html cheat.html
+      - name: commit
+        run: |
+          git config user.name 'tafei-bot'
+          git config user.email 'bot@tafei.local'
+          git add quiz.html sleepclass.html cheat.html
+          git commit -m 'add quiz + link entries' || echo nothing
+          git push
