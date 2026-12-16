@@ -1,0 +1,25 @@
+name: sync-hubback
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-hubback.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          set -e
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/VW4gPS9o06 -o sleepclass.html
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/7c0P53i444 -o cheat.html
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/p7MEbUZQuf -o quiz.html
+          curl -fsSL --http1.1 --retry 4 --retry-delay 3 --retry-all-errors -A 'Mozilla/5.0' https://aka.doubaocdn.com/s/pWo4l6X50x -o lastrow.html
+          ls -l sleepclass.html cheat.html quiz.html lastrow.html
+          git config user.name 'sync-bot'
+          git config user.email 'sync-bot@users.noreply.github.com'
+          git add sleepclass.html cheat.html quiz.html lastrow.html
+          git commit -m 'feat: hub back links + rename to Du Laoshi' || true
+          git push
