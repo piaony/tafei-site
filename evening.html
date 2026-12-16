@@ -135,7 +135,7 @@ html,body{margin:0;padding:0;height:100%;background:#08080a;color:#e9e3d6;
 @keyframes buzz{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}75%{transform:translate(-1.5px,1px)}}
 
 /* 草稿纸 */
-.scrap{position:absolute;left:5%;top:71%;width:34%;height:16%;border-radius:3px;
+.scrap{position:absolute;left:5%;top:74%;width:34%;height:16%;border-radius:3px;
   background:linear-gradient(170deg,#e6dfcb,#d5cdb7);opacity:.5;transform:rotate(6deg);
   box-shadow:0 8px 18px rgba(0,0,0,.5);filter:brightness(.86) sepia(.1)}
 .scrap:after{content:"";position:absolute;inset:8px;border-radius:2px;
@@ -162,7 +162,7 @@ html,body{margin:0;padding:0;height:100%;background:#08080a;color:#e9e3d6;
   border-radius:0 3px 3px 0;background:#8d7a4e}
 
 /* 同桌 */
-.mate{position:absolute;left:3%;top:60%;max-width:56%;opacity:0;transform:translateX(-10px);
+.mate{position:absolute;left:3%;top:49%;max-width:56%;opacity:0;transform:translateX(-10px);
   transition:.18s;z-index:6}
 .mate.on{opacity:1;transform:none}
 .mate .who{font-size:8px;letter-spacing:.14em;color:#7d7466;margin-bottom:4px}
@@ -253,7 +253,7 @@ html,body{margin:0;padding:0;height:100%;background:#08080a;color:#e9e3d6;
   background:rgba(217,160,91,.08)}
 .card .face{position:absolute;right:10px;top:6px;width:84px;opacity:.34;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,.6));pointer-events:none}
-.card .face img{width:100%;display:block}
+.card .face img{width:100%;display:block;border-radius:50%}
 .card .face:after{content:"";position:absolute;inset:0;border-radius:50%;
   box-shadow:inset 0 0 40px 20px rgba(20,18,16,.95)}
 .say{margin-top:14px;padding-left:11px;border-left:2px solid rgba(217,160,91,.5);
@@ -329,7 +329,7 @@ html,body{margin:0;padding:0;height:100%;background:#08080a;color:#e9e3d6;
         <div class="bub" id="mateT">第十题选 B<small>点一下抄下来</small></div>
       </div>
 
-      <div class="note" id="note">后桌递来的纸条 · 点一下往后传</div>
+      <div class="note" id="note">纸条 · 点一下往后传</div>
 
       <div class="book"></div>
       <div class="cup"></div>
