@@ -251,6 +251,11 @@ body{
   .board{height:54%}
   #scene{flex:1 1 auto}
 }
+
+/* hub back */
+.hubback{text-align:center;margin:16px 0 4px;font-size:11px;letter-spacing:.1em}
+.hubback a{color:#8a8073;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:2px}
+.hubback a:hover{color:#d9a05b;border-color:#d9a05b}
 </style>
 </head>
 <body>
@@ -326,6 +331,7 @@ body{
       <button class="ghost" id="btnBest">最高分：<span id="bestVal">—</span></button>
       <div style="text-align:center;margin-top:14px;font-size:11px;color:#5f574c;letter-spacing:.05em">
         同一个老师：
+        <a href="du.html" style="color:#d9a05b;text-decoration:none;border-bottom:1px solid #6b5437">← 杜老师</a> ·
         <a href="sleepclass.html" style="color:#8a7f6e;text-decoration:none;border-bottom:1px solid #3a332b">抓睡觉</a> ·
         <a href="cheat.html" style="color:#8a7f6e;text-decoration:none;border-bottom:1px solid #3a332b">谁在抄</a> ·
         <a href="quiz.html" style="color:#8a7f6e;text-decoration:none;border-bottom:1px solid #3a332b">抽查</a>
@@ -338,7 +344,7 @@ body{
     <div class="card">
       <div class="who">
         <div class="av"><img src="data:image/jpeg;base64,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" alt=""></div>
-        <div class="say"><b>李老师</b><span id="bustSay">你在干什么？</span></div>
+        <div class="say"><b>杜老师</b><span id="bustSay">你在干什么？</span></div>
       </div>
       <div class="why" id="bustWhy"></div>
       <div id="bustOpts"></div>
@@ -355,6 +361,7 @@ body{
       <div class="stats" id="overStats"></div>
       <button class="cta" id="btnAgain">再上一节</button>
       <button class="ghost" id="btnSave">保存成绩卡</button>
+      <div class="hubback"><a href="du.html">← 回杜老师的课堂</a></div>
     </div>
   </div>
 
@@ -724,7 +731,7 @@ function fireCall(){
   elTag.textContent = '她在点你 —— 点「到！」';
   $('callBtn').classList.add('on');
   $('callRing').classList.add('on');
-  toast('李老师：最后一排，你来答一下');
+  toast('杜老师：最后一排，你来答一下');
 }
 function closeCall(){
   G.callActive = false;
@@ -765,14 +772,14 @@ function gradeOf(sc, survived){
 }
 var QUOTES = {
   S:['一整节课，你在她眼皮底下睡了三次、玩了两回手机，还全身而退。这也是一种天赋。',
-     '李老师后来在办公室说：最后一排那个学生，眼神很清澈。她不知道你为什么清澈。'],
+     '杜老师后来在办公室说：最后一排那个学生，眼神很清澈。她不知道你为什么清澈。'],
   A:['你知道什么时候该低头，什么时候该抬头。这种节奏感，比背下整本教材难教。',
      '被抓过，赖过去，继续。你不是运气好，你是算得准。'],
   B:['大部分时候你很清醒，偶尔走神。属于老师点名时会犹豫一下的那种学生。',
      '还行。至少没被记满三次。'],
   C:['你活到了下课，但从头到尾都在硬撑。困意这东西，压得住一时。',
      '这节课你记住了什么？大概是下课铃的声音。'],
-  D:['你被请家长了。李老师电话里说：这孩子不是不听，是不在。',
+  D:['你被请家长了。杜老师电话里说：这孩子不是不听，是不在。',
      '下次记得：老师转身写字的那几秒，才是你的时间。']
 };
 

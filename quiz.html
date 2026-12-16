@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f0e">
-<title>李老师：抽查！ · 选择性必修二 第14、15课</title>
+<title>杜老师：抽查！ · 选择性必修二 第14、15课</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -160,6 +160,11 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:29px;margin-
   padding:7px 15px;font-size:11.5px;color:#e6dcc4;letter-spacing:.06em;opacity:0;
   transition:.28s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* hub back */
+.hubback{text-align:center;margin:16px 0 4px;font-size:11px;letter-spacing:.1em}
+.hubback a{color:#8a8073;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:2px}
+.hubback a:hover{color:#d9a05b;border-color:#d9a05b}
 </style>
 </head>
 <body>
@@ -167,7 +172,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:29px;margin-
 
   <section id="s-intro" class="screen on">
     <div class="eyebrow">历史 · 选择性必修二 · 第六单元</div>
-    <div class="hero-stage"><img id="heroImg" alt=""><div class="hero-cap">李老师 · 随堂抽查</div></div>
+    <div class="hero-stage"><img id="heroImg" alt=""><div class="hero-cap">杜老师 · 随堂抽查</div></div>
     <h1 class="title">抽 查 ！<em>第14、15课，站起来答</em></h1>
     <p class="tagline">十道题，一道十五秒。<br>答错她就把戒尺搁在你桌角上。</p>
     <div class="chips"><span>40 题库随机 10 题</span><span>第14课 疫病与医学</span><span>第15课 医疗卫生体系</span></div>
@@ -177,6 +182,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:29px;margin-
       <button id="btnOther" class="big ghost">去教室（睡觉 / 抓作弊）<span>sleepclass · cheat</span></button>
     </div>
     <div class="best">最高分 <b id="bestScore">0</b> · 最好成绩 <b id="bestRank">—</b></div>
+    <div class="links"><a href="du.html">← 杜老师</a></div>
     <div class="foot">TAFEI</div>
   </section>
 
@@ -227,6 +233,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:29px;margin-
       <button id="btnAgain">再抽一次</button>
       <button id="btnHome" class="ghost">回办公室</button>
     </div>
+    <div class="hubback"><a href="du.html">← 回杜老师的课堂</a></div>
   </section>
 
 </div>
@@ -647,7 +654,7 @@ $('btnNext').addEventListener('click',advance);
 $('btnAgain').addEventListener('click',function(){startGame();});
 $('btnHome').addEventListener('click',function(){show('s-intro');refreshBest();});
 $('btnShare').addEventListener('click',function(){
-  var txt='我在《李老师：抽查！》里答对 '+G.right+' 题，总分 '+G.score+'，评级「'+$('rankTxt').textContent+'」。'
+  var txt='我在《杜老师：抽查！》里答对 '+G.right+' 题，总分 '+G.score+'，评级「'+$('rankTxt').textContent+'」。'
     +'（选择性必修二 第14、15课）来试试：https://piaony.github.io/tafei-site/quiz.html';
   var ok=false;
   try{if(navigator.clipboard){navigator.clipboard.writeText(txt);ok=true;}}catch(e){}

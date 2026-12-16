@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f0e">
-<title>李老师：谁在抄！！！ · 期中监考</title>
+<title>杜老师：谁在抄！！！ · 期中监考</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -277,6 +277,11 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
   opacity:0;transition:opacity .3s}
 #examTag.on{opacity:1}
 #examTag.hot{color:#ffb08a;border-color:rgba(255,140,100,.5)}
+
+/* hub back */
+.hubback{text-align:center;margin:16px 0 4px;font-size:11px;letter-spacing:.1em}
+.hubback a{color:#8a8073;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:2px}
+.hubback a:hover{color:#d9a05b;border-color:#d9a05b}
 </style>
 </head>
 <body>
@@ -284,7 +289,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
 
   <section id="s-intro" class="screen on">
     <div class="eyebrow">历史 · 选择性必修二 · 期中考试</div>
-    <div class="hero-stage"><img id="heroImg" alt=""><div class="hero-cap">李老师 · 监考 · 约 162cm</div></div>
+    <div class="hero-stage"><img id="heroImg" alt=""><div class="hero-cap">杜老师 · 监考 · 约 162cm</div></div>
     <h1 class="title">谁 在 抄 ！<em>我看着呢</em></h1>
     <p class="tagline">六十分钟，六十个人的笔都在动。<br>可总有人，眼睛在别人的卷子上。</p>
     <div class="chips"><span>60 个考生</span><span>5 种作弊</span><span>会误伤好人</span></div>
@@ -300,7 +305,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     </div>
     <div class="best">最高纪律分 <b id="bestScore">0</b> · 抓到人数 <b id="bestCatch">0</b></div>
     <div class="achline">成就 <b id="achLine">0/6</b></div>
-    <div class="links"><a href="sleepclass.html">困！</a><a href="quiz.html">随堂抽查</a></div>
+    <div class="links"><a href="du.html">← 杜老师</a><a href="sleepclass.html">困！</a><a href="quiz.html">随堂抽查</a></div>
     <div class="foot">TAFEI</div>
   </section>
 
@@ -335,7 +340,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     <div id="bar">
       <div class="badge">
         <img id="badgePic" alt="">
-        <div><b>李老师</b><span id="badgeMood">正在巡场</span></div>
+        <div><b>杜老师</b><span id="badgeMood">正在巡场</span></div>
       </div>
       <div id="skills"></div>
       <button id="btnSmack">挥 尺</button>
@@ -372,6 +377,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
       <button id="btnBack" class="ghost">回讲台</button>
     </div>
     <div class="over-foot">历史 · 选择性必修二 · 期中考试</div>
+    <div class="hubback"><a href="du.html">← 回杜老师的课堂</a></div>
   </section>
 
 </div>
@@ -1459,7 +1465,7 @@ $('btnFriend').addEventListener('click',function(){
   location.href='sleepclass.html';
 });
 $('btnShare').addEventListener('click',function(){
-  var txt='我在《李老师：谁在抄！》里抓了 '+G.catches+' 个人，纪律分 '+G.score+'，抓得准率 '+($('stRate')?$('stRate').textContent:'0%')+'。来试试：https://piaony.github.io/tafei-site/cheat.html';
+  var txt='我在《杜老师：谁在抄！》里抓了 '+G.catches+' 个人，纪律分 '+G.score+'，抓得准率 '+($('stRate')?$('stRate').textContent:'0%')+'。来试试：https://piaony.github.io/tafei-site/cheat.html';
   var ok=false;
   try{if(navigator.clipboard){navigator.clipboard.writeText(txt);ok=true;}}catch(e){}
   if(!ok){

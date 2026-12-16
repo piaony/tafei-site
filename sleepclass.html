@@ -266,6 +266,11 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
   letter-spacing:.16em;cursor:pointer;border:1px solid rgba(233,221,196,.22);
   background:linear-gradient(180deg,#22463a,#17332b);color:#f3ead6}
 .over-btns button.ghost{background:transparent;color:#9aa79d;border-color:rgba(233,221,196,.12)}
+
+/* hub back */
+.hubback{text-align:center;margin:16px 0 4px;font-size:11px;letter-spacing:.1em}
+.hubback a{color:#8a8073;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:2px}
+.hubback a:hover{color:#d9a05b;border-color:#d9a05b}
 </style>
 </head>
 <body>
@@ -276,7 +281,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     <div class="eyebrow">历史 · 选择性必修二</div>
     <div class="hero-stage">
       <img id="heroImg" alt="历史老师">
-      <div class="hero-cap">李老师 · 35–45 岁 · 约 162cm</div>
+      <div class="hero-cap">杜老师 · 35–45 岁 · 约 162cm</div>
     </div>
     <h1 class="title">历史老师<em>你们怎么这么困！！！</em></h1>
     <div class="tagline">一节课九十分钟，六十个座位。<br>谁在打瞌睡，谁就知道那把木戒尺有多响。</div>
@@ -296,7 +301,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     </div>
     <div class="best">最高纪律分 <b id="bestScore">0</b>　·　最高睡眠值 <b id="bestSleep">0</b></div>
     <div class="achline" id="achLine">成就 <b>0/6</b></div>
-    <div class="links"><a href="cheat.html">谁在抄！</a><a href="quiz.html">随堂抽查</a></div>
+    <div class="links"><a href="du.html">← 杜老师</a><a href="cheat.html">谁在抄！</a><a href="quiz.html">随堂抽查</a></div>
     <div class="foot">TAFEI</div>
   </section>
 
@@ -352,7 +357,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
     <div id="bar">
       <div class="badge">
         <img id="badgePic" alt="">
-        <div><b>李老师</b><span id="badgeMood">正在扫视全班</span></div>
+        <div><b>杜老师</b><span id="badgeMood">正在扫视全班</span></div>
       </div>
       <div id="skills"></div>
       <button id="btnSmack">举 尺</button>
@@ -397,6 +402,7 @@ h1.title em{display:block;font-style:normal;color:#e9c46a;font-size:32px;margin-
       <button id="btnBack" class="ghost">回讲台</button>
     </div>
     <div class="over-foot">历史 · 选择性必修二 · 第 13 课</div>
+    <div class="hubback"><a href="du.html">← 回杜老师的课堂</a></div>
   </section>
 </div>
 
@@ -1553,7 +1559,7 @@ function studentCaught(){
   ST.pose='raise';
   mood('rage','抓住你了！');
   G.smacks.push({x:ST.me.x,y:ST.me.y-ST.me.dh*0.85,t:0,dur:0.62,hit:true,boom:true});
-  banner('<b>李老师</b>站起来，把戒尺放桌上',1800);
+  banner('<b>杜老师</b>站起来，把戒尺放桌上',1800);
   if(navigator.vibrate)navigator.vibrate([30,40,30]);
   if(ST.caught>=3){setTimeout(function(){endStudent(false)},700);}
   else{setTimeout(function(){if(ST&&!ST.ended)setPhase('write',4.2)},900);}
@@ -1644,7 +1650,7 @@ function updateStudent(dt){
     if(ST.call.t<=0){
       var nm=ST.call.name;
       ST.call=null;
-      banner('<b>李老师</b>'+nm+'，你来回答一下',1900);
+      banner('<b>杜老师</b>'+nm+'，你来回答一下',1900);
       tone(520,0.18,'triangle',0.08);
       if(nm===MYNAME&&ST.asleep){studentCaught();}
       setPhase('write',3.6);
@@ -1655,7 +1661,7 @@ function updateStudent(dt){
       ST.callT=17+Math.random()*8;
       var mine=Math.random()<0.5;
       ST.call={t:1.5,name:mine?MYNAME:NAMES[(Math.random()*NAMES.length)|0]};
-      toast('李老师翻开了点名册');
+      toast('杜老师翻开了点名册');
       setPhase('call',1.5);
     }
   }
@@ -1675,7 +1681,7 @@ function endStudent(win){
   var rank,title,sub,verdict;
   if(ST.caught>=3){
     rank='请家长';title='你等着家长会吧';sub='这节课被抓了 3 次';
-    verdict='三次。李老师连备课本都合上了。下次睡觉前先把脑袋换个角度——她是看着过道，不是看着天花板。';
+    verdict='三次。杜老师连备课本都合上了。下次睡觉前先把脑袋换个角度——她是看着过道，不是看着天花板。';
   }else if(win||sl>=100){
     rank='睡神';title='这一觉睡得很扎实';
     sub=(ST.caught===0?'整整一节课，一次都没被抓':'被抓了 '+ST.caught+' 次，照样睡满了');
