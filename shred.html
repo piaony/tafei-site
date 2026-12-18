@@ -69,6 +69,8 @@ h1 em{font-style:normal;color:#e6b566;text-shadow:0 0 22px rgba(230,181,102,.35)
 .pick:active{transform:scale(.985)}
 .pick .px{font-size:18px;font-weight:400;margin-top:-2px}
 .note{margin:10px 2px 0;font-size:10.5px;color:#6f6757;line-height:1.65}
+.warn{margin:12px 0 0;padding:11px 13px;border-radius:10px;font-size:11.5px;line-height:1.75;color:#e6c289;background:rgba(196,120,84,.10);border:1px solid rgba(196,120,84,.26)}
+.warn b{color:#f0d3a2;font-weight:600}
 
 .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:11px}
 .shapes button{
@@ -138,6 +140,9 @@ h1 em{font-style:normal;color:#e6b566;text-shadow:0 0 22px rgba(230,181,102,.35)
       <p class="sub">过一遍粉碎机——每一片碎屑都还带着照片原来的样子。然后，它们会自己拼起来。</p>
       <label class="pick" id="pickBtn" for="fileIn"><span class="px">＋</span><span>选一张照片</span></label>
       <input id="fileIn" type="file" accept="image/*" hidden>
+      <div class="warn" id="brokenNote" hidden>
+        这条链接被截断了，照片数据没跟过来。<br>长链接在聊天软件里容易被折叠，让对方<b>长按 · 复制全部</b>再粘到浏览器打开；或者直接把“存成图片”那张发过来。
+      </div>
       <p class="note">照片不上传。它会居中裁成方形，只活在这条链接里——谁有链接，谁才看得见。</p>
     </div>
 
@@ -827,6 +832,33 @@ function canvasFromImage(img){
   return c;
 }
 
+/* 把照片压到“链接不太长”的程度：优先保清晰，超长就逐步降档 */
+function shrinkCase(c,size){
+  var o=document.createElement('canvas'); o.width=o.height=size;
+  var x=o.getContext('2d');
+  x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+  x.drawImage(c,0,0,size,size);
+  return o;
+}
+function encodeSmall(src,limit){
+  var tries=[[230,.56],[200,.52],[180,.48],[160,.44],[140,.40],[120,.36]];
+  var best=null;
+  for(var i=0;i<tries.length;i++){
+    var c=shrinkCase(src,tries[i][0]);
+    var uri=c.toDataURL('image/webp',tries[i][1]);
+    var fmt='w';
+    if(uri.indexOf('data:image/webp')!==0){
+      uri=c.toDataURL('image/jpeg',Math.max(.36,tries[i][1]-.06));
+      fmt='j';
+    }
+    var b64=uri.split(',')[1].replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    best={b64:b64,fmt:fmt};
+    if(b64.length<=limit) break;
+  }
+  return best;
+}
+function linkLen(){ return location.href.length; }
+
 function loadFile(file){
   if(!file) return;
   if(file.size>25*1024*1024){ toast('这张照片太大了，换一张小一点的'); return; }
@@ -836,14 +868,8 @@ function loadFile(file){
     URL.revokeObjectURL(url);
     try{
       srcCanvas=canvasFromImage(img);
-      var uri=srcCanvas.toDataURL('image/webp',.56);
-      var fmt='w';
-      if(uri.indexOf('data:image/webp')!==0){
-        uri=srcCanvas.toDataURL('image/jpeg',.64);
-        fmt='j';
-      }
-      imgB64=uri.split(',')[1].replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-      imgFmt=fmt;
+      var enc=encodeSmall(srcCanvas, 1450);
+      imgB64=enc.b64; imgFmt=enc.fmt;
       mode='create';
       buildShards();
       enterReady();
@@ -907,13 +933,15 @@ function openFromLink(pl){
   };
   img.onerror=function(){
     try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
-    toast('这条链接里的照片找不到了');
     resetToLanding();
+    var bn=$('brokenNote'); if(bn) bn.hidden=false;
+    toast('链接里的照片没跟过来');
   };
   img.src='data:image/'+(pl.fmt==='w'?'webp':'jpeg')+';base64,'+b64urlToB64(pl.b64);
 }
 
 function resetToLanding(){
+  var bn0=$('brokenNote'); if(bn0) bn0.hidden=true;
   state='landing'; mode='create'; shards=[]; srcCanvas=null; imgB64='';
   p=0; pTarget=0; dragging=false;
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
@@ -1412,7 +1440,10 @@ function toast(msg){
 /* ================= 按钮：复制 / 存图 / 换图 ================= */
 $('btnCopy').addEventListener('click', function(){
   var url=location.href;
-  function ok(){ toast('链接已复制，发给朋友吧'); }
+  function ok(){
+    var n=url.length;
+    toast(n>1700 ? ('链接已复制（'+n+' 字符，仍偏长，尽量在浏览器里发）') : '链接已复制，发给朋友吧');
+  }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(url).then(ok, fallback);
   } else fallback();
